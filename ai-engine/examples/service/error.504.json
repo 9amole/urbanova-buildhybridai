@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "deadline",
+    "message": "The analysis did not finish within the 14-minute deadline and was stopped.",
+    "details": [],
+    "request_id": "example-request-id",
+    "retryable": true
+  }
+}

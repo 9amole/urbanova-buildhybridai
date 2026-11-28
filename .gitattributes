@@ -1,0 +1,37 @@
+# Normalize line endings across OSes (repo convention is CRLF via .editorconfig).
+* text=auto
+
+# Keep Windows batch and PowerShell behavior for any scripts.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source code diff drivers and line ending controls.
+*.cs text diff=csharp
+*.js text eol=auto
+*.jsx text eol=auto
+*.json text eol=auto
+*.html text eol=auto
+*.css text eol=auto
+*.md text eol=auto
+
+# AI S20 final baseline fixtures (df668dd) are pinned byte-for-byte: the integrity
+# hashes cover the exact committed bytes, so Git must never apply line-ending
+# conversion to this directory on any platform.
+backend/tests/Urbanova.UnitTests/Fixtures/AiEngine/df668dd/** -text
+
+# Binary files that must never be modified by line ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.dll binary
+*.exe binary
+
+# Competition edition: binary and byte-exact files
+*.pdf binary
+*.dxf -text
+*.joblib binary
+frontend/public/demo/** -text

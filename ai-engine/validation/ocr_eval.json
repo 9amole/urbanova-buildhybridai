@@ -1,0 +1,39 @@
+{
+ "generated_at": "2026-11-21T09:28:35+00:00",
+ "scan_dpi": 200,
+ "documents": [
+  {
+   "document": "Sample planning conditions (English + Arabic)",
+   "pages": 2,
+   "reference_candidates": 9,
+   "ocr_candidates": 9,
+   "matched": 9,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": [],
+   "mean_word_confidence": [
+    95.8,
+    96.4
+   ],
+   "all_ocr_candidates_low_confidence": true,
+   "seconds_per_page": 0.6
+  },
+  {
+   "document": "New Cairo NC-01 planning conditions",
+   "pages": 1,
+   "reference_candidates": 8,
+   "ocr_candidates": 8,
+   "matched": 8,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": [],
+   "mean_word_confidence": [
+    96.1
+   ],
+   "all_ocr_candidates_low_confidence": true,
+   "seconds_per_page": 0.8
+  }
+ ]
+}

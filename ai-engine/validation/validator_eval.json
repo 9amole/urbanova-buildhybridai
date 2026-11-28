@@ -1,0 +1,30 @@
+{
+ "before": {
+  "generated_at": "2026-11-21T03:11:33+00:00",
+  "runs": 30,
+  "valid_outputs": 32,
+  "fallback_wrongly_rejected": [],
+  "mutants": {
+   "site_number": 443,
+   "unit_dropped": 156,
+   "cross_entry": 15
+  },
+  "caught": {}
+ },
+ "after": {
+  "generated_at": "2026-11-21T03:22:30+00:00",
+  "runs": 30,
+  "valid_outputs": 31,
+  "fallback_wrongly_rejected": [],
+  "mutants": {
+   "site_number": 377,
+   "unit_dropped": 150,
+   "cross_entry": 13
+  },
+  "caught": {
+   "site_number": 328,
+   "unit_dropped": 128,
+   "cross_entry": 11
+  }
+ }
+}

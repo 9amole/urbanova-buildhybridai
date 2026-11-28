@@ -1,0 +1,7 @@
+{
+  "_multipart": "multipart/form-data fields; 'file' is the drawing itself",
+  "file": "case_studies/new_cairo_nc01/nc01_baseline_plan.dxf",
+  "site": "{\"latitude\": 29.996809, \"longitude\": 31.482497, \"boundary\": {\"type\": \"FeatureCollection\", \"features\": [{\"type\": \"Feature\", \"properties\": {\"name\": \"MOCK NC-01 site, New Cairo (9.6 ha)\"}, \"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[31.4808595, 29.9954369], [31.4841761, 29.9954751], [31.4841349, 29.9981816], [31.4808183, 29.9981433], [31.4808595, 29.9954369]]]}}]}}",
+  "epsg": "32636",
+  "tenant_id": "example-tenant"
+}

@@ -1,0 +1,265 @@
+{
+ "before": {
+  "generated_at": "2026-11-19T00:50:23+00:00",
+  "layers": {
+   "items": 87,
+   "correct": 43,
+   "unclassified": 43,
+   "wrong": 1,
+   "wrong_items": [
+    [
+     "TITLE-BLOCK",
+     "unclassified",
+     "building"
+    ]
+   ],
+   "unclassified_items": [
+    [
+     "C-PROP",
+     "site_boundary"
+    ],
+    [
+     "V-PROP-LINE",
+     "site_boundary"
+    ],
+    [
+     "C-CURB",
+     "road"
+    ],
+    [
+     "C-PKNG",
+     "parking"
+    ],
+    [
+     "C-PKNG-STALL",
+     "parking"
+    ],
+    [
+     "PRKG",
+     "parking"
+    ],
+    [
+     "STALLS",
+     "parking"
+    ],
+    [
+     "L-PLNT",
+     "green_space"
+    ],
+    [
+     "L-PLNT-SHRB",
+     "green_space"
+    ],
+    [
+     "TURF",
+     "green_space"
+    ],
+    [
+     "L-SOD",
+     "green_space"
+    ],
+    [
+     "SHRUBS",
+     "green_space"
+    ],
+    [
+     "L-PAVE",
+     "open_space"
+    ],
+    [
+     "C-PVMT",
+     "open_space"
+    ],
+    [
+     "L-HARD",
+     "open_space"
+    ],
+    [
+     "L-WATR",
+     "water"
+    ],
+    [
+     "مباني",
+     "building"
+    ],
+    [
+     "مبنى سكني",
+     "building"
+    ],
+    [
+     "المبانى",
+     "building"
+    ],
+    [
+     "عمارات",
+     "building"
+    ],
+    [
+     "طرق",
+     "road"
+    ],
+    [
+     "شارع رئيسي",
+     "road"
+    ],
+    [
+     "الطريق",
+     "road"
+    ],
+    [
+     "مواقف سيارات",
+     "parking"
+    ],
+    [
+     "جراج",
+     "parking"
+    ],
+    [
+     "باركينج",
+     "parking"
+    ],
+    [
+     "أشجار",
+     "tree"
+    ],
+    [
+     "شجرة",
+     "tree"
+    ],
+    [
+     "اشجار",
+     "tree"
+    ],
+    [
+     "حديقة",
+     "green_space"
+    ],
+    [
+     "مسطحات خضراء",
+     "green_space"
+    ],
+    [
+     "زراعة",
+     "green_space"
+    ],
+    [
+     "نجيلة",
+     "green_space"
+    ],
+    [
+     "ساحة",
+     "open_space"
+    ],
+    [
+     "ممرات",
+     "open_space"
+    ],
+    [
+     "بلاط",
+     "open_space"
+    ],
+    [
+     "مياه",
+     "water"
+    ],
+    [
+     "حمام سباحة",
+     "water"
+    ],
+    [
+     "نافورة",
+     "water"
+    ],
+    [
+     "حدود الموقع",
+     "site_boundary"
+    ],
+    [
+     "حد الأرض",
+     "site_boundary"
+    ],
+    [
+     "مظلات",
+     "shade_structure"
+    ],
+    [
+     "برجولة",
+     "shade_structure"
+    ]
+   ]
+  },
+  "circles": {
+   "tree_circles": 10,
+   "found_as_tree": 0,
+   "other_shapes": 72,
+   "wrongly_called_tree": 0
+  }
+ },
+ "after_rules": {
+  "generated_at": "2026-11-19T00:51:12+00:00",
+  "layers": {
+   "items": 87,
+   "correct": 87,
+   "wrong_items": [],
+   "unclassified_items": []
+  },
+  "circles": {
+   "tree_circles": 10,
+   "found_as_tree": 0,
+   "other_shapes": 72,
+   "wrongly_called_tree": 0
+  }
+ },
+ "heldout": {
+  "items": 25,
+  "unclassified": 6,
+  "correct": 19,
+  "misses": [
+   [
+    "A-ROOF",
+    "building",
+    "unclassified"
+   ],
+   [
+    "SCHOOL",
+    "building",
+    "unclassified"
+   ],
+   [
+    "DRIVEWAY",
+    "road",
+    "unclassified"
+   ],
+   [
+    "C-SWLK",
+    "open_space",
+    "unclassified"
+   ],
+   [
+    "PALM",
+    "tree",
+    "unclassified"
+   ],
+   [
+    "نخيل",
+    "tree",
+    "unclassified"
+   ]
+  ]
+ },
+ "after": {
+  "generated_at": "2026-11-19T00:52:08+00:00",
+  "layers": {
+   "items": 87,
+   "correct": 87,
+   "wrong_items": [],
+   "unclassified_items": []
+  },
+  "circles": {
+   "tree_circles": 10,
+   "found_as_tree": 10,
+   "other_shapes": 72,
+   "wrongly_called_tree": 0
+  }
+ }
+}

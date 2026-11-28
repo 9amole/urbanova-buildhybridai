@@ -1,0 +1,35 @@
+{
+  "project_name": "Project-11111111-1111-1111-1111-111111111111",
+  "boundary_geojson": {
+    "type": "Feature",
+    "properties": {
+      "site_id": "SITE-SYNTH-001",
+      "site_name": "Synthetic Site",
+      "governorate": "Synthetic Governorate",
+      "district": "Synthetic District"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [31.00, 30.00],
+          [31.01, 30.00],
+          [31.01, 30.01],
+          [31.00, 30.01],
+          [31.00, 30.00]
+        ]
+      ]
+    }
+  },
+  "analysis_year": 2026,
+  "analysis_month": 10,
+  "description": "",
+  "config": {
+    "cell_size_m": 30,
+    "cloud_cover_max": 20,
+    "hotspot_percentile": 85,
+    "hotspot_min_tri": 0.5,
+    "http_max_retries": 3,
+    "http_timeout_s": 30
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "error": {
+    "code": "invalid_request",
+    "message": "The request is not valid.",
+    "details": [
+      {
+        "loc": [
+          "request",
+          "site",
+          "latitude"
+        ],
+        "msg": "Input should be less than or equal to 90"
+      }
+    ],
+    "request_id": "example-request-id",
+    "retryable": false
+  }
+}

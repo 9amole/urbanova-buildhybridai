@@ -1,0 +1,5683 @@
+{
+  "detected_type": "dxf",
+  "warnings": [],
+  "features": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "ftr_6367f35c4805",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48085952962477,
+                29.995436906775083
+              ],
+              [
+                31.48417607136969,
+                29.995475139908002
+              ],
+              [
+                31.484134935002977,
+                29.998181573433964
+              ],
+              [
+                31.480818303338175,
+                29.99814333615078
+              ],
+              [
+                31.48085952962477,
+                29.995436906775083
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_6367f35c4805",
+          "feature_type": "site_boundary",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('SITE_BOUNDARY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_9dfaf6816f43",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48084029138921,
+                29.996699907295383
+              ],
+              [
+                31.480985391792924,
+                29.99670158182636
+              ],
+              [
+                31.480982643636082,
+                29.996882010463526
+              ],
+              [
+                31.480837542970107,
+                29.99688033592043
+              ],
+              [
+                31.48084029138921,
+                29.996699907295383
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_9dfaf6816f43",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_d107a8cb0a6b",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481003803800615,
+                29.995492709823807
+              ],
+              [
+                31.484030149783873,
+                29.995527597633345
+              ],
+              [
+                31.484029052778858,
+                29.995599769203682
+              ],
+              [
+                31.481002704607693,
+                29.99556488129317
+              ],
+              [
+                31.481003803800615,
+                29.995492709823807
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_d107a8cb0a6b",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c8dab5568f4c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480965329674657,
+                29.998018710758604
+              ],
+              [
+                31.48399175223954,
+                29.998053602102782
+              ],
+              [
+                31.48399065509518,
+                29.99812577364414
+              ],
+              [
+                31.480964230342106,
+                29.998090882198973
+              ],
+              [
+                31.480965329674657,
+                29.998018710758604
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c8dab5568f4c",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_4dc24d45bd64",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480920890286782,
+                29.995491753014928
+              ],
+              [
+                31.481003803800615,
+                29.995492709823807
+              ],
+              [
+                31.480985391792924,
+                29.99670158182636
+              ],
+              [
+                31.48090247727502,
+                29.996700624971083
+              ],
+              [
+                31.480920890286782,
+                29.995491753014928
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_4dc24d45bd64",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_a47808520291",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48089972896831,
+                29.996881053601328
+              ],
+              [
+                31.480982643636082,
+                29.996882010463526
+              ],
+              [
+                31.480964230342106,
+                29.998090882198973
+              ],
+              [
+                31.4808813146702,
+                29.998089925290376
+              ],
+              [
+                31.48089972896831,
+                29.996881053601328
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_a47808520291",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_518b9e77d476",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.484030149783873,
+                29.995527597633345
+              ],
+              [
+                31.484113063447147,
+                29.995528552485247
+              ],
+              [
+                31.484073570916536,
+                29.998126728595555
+              ],
+              [
+                31.48399065509518,
+                29.99812577364414
+              ],
+              [
+                31.484030149783873,
+                29.995527597633345
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_518b9e77d476",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_fb234b96f5d3",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48098470475605,
+                29.99674668898614
+              ],
+              [
+                31.4840110887554,
+                29.996781578550358
+              ],
+              [
+                31.48400971741204,
+                29.996871792995172
+              ],
+              [
+                31.480983330677628,
+                29.99683690330472
+              ],
+              [
+                31.48098470475605,
+                29.99674668898614
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_fb234b96f5d3",
+          "feature_type": "road",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('ROAD')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_bd17118965b7",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48098676586199,
+                29.996611367505835
+              ],
+              [
+                31.48401314575877,
+                29.996646256880698
+              ],
+              [
+                31.4840110887554,
+                29.996781578550358
+              ],
+              [
+                31.48098470475605,
+                29.99674668898614
+              ],
+              [
+                31.48098676586199,
+                29.996611367505835
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_bd17118965b7",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_PAVED')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_4259782c1098",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480983330677628,
+                29.99683690330472
+              ],
+              [
+                31.48400971741204,
+                29.996871792995172
+              ],
+              [
+                31.48400766038534,
+                29.997007114659976
+              ],
+              [
+                31.480981269548312,
+                29.996972224780173
+              ],
+              [
+                31.480983330677628,
+                29.99683690330472
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_4259782c1098",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_PAVED')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_49a9203a71f9",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481105641669846,
+                29.996973659980803
+              ],
+              [
+                31.481478758088294,
+                29.996977964878173
+              ],
+              [
+                31.481475736062393,
+                29.997176436415913
+              ],
+              [
+                31.481102618902096,
+                29.99717213148428
+              ],
+              [
+                31.481105641669846,
+                29.996973659980803
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_49a9203a71f9",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_93f63c7223c4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481727502412127,
+                29.996980834222615
+              ],
+              [
+                31.482100618965156,
+                29.996985137358607
+              ],
+              [
+                31.482097598175663,
+                29.997183608953442
+              ],
+              [
+                31.481724480880782,
+                29.997179305783202
+              ],
+              [
+                31.481727502412127,
+                29.996980834222615
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_93f63c7223c4",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_1f2f4f043453",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48234936337869,
+                29.996988005528806
+              ],
+              [
+                31.482722480066247,
+                29.99699230690341
+              ],
+              [
+                31.48271946051317,
+                29.997190778555314
+              ],
+              [
+                31.482346343083766,
+                29.997186477146467
+              ],
+              [
+                31.48234936337869,
+                29.996988005528806
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_1f2f4f043453",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_7d9c6a95cef5",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48297122456945,
+                29.99699517389935
+              ],
+              [
+                31.483344341391483,
+                29.99699947351258
+              ],
+              [
+                31.48334132307482,
+                29.99719794522153
+              ],
+              [
+                31.482968205510936,
+                29.997193645574082
+              ],
+              [
+                31.48297122456945,
+                29.99699517389935
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_7d9c6a95cef5",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c55ee3fff2bd",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483593085984307,
+                29.99700233933427
+              ],
+              [
+                31.48396620294076,
+                29.99700663718612
+              ],
+              [
+                31.483963185860517,
+                29.99720510895209
+              ],
+              [
+                31.483590068162222,
+                29.997200811066037
+              ],
+              [
+                31.483593085984307,
+                29.99700233933427
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c55ee3fff2bd",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_009ea4c75c55",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481096023667746,
+                29.997605160197402
+              ],
+              [
+                31.481469142446638,
+                29.997609465203794
+              ],
+              [
+                31.481466120324775,
+                29.997807936721607
+              ],
+              [
+                31.481093000804,
+                29.997803631680945
+              ],
+              [
+                31.481096023667746,
+                29.997605160197402
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_009ea4c75c55",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_fbf12a3f2902",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481717888344104,
+                29.99761233462091
+              ],
+              [
+                31.482091007257587,
+                29.99761663786589
+              ],
+              [
+                31.482087986372175,
+                29.99781510944079
+              ],
+              [
+                31.48171486671682,
+                29.99781080616157
+              ],
+              [
+                31.481717888344104,
+                29.99761233462091
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_fbf12a3f2902",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_a5e2ce895ea5",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482339753244755,
+                29.997619506108737
+              ],
+              [
+                31.48271287229277,
+                29.997623807592287
+              ],
+              [
+                31.48270985264381,
+                29.99782227922426
+              ],
+              [
+                31.482336732853927,
+                29.99781797770647
+              ],
+              [
+                31.482339753244755,
+                29.997619506108737
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_a5e2ce895ea5",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_61decfdc107f",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48296161836961,
+                29.997626674660836
+              ],
+              [
+                31.483334737552106,
+                29.99763097438296
+              ],
+              [
+                31.4833317191396,
+                29.997829446071982
+              ],
+              [
+                31.482958599215234,
+                29.997825146315634
+              ],
+              [
+                31.48296161836961,
+                29.997626674660836
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_61decfdc107f",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c11cc699b9f1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483583483718572,
+                29.99763384027724
+              ],
+              [
+                31.483956603035484,
+                29.99763813823793
+              ],
+              [
+                31.48395358585944,
+                29.99783660998398
+              ],
+              [
+                31.483580465800653,
+                29.997832311989075
+              ],
+              [
+                31.483583483718572,
+                29.99763384027724
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c11cc699b9f1",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_e9eb6b5ac790",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480976460192032,
+                29.99728797487821
+              ],
+              [
+                31.484002860601947,
+                29.997322865199852
+              ],
+              [
+                31.483999706417077,
+                29.99753035840314
+              ],
+              [
+                31.480973299716332,
+                29.997495467791165
+              ],
+              [
+                31.480976460192032,
+                29.99728797487821
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_e9eb6b5ac790",
+          "feature_type": "green_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('GREEN_LANDSCAPE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_67a5581d3ecc",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48097824653328,
+                29.99717069627222
+              ],
+              [
+                31.48400464338753,
+                29.997205586429747
+              ],
+              [
+                31.484002860601947,
+                29.997322865199852
+              ],
+              [
+                31.480976460192032,
+                29.99728797487821
+              ],
+              [
+                31.48097824653328,
+                29.99717069627222
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_67a5581d3ecc",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_PAVED')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_cade53bb8bd4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480973299716332,
+                29.997495467791165
+              ],
+              [
+                31.483999706417077,
+                29.99753035840314
+              ],
+              [
+                31.483998060742344,
+                29.997638615723883
+              ],
+              [
+                31.480971650759393,
+                29.997603724960417
+              ],
+              [
+                31.480973299716332,
+                29.997495467791165
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_cade53bb8bd4",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_PAVED')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c99ef68edd82",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48096862764837,
+                29.99780219643253
+              ],
+              [
+                31.483995043648726,
+                29.997837087473727
+              ],
+              [
+                31.48399175223954,
+                29.998053602102782
+              ],
+              [
+                31.480965329674657,
+                29.998018710758604
+              ],
+              [
+                31.48096862764837,
+                29.99780219643253
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c99ef68edd82",
+          "feature_type": "parking",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('PARKING')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c2d7a5610cb8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481114160216666,
+                29.99641433116458
+              ],
+              [
+                31.48148727454449,
+                29.996418635965362
+              ],
+              [
+                31.481484252603583,
+                29.99661710752077
+              ],
+              [
+                31.481111137533926,
+                29.996612802685704
+              ],
+              [
+                31.481114160216666,
+                29.99641433116458
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c2d7a5610cb8",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_6f02e2357858",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481736017474574,
+                29.99642150524545
+              ],
+              [
+                31.48210913193698,
+                29.99642580828491
+              ],
+              [
+                31.482106111232447,
+                29.996624279897393
+              ],
+              [
+                31.481732996028214,
+                29.99661997682369
+              ],
+              [
+                31.481736017474574,
+                29.99642150524545
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_6f02e2357858",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_3a876d98001d",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482979732663143,
+                29.996435844600512
+              ],
+              [
+                31.483352847394546,
+                29.996440144117287
+              ],
+              [
+                31.483349829162773,
+                29.99663861584389
+              ],
+              [
+                31.482976713689546,
+                29.99663431629289
+              ],
+              [
+                31.482979732663143,
+                29.996435844600512
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_3a876d98001d",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_4ea073902e1d",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483601590593622,
+                29.996443009874692
+              ],
+              [
+                31.483974705459435,
+                29.99644730763012
+              ],
+              [
+                31.483971688464052,
+                29.996645779413743
+              ],
+              [
+                31.483598572856405,
+                29.996641481624103
+              ],
+              [
+                31.483601590593622,
+                29.996443009874692
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_4ea073902e1d",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_61956993a6e6",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481125701091464,
+                29.995656530753532
+              ],
+              [
+                31.481498812586935,
+                29.995660835423493
+              ],
+              [
+                31.481494417194035,
+                29.995949521354976
+              ],
+              [
+                31.481121304619585,
+                29.99594521663518
+              ],
+              [
+                31.481125701091464,
+                29.995656530753532
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_61956993a6e6",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_ab34786c0ec9",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48174755362877,
+                29.99566370461637
+              ],
+              [
+                31.48212066525881,
+                29.995668007525044
+              ],
+              [
+                31.482116271664225,
+                29.995956693539572
+              ],
+              [
+                31.481743158955197,
+                29.995952390581074
+              ],
+              [
+                31.48174755362877,
+                29.99566370461637
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_ab34786c0ec9",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_RESIDENTIAL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_c24c82142c04",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482369680942938,
+                29.99565283266531
+              ],
+              [
+                31.482784249500284,
+                29.99565761164927
+              ],
+              [
+                31.482779308864338,
+                29.995982383515226
+              ],
+              [
+                31.482364738958267,
+                29.99597760446901
+              ],
+              [
+                31.482369680942938,
+                29.99565283266531
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_c24c82142c04",
+          "feature_type": "building",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('BUILDING_CLUBHOUSE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_088a999b808f",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48223570011964,
+                29.996282899393403
+              ],
+              [
+                31.482857556882017,
+                29.996290068148763
+              ],
+              [
+                31.482852341883063,
+                29.996632882874373
+              ],
+              [
+                31.48223048298513,
+                29.996625714020446
+              ],
+              [
+                31.48223570011964,
+                29.996282899393403
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_088a999b808f",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_PAVED')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_ca54c21a49aa",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482301455206212,
+                29.996049059007124
+              ],
+              [
+                31.48279893944719,
+                29.99605479395747
+              ],
+              [
+                31.482796194642077,
+                29.996235222764298
+              ],
+              [
+                31.482298709501933,
+                29.99622948777246
+              ],
+              [
+                31.482301455206212,
+                29.996049059007124
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_ca54c21a49aa",
+          "feature_type": "water",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('WATER_POOL')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_25ac1efae1f4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48099555975644,
+                29.996033995823833
+              ],
+              [
+                31.48211489865283,
+                29.996046907916387
+              ],
+              [
+                31.482110230367518,
+                29.9963536367879
+              ],
+              [
+                31.480990888031805,
+                29.9963407245365
+              ],
+              [
+                31.48099555975644,
+                29.996033995823833
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_25ac1efae1f4",
+          "feature_type": "green_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('GREEN_LANDSCAPE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_84ae5db4a86e",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482992631574593,
+                29.99558782911705
+              ],
+              [
+                31.484029052778858,
+                29.995599769203682
+              ],
+              [
+                31.484018356771333,
+                29.996303441971193
+              ],
+              [
+                31.482981928261385,
+                29.99629150154757
+              ],
+              [
+                31.482992631574593,
+                29.99558782911705
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_84ae5db4a86e",
+          "feature_type": "parking",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('PARKING')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_48f0b54878f8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481179222511155,
+                29.996906836383424
+              ],
+              [
+                31.48117911318977,
+                29.9969041818908
+              ],
+              [
+                31.481178705478538,
+                29.996901549507292
+              ],
+              [
+                31.481178003303945,
+                29.996898964584144
+              ],
+              [
+                31.48117701342835,
+                29.996896452015587
+              ],
+              [
+                31.48117574538481,
+                29.99689403599903
+              ],
+              [
+                31.481174211385298,
+                29.996891739802038
+              ],
+              [
+                31.481172426203084,
+                29.996889585538213
+              ],
+              [
+                31.481170407030444,
+                29.996887593954305
+              ],
+              [
+                31.481168173313133,
+                29.996885784230326
+              ],
+              [
+                31.48116574656306,
+                29.996884173794907
+              ],
+              [
+                31.48116315015115,
+                29.996882778157406
+              ],
+              [
+                31.481160409082257,
+                29.996881610758575
+              ],
+              [
+                31.481157549754368,
+                29.9968806828411
+              ],
+              [
+                31.48115459970435,
+                29.996880003341296
+              ],
+              [
+                31.481151587342776,
+                29.99687957880314
+              ],
+              [
+                31.481148541680316,
+                29.996879413315153
+              ],
+              [
+                31.48114549204834,
+                29.99687950847107
+              ],
+              [
+                31.481142467816454,
+                29.996879863354486
+              ],
+              [
+                31.48113949810962,
+                29.996880474547705
+              ],
+              [
+                31.481136611527738,
+                29.996881336164574
+              ],
+              [
+                31.481133835870143,
+                29.99688243990726
+              ],
+              [
+                31.481131197867914,
+                29.996883775146156
+              ],
+              [
+                31.48112872292645,
+                29.996885329022156
+              ],
+              [
+                31.48112643488077,
+                29.996887086570606
+              ],
+              [
+                31.481124355766013,
+                29.99688903086537
+              ],
+              [
+                31.481122505605192,
+                29.99689114318183
+              ],
+              [
+                31.481120902216357,
+                29.996893403177246
+              ],
+              [
+                31.481119561041048,
+                29.99689578908661
+              ],
+              [
+                31.481118494995513,
+                29.99689827793235
+              ],
+              [
+                31.48111771434639,
+                29.996900845745504
+              ],
+              [
+                31.481117226611758,
+                29.996903467796642
+              ],
+              [
+                31.4811170364888,
+                29.99690611883398
+              ],
+              [
+                31.481117145808525,
+                29.996908773326584
+              ],
+              [
+                31.48111755351815,
+                29.996911405710243
+              ],
+              [
+                31.481118255691236,
+                29.996913990633665
+              ],
+              [
+                31.48111924556548,
+                29.99691650320261
+              ],
+              [
+                31.481120513607888,
+                29.996918919219667
+              ],
+              [
+                31.481122047606522,
+                29.99692121541724
+              ],
+              [
+                31.48112383278815,
+                29.996923369681717
+              ],
+              [
+                31.481125851960517,
+                29.996925361266328
+              ],
+              [
+                31.481128085677884,
+                29.996927170991018
+              ],
+              [
+                31.481130512428336,
+                29.996928781427133
+              ],
+              [
+                31.481133108840925,
+                29.99693017706529
+              ],
+              [
+                31.48113584991078,
+                29.996931344464727
+              ],
+              [
+                31.481138709239875,
+                29.996932272382715
+              ],
+              [
+                31.4811416592913,
+                29.99693295188291
+              ],
+              [
+                31.48114467165442,
+                29.99693337642134
+              ],
+              [
+                31.481147717318514,
+                29.996933541909485
+              ],
+              [
+                31.481150766952144,
+                29.996933446753562
+              ],
+              [
+                31.481153791185655,
+                29.996933091870005
+              ],
+              [
+                31.481156760893985,
+                29.996932480676538
+              ],
+              [
+                31.481159647477217,
+                29.996931619059282
+              ],
+              [
+                31.48116242313595,
+                29.99693051531608
+              ],
+              [
+                31.481165061139055,
+                29.996929180076606
+              ],
+              [
+                31.481167536081102,
+                29.99692762619995
+              ],
+              [
+                31.481169824127054,
+                29.996925868650795
+              ],
+              [
+                31.481171903241755,
+                29.996923924355315
+              ],
+              [
+                31.481173753402206,
+                29.996921812038153
+              ],
+              [
+                31.481175356790352,
+                29.99691955204209
+              ],
+              [
+                31.481176697964706,
+                29.996917166132135
+              ],
+              [
+                31.48117776400903,
+                29.99691467728589
+              ],
+              [
+                31.481178544656746,
+                29.99691210947232
+              ],
+              [
+                31.481179032389836,
+                29.996909487420904
+              ],
+              [
+                31.481179222511155,
+                29.996906836383424
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_48f0b54878f8",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_e5d6d2087d9c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48149015265659,
+                29.99691042369031
+              ],
+              [
+                31.481490043326918,
+                29.99690776919766
+              ],
+              [
+                31.481489635607414,
+                29.996905136814814
+              ],
+              [
+                31.481488933424664,
+                29.99690255189304
+              ],
+              [
+                31.481487943541097,
+                29.996900039326565
+              ],
+              [
+                31.481486675489847,
+                29.99689762331274
+              ],
+              [
+                31.481485141482956,
+                29.996895327119116
+              ],
+              [
+                31.48148335629376,
+                29.99689317285928
+              ],
+              [
+                31.48148133711463,
+                29.996891181279913
+              ],
+              [
+                31.48147910339135,
+                29.99688937156102
+              ],
+              [
+                31.481476676635907,
+                29.99688776113116
+              ],
+              [
+                31.48147408021927,
+                29.996886365499645
+              ],
+              [
+                31.481471339146346,
+                29.99688519810717
+              ],
+              [
+                31.48146847981515,
+                29.996884270196336
+              ],
+              [
+                31.481465529762588,
+                29.996883590703423
+              ],
+              [
+                31.481462517399258,
+                29.996883166172342
+              ],
+              [
+                31.481459471735842,
+                29.996883000691522
+              ],
+              [
+                31.48145642210373,
+                29.99688309585466
+              ],
+              [
+                31.481453397872503,
+                29.99688345074526
+              ],
+              [
+                31.48145042816715,
+                29.996884061945543
+              ],
+              [
+                31.48144754158753,
+                29.996884923569326
+              ],
+              [
+                31.481444765932977,
+                29.996886027318695
+              ],
+              [
+                31.481442127934532,
+                29.996887362563964
+              ],
+              [
+                31.481439652997548,
+                29.996888916445968
+              ],
+              [
+                31.481437364957024,
+                29.99689067400002
+              ],
+              [
+                31.48143528584803,
+                29.996892618299906
+              ],
+              [
+                31.481433435693518,
+                29.996894730620966
+              ],
+              [
+                31.481431832311504,
+                29.996896990620403
+              ],
+              [
+                31.48143049114343,
+                29.996899376533197
+              ],
+              [
+                31.481429425105507,
+                29.99690186538172
+              ],
+              [
+                31.481428644464266,
+                29.996904433196995
+              ],
+              [
+                31.48142815673774,
+                29.99690705524956
+              ],
+              [
+                31.481427966623016,
+                29.99690970628764
+              ],
+              [
+                31.481428075951033,
+                29.996912360780275
+              ],
+              [
+                31.48142848366892,
+                29.99691499316325
+              ],
+              [
+                31.481429185850164,
+                29.9969175780853
+              ],
+              [
+                31.48143017573238,
+                29.99692009065218
+              ],
+              [
+                31.4814314437825,
+                29.996922506666497
+              ],
+              [
+                31.48143297778852,
+                29.996924802860697
+              ],
+              [
+                31.48143476297712,
+                29.996926957121183
+              ],
+              [
+                31.48143678215599,
+                29.996928948701253
+              ],
+              [
+                31.481439015879317,
+                29.996930758420856
+              ],
+              [
+                31.481441442635134,
+                29.996932368851425
+              ],
+              [
+                31.48144403905245,
+                29.99693376448359
+              ],
+              [
+                31.481446780126337,
+                29.996934931876677
+              ],
+              [
+                31.48144963945874,
+                29.996935859788014
+              ],
+              [
+                31.48145258951271,
+                29.99693653928133
+              ],
+              [
+                31.481455601877588,
+                29.996936963812683
+              ],
+              [
+                31.48145864754264,
+                29.99693712929365
+              ],
+              [
+                31.48146169717641,
+                29.99693703413051
+              ],
+              [
+                31.481464721409253,
+                29.996936679239788
+              ],
+              [
+                31.481467691116112,
+                29.99693606803923
+              ],
+              [
+                31.48147057769707,
+                29.99693520641507
+              ],
+              [
+                31.481473353352765,
+                29.996934102665193
+              ],
+              [
+                31.481475991352088,
+                29.996932767419345
+              ],
+              [
+                31.48147846628965,
+                29.996931213536676
+              ],
+              [
+                31.48148075433045,
+                29.99692945598193
+              ],
+              [
+                31.481482833439397,
+                29.996927511681324
+              ],
+              [
+                31.48148468359353,
+                29.99692539935957
+              ],
+              [
+                31.481486286974864,
+                29.996923139359485
+              ],
+              [
+                31.48148762814197,
+                29.996920753446084
+              ],
+              [
+                31.481488694178694,
+                29.99691826459706
+              ],
+              [
+                31.481489474818524,
+                29.99691569678138
+              ],
+              [
+                31.4814899625435,
+                29.996913074728525
+              ],
+              [
+                31.48149015265659,
+                29.99691042369031
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_e5d6d2087d9c",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_86fb418ecb82",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481801082858105,
+                29.99691401026328
+              ],
+              [
+                31.481800973520144,
+                29.99691135577061
+              ],
+              [
+                31.481800565792376,
+                29.996908723388454
+              ],
+              [
+                31.481799863601466,
+                29.996906138468052
+              ],
+              [
+                31.48179887370992,
+                29.996903625903638
+              ],
+              [
+                31.481797605650957,
+                29.996901209892552
+              ],
+              [
+                31.481796071636687,
+                29.996898913702296
+              ],
+              [
+                31.48179428644053,
+                29.99689675944645
+              ],
+              [
+                31.481792267254892,
+                29.99689476787164
+              ],
+              [
+                31.481790033525648,
+                29.996892958157822
+              ],
+              [
+                31.481787606764836,
+                29.996891347733516
+              ],
+              [
+                31.481785010343472,
+                29.99688995210798
+              ],
+              [
+                31.481782269266514,
+                29.996888784721857
+              ],
+              [
+                31.481779409932017,
+                29.996887856817665
+              ],
+              [
+                31.48177645987691,
+                29.996887177331658
+              ],
+              [
+                31.48177344751182,
+                29.996886752807637
+              ],
+              [
+                31.481770401847452,
+                29.996886587333993
+              ],
+              [
+                31.48176735221519,
+                29.996886682504346
+              ],
+              [
+                31.481764327984635,
+                29.996887037402132
+              ],
+              [
+                31.481761358280757,
+                29.99688764860949
+              ],
+              [
+                31.481758471703415,
+                29.996888510240183
+              ],
+              [
+                31.48175569605189,
+                29.996889613996228
+              ],
+              [
+                31.481753058057226,
+                29.99689094924786
+              ],
+              [
+                31.481750583124732,
+                29.996892503135893
+              ],
+              [
+                31.481748295089357,
+                29.996894260695534
+              ],
+              [
+                31.481746215986114,
+                29.996896205000535
+              ],
+              [
+                31.48174436583793,
+                29.99689831732619
+              ],
+              [
+                31.48174276246272,
+                29.996900577329665
+              ],
+              [
+                31.481741421301898,
+                29.996902963245883
+              ],
+              [
+                31.481740355271576,
+                29.996905452097188
+              ],
+              [
+                31.481739574638226,
+                29.99690801991458
+              ],
+              [
+                31.481739086919802,
+                29.99691064196859
+              ],
+              [
+                31.481738896813315,
+                29.996913293007403
+              ],
+              [
+                31.481739006149624,
+                29.996915947500057
+              ],
+              [
+                31.481739413875772,
+                29.99691857988236
+              ],
+              [
+                31.481740116065176,
+                29.996921164803027
+              ],
+              [
+                31.481741105955372,
+                29.996923677367832
+              ],
+              [
+                31.481742374013198,
+                29.996926093379418
+              ],
+              [
+                31.481743908026598,
+                29.996928389570247
+              ],
+              [
+                31.48174569322217,
+                29.996930543826757
+              ],
+              [
+                31.48174771240754,
+                29.996932535402262
+              ],
+              [
+                31.48174994613683,
+                29.996934345116795
+              ],
+              [
+                31.481752372898022,
+                29.996935955541794
+              ],
+              [
+                31.481754969320065,
+                29.996937351167986
+              ],
+              [
+                31.481757710397982,
+                29.99693851855473
+              ],
+              [
+                31.48176056973369,
+                29.99693944645941
+              ],
+              [
+                31.481763519790203,
+                29.996940125945827
+              ],
+              [
+                31.48176653215684,
+                29.996940550470114
+              ],
+              [
+                31.481769577822842,
+                29.99694071594391
+              ],
+              [
+                31.481772627456767,
+                29.996940620773568
+              ],
+              [
+                31.481775651688935,
+                29.996940265875654
+              ],
+              [
+                31.481778621394316,
+                29.996939654668015
+              ],
+              [
+                31.48178150797301,
+                29.99693879303695
+              ],
+              [
+                31.481784283625657,
+                29.996937689280394
+              ],
+              [
+                31.481786921621204,
+                29.996936354028172
+              ],
+              [
+                31.48178939655428,
+                29.996934800139492
+              ],
+              [
+                31.481791684589933,
+                29.996933042579148
+              ],
+              [
+                31.481793763693116,
+                29.996931098273432
+              ],
+              [
+                31.481795613840934,
+                29.996928985947072
+              ],
+              [
+                31.481797217215455,
+                29.99692672594296
+              ],
+              [
+                31.481798558375317,
+                29.99692434002614
+              ],
+              [
+                31.481799624404438,
+                29.996921851174324
+              ],
+              [
+                31.481800405036374,
+                29.99691928335653
+              ],
+              [
+                31.481800892753252,
+                29.996916661302244
+              ],
+              [
+                31.481801082858105,
+                29.99691401026328
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_86fb418ecb82",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_eef5386d9cb8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482112013115685,
+                29.996917596102353
+              ],
+              [
+                31.482111903769436,
+                29.996914941609653
+              ],
+              [
+                31.482111496033408,
+                29.996912309228172
+              ],
+              [
+                31.482110793834337,
+                29.99690972430916
+              ],
+              [
+                31.48210980393482,
+                29.9969072117468
+              ],
+              [
+                31.48210853586814,
+                29.996904795738455
+              ],
+              [
+                31.48210700184649,
+                29.99690249955158
+              ],
+              [
+                31.482105216643358,
+                29.996900345299704
+              ],
+              [
+                31.482103197451224,
+                29.99689835372945
+              ],
+              [
+                31.482100963716018,
+                29.996896544020718
+              ],
+              [
+                31.48209853694983,
+                29.99689493360197
+              ],
+              [
+                31.48209594052375,
+                29.996893537982416
+              ],
+              [
+                31.482093199442758,
+                29.996892370602627
+              ],
+              [
+                31.48209034010495,
+                29.996891442705103
+              ],
+              [
+                31.4820873900473,
+                29.99689076322598
+              ],
+              [
+                31.48208437768045,
+                29.996890338709033
+              ],
+              [
+                31.482081332015124,
+                29.996890173242573
+              ],
+              [
+                31.482078282382723,
+                29.99689026842013
+              ],
+              [
+                31.482075258152836,
+                29.996890623325083
+              ],
+              [
+                31.48207228845044,
+                29.99689123453953
+              ],
+              [
+                31.482069401875364,
+                29.996892096177135
+              ],
+              [
+                31.48206662622688,
+                29.996893199939855
+              ],
+              [
+                31.482063988236,
+                29.996894535197864
+              ],
+              [
+                31.482061513307993,
+                29.996896089091898
+              ],
+              [
+                31.48205922527776,
+                29.996897846657134
+              ],
+              [
+                31.48205714618028,
+                29.99689979096725
+              ],
+              [
+                31.482055296038407,
+                29.996901903297513
+              ],
+              [
+                31.482053692670018,
+                29.996904163305008
+              ],
+              [
+                31.482052351516433,
+                29.996906549224654
+              ],
+              [
+                31.482051285493714,
+                29.99690903807874
+              ],
+              [
+                31.48205050486826,
+                29.996911605898266
+              ],
+              [
+                31.48205001715794,
+                29.996914227953702
+              ],
+              [
+                31.482049827059683,
+                29.996916878993247
+              ],
+              [
+                31.482049936404284,
+                29.996919533485933
+              ],
+              [
+                31.4820503441387,
+                29.996922165867563
+              ],
+              [
+                31.482051046336256,
+                29.996924750786846
+              ],
+              [
+                31.48205203623443,
+                29.996927263349587
+              ],
+              [
+                31.48205330429997,
+                29.996929679358445
+              ],
+              [
+                31.482054838320742,
+                29.996931975545888
+              ],
+              [
+                31.482056623523295,
+                29.996934129798415
+              ],
+              [
+                31.482058642715156,
+                29.99693612136937
+              ],
+              [
+                31.482060876450415,
+                29.996937931078826
+              ],
+              [
+                31.482063303216975,
+                29.996939541498275
+              ],
+              [
+                31.482065899643743,
+                29.99694093711848
+              ],
+              [
+                31.482068640725696,
+                29.99694210449887
+              ],
+              [
+                31.48207150006471,
+                29.996943032396903
+              ],
+              [
+                31.48207445012377,
+                29.996943711876416
+              ],
+              [
+                31.48207746249216,
+                29.996944136393648
+              ],
+              [
+                31.482080508159125,
+                29.996944301860264
+              ],
+              [
+                31.482083557793185,
+                29.99694420668271
+              ],
+              [
+                31.48208658202468,
+                29.996943851777623
+              ],
+              [
+                31.482089551728592,
+                29.996943240562896
+              ],
+              [
+                31.482092438305017,
+                29.996942378924917
+              ],
+              [
+                31.482095213954626,
+                29.996941275161696
+              ],
+              [
+                31.48209785194639,
+                29.996939939903104
+              ],
+              [
+                31.482100326874978,
+                29.99693838600841
+              ],
+              [
+                31.482102614905482,
+                29.996936628442473
+              ],
+              [
+                31.48210469400291,
+                29.99693468413163
+              ],
+              [
+                31.482106544144404,
+                29.996932571800677
+              ],
+              [
+                31.48210814751212,
+                29.996930311792532
+              ],
+              [
+                31.482109488664733,
+                29.99692792587229
+              ],
+              [
+                31.482110554686248,
+                29.996925437017694
+              ],
+              [
+                31.482111335310297,
+                29.99692286919776
+              ],
+              [
+                31.48211182301907,
+                29.996920247142043
+              ],
+              [
+                31.482112013115685,
+                29.996917596102353
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_eef5386d9cb8",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_405766f24845",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482422943429327,
+                29.996921181207522
+              ],
+              [
+                31.482422834074782,
+                29.996918526714797
+              ],
+              [
+                31.48242242633049,
+                29.99691589433398
+              ],
+              [
+                31.482421724123263,
+                29.99691330941635
+              ],
+              [
+                31.482420734215772,
+                29.996910796856067
+              ],
+              [
+                31.48241946614138,
+                29.99690838085045
+              ],
+              [
+                31.48241793211235,
+                29.996906084666946
+              ],
+              [
+                31.482416146902246,
+                29.99690393041906
+              ],
+              [
+                31.482414127703613,
+                29.996901938853366
+              ],
+              [
+                31.48241189396244,
+                29.996900129149704
+              ],
+              [
+                31.482409467190887,
+                29.99689851873652
+              ],
+              [
+                31.482406870760077,
+                29.996897123122935
+              ],
+              [
+                31.482404129675054,
+                29.996895955749512
+              ],
+              [
+                31.48240127033394,
+                29.996895027858628
+              ],
+              [
+                31.482398320273752,
+                29.99689434838641
+              ],
+              [
+                31.48239530790514,
+                29.99689392387652
+              ],
+              [
+                31.482392262238864,
+                29.99689375841723
+              ],
+              [
+                31.48238921260631,
+                29.996893853602
+              ],
+              [
+                31.4823861883771,
+                29.99689420851415
+              ],
+              [
+                31.482383218676176,
+                29.99689481973566
+              ],
+              [
+                31.482380332103364,
+                29.99689568138018
+              ],
+              [
+                31.48237755645793,
+                29.996896785149566
+              ],
+              [
+                31.48237491847082,
+                29.996898120413952
+              ],
+              [
+                31.482372443547305,
+                29.996899674314005
+              ],
+              [
+                31.48237015552222,
+                29.996901431884833
+              ],
+              [
+                31.482368076430504,
+                29.996903376200077
+              ],
+              [
+                31.482366226294943,
+                29.996905488534928
+              ],
+              [
+                31.482364622933368,
+                29.99690774854646
+              ],
+              [
+                31.48236328178703,
+                29.996910134469534
+              ],
+              [
+                31.48236221577191,
+                29.996912623326406
+              ],
+              [
+                31.48236143515435,
+                29.99691519114804
+              ],
+              [
+                31.482360947452126,
+                29.996917813204917
+              ],
+              [
+                31.482360757362116,
+                29.9969204642452
+              ],
+              [
+                31.482360866715,
+                29.99692311873791
+              ],
+              [
+                31.482361274457684,
+                29.99692575111886
+              ],
+              [
+                31.482361976663395,
+                29.996928336036774
+              ],
+              [
+                31.482362966569546,
+                29.996930848597437
+              ],
+              [
+                31.482364234642805,
+                29.99693326460356
+              ],
+              [
+                31.482365768670956,
+                29.99693556078763
+              ],
+              [
+                31.48236755388048,
+                29.996937715036182
+              ],
+              [
+                31.48236957307884,
+                29.996939706602575
+              ],
+              [
+                31.48237180682006,
+                29.996941516306943
+              ],
+              [
+                31.48237423359199,
+                29.996943126720833
+              ],
+              [
+                31.482376830023483,
+                29.996944522335067
+              ],
+              [
+                31.48237957110947,
+                29.996945689709108
+              ],
+              [
+                31.482382430451793,
+                29.996946617600486
+              ],
+              [
+                31.482385380513385,
+                29.996947297073106
+              ],
+              [
+                31.482388392883543,
+                29.996947721583272
+              ],
+              [
+                31.48239143855146,
+                29.99694788704271
+              ],
+              [
+                31.482394488185662,
+                29.99694779185794
+              ],
+              [
+                31.482397512416494,
+                29.996947436945664
+              ],
+              [
+                31.482400482118923,
+                29.996946825723878
+              ],
+              [
+                31.482403368693078,
+                29.996945964078982
+              ],
+              [
+                31.482406144339652,
+                29.99694486030909
+              ],
+              [
+                31.48240878232763,
+                29.996943525044113
+              ],
+              [
+                31.482411257251734,
+                29.99694197114341
+              ],
+              [
+                31.482413545277094,
+                29.996940213571886
+              ],
+              [
+                31.482415624368755,
+                29.996938269255928
+              ],
+              [
+                31.482417474503936,
+                29.996936156920377
+              ],
+              [
+                31.48241907786483,
+                29.996933896908196
+              ],
+              [
+                31.482420419010207,
+                29.996931510984524
+              ],
+              [
+                31.48242148502412,
+                29.996929022127148
+              ],
+              [
+                31.482422265640274,
+                29.996926454305104
+              ],
+              [
+                31.482422753340945,
+                29.996923832247944
+              ],
+              [
+                31.482422943429327,
+                29.996921181207522
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_405766f24845",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_1a8c32b4dfac",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48273387379901,
+                29.996924765578772
+              ],
+              [
+                31.482733764436183,
+                29.996922111086022
+              ],
+              [
+                31.48273335668362,
+                29.99691947870589
+              ],
+              [
+                31.48273265446824,
+                29.99691689378964
+              ],
+              [
+                31.482731664552773,
+                29.99691438123142
+              ],
+              [
+                31.482730396470664,
+                29.996911965228538
+              ],
+              [
+                31.482728862434257,
+                29.996909669048414
+              ],
+              [
+                31.482727077217177,
+                29.996907514804512
+              ],
+              [
+                31.482725058012043,
+                29.996905523243367
+              ],
+              [
+                31.48272282426491,
+                29.996903713544793
+              ],
+              [
+                31.482720397487988,
+                29.996902103137156
+              ],
+              [
+                31.482717801052456,
+                29.99690070752956
+              ],
+              [
+                31.482715059963397,
+                29.996899540162477
+              ],
+              [
+                31.48271220061898,
+                29.996898612278247
+              ],
+              [
+                31.48270925055624,
+                29.996897932812924
+              ],
+              [
+                31.482706238185884,
+                29.99689750831011
+              ],
+              [
+                31.482703192518645,
+                29.99689734285799
+              ],
+              [
+                31.48270014288595,
+                29.996897438049977
+              ],
+              [
+                31.482697118657402,
+                29.99689779296929
+              ],
+              [
+                31.482694148957957,
+                29.9968984041979
+              ],
+              [
+                31.48269126238742,
+                29.996899265849322
+              ],
+              [
+                31.482688486745023,
+                29.996900369625376
+              ],
+              [
+                31.482685848761697,
+                29.99690170489614
+              ],
+              [
+                31.482683373842665,
+                29.996903258802202
+              ],
+              [
+                31.48268108582273,
+                29.996905016378623
+              ],
+              [
+                31.482679006736774,
+                29.99690696069898
+              ],
+              [
+                31.48267715660753,
+                29.996909073038438
+              ],
+              [
+                31.482675553252765,
+                29.996911333054
+              ],
+              [
+                31.482674212113675,
+                29.996913718980483
+              ],
+              [
+                31.482673146106162,
+                29.99691620784015
+              ],
+              [
+                31.482672365496487,
+                29.99691877566391
+              ],
+              [
+                31.48267187780237,
+                29.99692139772222
+              ],
+              [
+                31.48267168772059,
+                29.996924048763237
+              ],
+              [
+                31.48267179708177,
+                29.99692670325598
+              ],
+              [
+                31.482672204832717,
+                29.99692933563625
+              ],
+              [
+                31.482672907046588,
+                29.99693192055277
+              ],
+              [
+                31.482673896960712,
+                29.996934433111385
+              ],
+              [
+                31.48267516504168,
+                29.996936849114764
+              ],
+              [
+                31.482676699077214,
+                29.996939145295467
+              ],
+              [
+                31.48267848429371,
+                29.996941299540023
+              ],
+              [
+                31.482680503498568,
+                29.99694329110187
+              ],
+              [
+                31.482682737245753,
+                29.99694510080116
+              ],
+              [
+                31.48268516402305,
+                29.99694671120949
+              ],
+              [
+                31.482687760459267,
+                29.996948106817737
+              ],
+              [
+                31.48269050154929,
+                29.996949274185436
+              ],
+              [
+                31.482693360894913,
+                29.996950202070167
+              ],
+              [
+                31.48269631095906,
+                29.99695088153589
+              ],
+              [
+                31.48269932333097,
+                29.996951306038984
+              ],
+              [
+                31.482702368999842,
+                29.99695147149125
+              ],
+              [
+                31.48270541863419,
+                29.996951376299272
+              ],
+              [
+                31.48270844286435,
+                29.99695102137981
+              ],
+              [
+                31.4827114125653,
+                29.996950410150948
+              ],
+              [
+                31.482714299137186,
+                29.996949548499142
+              ],
+              [
+                31.48271707478072,
+                29.99694844472257
+              ],
+              [
+                31.48271971276492,
+                29.996947109451227
+              ],
+              [
+                31.48272218768454,
+                29.996945555544514
+              ],
+              [
+                31.482724475704746,
+                29.996943797967383
+              ],
+              [
+                31.482726554790645,
+                29.996941853646312
+              ],
+              [
+                31.482728404919513,
+                29.996939741306168
+              ],
+              [
+                31.482730008273595,
+                29.996937481289955
+              ],
+              [
+                31.48273134941173,
+                29.99693509536286
+              ],
+              [
+                31.48273241541803,
+                29.9969326065027
+              ],
+              [
+                31.4827331960263,
+                29.996930038678524
+              ],
+              [
+                31.482733683718866,
+                29.996927416619933
+              ],
+              [
+                31.48273387379901,
+                29.996924765578772
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_1a8c32b4dfac",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_818c3b048e56",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483044804224736,
+                29.996928349216127
+              ],
+              [
+                31.483044694853614,
+                29.996925694723345
+              ],
+              [
+                31.48304428709279,
+                29.996923062343896
+              ],
+              [
+                31.483043584869247,
+                29.99692047742901
+              ],
+              [
+                31.483042594945807,
+                29.99691796487287
+              ],
+              [
+                31.483041326855982,
+                29.996915548872728
+              ],
+              [
+                31.483039792812196,
+                29.996913252695972
+              ],
+              [
+                31.483038007588146,
+                29.99691109845606
+              ],
+              [
+                31.483035988376518,
+                29.996909106899462
+              ],
+              [
+                31.48303375462342,
+                29.996907297205958
+              ],
+              [
+                31.483031327841125,
+                29.996905686803895
+              ],
+              [
+                31.483028731400864,
+                29.99690429120228
+              ],
+              [
+                31.483025990307777,
+                29.996903123841534
+              ],
+              [
+                31.483023130960053,
+                29.996902195963962
+              ],
+              [
+                31.483020180894776,
+                29.996901516505524
+              ],
+              [
+                31.483017168522654,
+                29.99690109200978
+              ],
+              [
+                31.483014122854463,
+                29.996900926564837
+              ],
+              [
+                31.483011073221622,
+                29.996901021764042
+              ],
+              [
+                31.483008048993746,
+                29.99690137669054
+              ],
+              [
+                31.483005079295783,
+                29.99690198792622
+              ],
+              [
+                31.48300219272751,
+                29.996902849584558
+              ],
+              [
+                31.482999417088152,
+                29.996903953367287
+              ],
+              [
+                31.482996779108614,
+                29.99690528864442
+              ],
+              [
+                31.482994304194065,
+                29.996906842556502
+              ],
+              [
+                31.482992016179278,
+                29.99690860013851
+              ],
+              [
+                31.482989937099077,
+                29.99691054446399
+              ],
+              [
+                31.482988086976157,
+                29.99691265680804
+              ],
+              [
+                31.482986483628206,
+                29.99691491682763
+              ],
+              [
+                31.482985142496354,
+                29.99691730275755
+              ],
+              [
+                31.482984076496443,
+                29.996919791619995
+              ],
+              [
+                31.482983295894662,
+                29.99692235944588
+              ],
+              [
+                31.48298280820865,
+                29.996924981505618
+              ],
+              [
+                31.482982618135107,
+                29.99692763254737
+              ],
+              [
+                31.482982727504574,
+                29.996930287040144
+              ],
+              [
+                31.482983135263783,
+                29.996932919419734
+              ],
+              [
+                31.48298383748581,
+                29.99693550433488
+              ],
+              [
+                31.48298482740791,
+                29.99693801689142
+              ],
+              [
+                31.482986095496596,
+                29.996940432892064
+              ],
+              [
+                31.4829876295395,
+                29.99694272906939
+              ],
+              [
+                31.482989414762976,
+                29.996944883309965
+              ],
+              [
+                31.482991433974334,
+                29.996946874867252
+              ],
+              [
+                31.48299366772748,
+                29.996948684561467
+              ],
+              [
+                31.482996094510145,
+                29.99695029496424
+              ],
+              [
+                31.48299869095109,
+                29.996951690566508
+              ],
+              [
+                31.483001432045146,
+                29.99695285792786
+              ],
+              [
+                31.483004291394078,
+                29.99695378580593
+              ],
+              [
+                31.48300724146076,
+                29.996954465264764
+              ],
+              [
+                31.483010253834433,
+                29.99695488976079
+              ],
+              [
+                31.48301329950426,
+                29.996955055205884
+              ],
+              [
+                31.483016349138747,
+                29.996954960006686
+              ],
+              [
+                31.48301937336824,
+                29.996954605080052
+              ],
+              [
+                31.483022343067717,
+                29.99695399384411
+              ],
+              [
+                31.483025229637335,
+                29.99695313218539
+              ],
+              [
+                31.483028005277827,
+                29.996952028402145
+              ],
+              [
+                31.483030643258246,
+                29.996950693124433
+              ],
+              [
+                31.483033118173378,
+                29.996949139211697
+              ],
+              [
+                31.48303540618843,
+                29.996947381628985
+              ],
+              [
+                31.483037485268575,
+                29.996945437302788
+              ],
+              [
+                31.483039335391126,
+                29.996943324958043
+              ],
+              [
+                31.483040938738398,
+                29.996941064937808
+              ],
+              [
+                31.483042279869284,
+                29.996938679007283
+              ],
+              [
+                31.483043345867987,
+                29.996936190144336
+              ],
+              [
+                31.48304412646836,
+                29.996933622318036
+              ],
+              [
+                31.483044614152828,
+                29.996931000258012
+              ],
+              [
+                31.483044804224736,
+                29.996928349216127
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_818c3b048e56",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_dd3f4f04df39",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483355734706475,
+                29.99693193211957
+              ],
+              [
+                31.483355625327064,
+                29.996929277626762
+              ],
+              [
+                31.48335521755798,
+                29.99692664524799
+              ],
+              [
+                31.48335451532628,
+                29.996924060334496
+              ],
+              [
+                31.483353525394865,
+                29.99692154778041
+              ],
+              [
+                31.48335225729733,
+                29.996919131783
+              ],
+              [
+                31.483350723246165,
+                29.996916835609625
+              ],
+              [
+                31.48334893801514,
+                29.996914681373692
+              ],
+              [
+                31.483346918797007,
+                29.996912689821652
+              ],
+              [
+                31.48334468503795,
+                29.996910880133235
+              ],
+              [
+                31.483342258250286,
+                29.99690926973672
+              ],
+              [
+                31.483339661805307,
+                29.99690787414109
+              ],
+              [
+                31.483336920708176,
+                29.9969067067867
+              ],
+              [
+                31.48333406135715,
+                29.996905778915774
+              ],
+              [
+                31.48333111128933,
+                29.996905099464232
+              ],
+              [
+                31.483328098915447,
+                29.996904674975546
+              ],
+              [
+                31.4833250532463,
+                29.99690450953779
+              ],
+              [
+                31.48332200361332,
+                29.99690460474419
+              ],
+              [
+                31.483318979386116,
+                29.99690495967788
+              ],
+              [
+                31.483316009689627,
+                29.996905570920646
+              ],
+              [
+                31.483313123123626,
+                29.996906432585877
+              ],
+              [
+                31.483310347487308,
+                29.996907536375293
+              ],
+              [
+                31.483307709511546,
+                29.996908871658793
+              ],
+              [
+                31.48330523460148,
+                29.996910425576893
+              ],
+              [
+                31.48330294659185,
+                29.9969121831645
+              ],
+              [
+                31.48330086751741,
+                29.99691412749509
+              ],
+              [
+                31.483299017400807,
+                29.99691623984373
+              ],
+              [
+                31.48329741405967,
+                29.99691849986735
+              ],
+              [
+                31.48329607293506,
+                29.99692088580071
+              ],
+              [
+                31.483295006942758,
+                29.996923374665933
+              ],
+              [
+                31.483294226348868,
+                29.99692594249393
+              ],
+              [
+                31.48329373867095,
+                29.99692856455511
+              ],
+              [
+                31.483293548605648,
+                29.996931215597595
+              ],
+              [
+                31.483293657983403,
+                29.996933870090402
+              ],
+              [
+                31.483294065750872,
+                29.996936502469303
+              ],
+              [
+                31.483294767981068,
+                29.996939087383073
+              ],
+              [
+                31.48329575791114,
+                29.996941599937546
+              ],
+              [
+                31.483297026007538,
+                29.99694401593545
+              ],
+              [
+                31.483298560057825,
+                29.996946312109404
+              ],
+              [
+                31.483300345288264,
+                29.996948466345998
+              ],
+              [
+                31.483302364506123,
+                29.996950457898745
+              ],
+              [
+                31.483304598265235,
+                29.996952267587865
+              ],
+              [
+                31.48330702505327,
+                29.99695387798509
+              ],
+              [
+                31.48330962149894,
+                29.99695527358137
+              ],
+              [
+                31.48331236259703,
+                29.996956440936373
+              ],
+              [
+                31.483315221949262,
+                29.996957368807784
+              ],
+              [
+                31.483318172018492,
+                29.99695804825973
+              ],
+              [
+                31.48332118439392,
+                29.99695847274869
+              ],
+              [
+                31.4833242300647,
+                29.9969586381866
+              ],
+              [
+                31.483327279699335,
+                29.996958542980202
+              ],
+              [
+                31.483330303928156,
+                29.99695818804639
+              ],
+              [
+                31.483333273626155,
+                29.996957576803357
+              ],
+              [
+                31.483336160193502,
+                29.99695671513773
+              ],
+              [
+                31.483338935830954,
+                29.99695561134782
+              ],
+              [
+                31.48334157380759,
+                29.996954276063725
+              ],
+              [
+                31.483344048718234,
+                29.99695272214498
+              ],
+              [
+                31.48334633672815,
+                29.996950964556678
+              ],
+              [
+                31.483348415802528,
+                29.99694902022535
+              ],
+              [
+                31.483350265918755,
+                29.996946907876016
+              ],
+              [
+                31.483351869259213,
+                29.996944647851752
+              ],
+              [
+                31.483353210382862,
+                29.996942261917805
+              ],
+              [
+                31.483354276373955,
+                29.99693977305207
+              ],
+              [
+                31.48335505696644,
+                29.99693720522366
+              ],
+              [
+                31.483355544642805,
+                29.9969345831622
+              ],
+              [
+                31.483355734706475,
+                29.99693193211957
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_dd3f4f04df39",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_223824b422ef",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483666665244233,
+                29.996935514289106
+              ],
+              [
+                31.483666555856527,
+                29.99693285979627
+              ],
+              [
+                31.483666148079184,
+                29.99693022741818
+              ],
+              [
+                31.483665445839318,
+                29.996927642506062
+              ],
+              [
+                31.48366445589993,
+                29.996925129954043
+              ],
+              [
+                31.483663187794683,
+                29.99692271395937
+              ],
+              [
+                31.483661653736146,
+                29.99692041778937
+              ],
+              [
+                31.483659868498144,
+                29.99691826355742
+              ],
+              [
+                31.483657849273513,
+                29.996916272009933
+              ],
+              [
+                31.483655615508493,
+                29.996914462326597
+              ],
+              [
+                31.48365318871546,
+                29.996912851935637
+              ],
+              [
+                31.48365059226575,
+                29.996911456345984
+              ],
+              [
+                31.483647851164587,
+                29.996910288997938
+              ],
+              [
+                31.483644991810262,
+                29.996909361133678
+              ],
+              [
+                31.483642041739895,
+                29.99690868168903
+              ],
+              [
+                31.483639029364255,
+                29.996908257207416
+              ],
+              [
+                31.483635983694157,
+                29.996908091776824
+              ],
+              [
+                31.483632934061035,
+                29.996908186990442
+              ],
+              [
+                31.483629909834498,
+                29.99690854193131
+              ],
+              [
+                31.483626940139484,
+                29.99690915318115
+              ],
+              [
+                31.483624053575756,
+                29.996910014853306
+              ],
+              [
+                31.48362127794248,
+                29.996911118649383
+              ],
+              [
+                31.483618639970494,
+                29.996912453939267
+              ],
+              [
+                31.483616165064923,
+                29.996914007863364
+              ],
+              [
+                31.483613877060435,
+                29.99691576545657
+              ],
+              [
+                31.48361179799176,
+                29.996917709792292
+              ],
+              [
+                31.483609947881465,
+                29.99691982214552
+              ],
+              [
+                31.483608344547147,
+                29.996922082173175
+              ],
+              [
+                31.48360700342978,
+                29.996924468109952
+              ],
+              [
+                31.483605937445077,
+                29.996926956977962
+              ],
+              [
+                31.483605156859078,
+                29.996929524808085
+              ],
+              [
+                31.483604669189273,
+                29.99693214687069
+              ],
+              [
+                31.4836044791322,
+                29.996934797913905
+              ],
+              [
+                31.483604588518244,
+                29.99693745240674
+              ],
+              [
+                31.483604996293987,
+                29.996940084784967
+              ],
+              [
+                31.48360569853233,
+                29.996942669697358
+              ],
+              [
+                31.483606688470378,
+                29.99694518224977
+              ],
+              [
+                31.48360795657449,
+                29.996947598244937
+              ],
+              [
+                31.48360949063216,
+                29.99694989441552
+              ],
+              [
+                31.48361127586957,
+                29.996952048648122
+              ],
+              [
+                31.483613295093924,
+                29.99695404019631
+              ],
+              [
+                31.483615528859,
+                29.99695584988036
+              ],
+              [
+                31.483617955652406,
+                29.996957460272018
+              ],
+              [
+                31.483620552102803,
+                29.996958855862314
+              ],
+              [
+                31.483623293204925,
+                29.996960023210974
+              ],
+              [
+                31.483626152560465,
+                29.99696095107574
+              ],
+              [
+                31.483629102632236,
+                29.99696163052079
+              ],
+              [
+                31.48363211500942,
+                29.996962055002683
+              ],
+              [
+                31.483635160681157,
+                29.99696222043342
+              ],
+              [
+                31.48363821031593,
+                29.996962125219813
+              ],
+              [
+                31.483641234544084,
+                29.99696177027881
+              ],
+              [
+                31.483644204240605,
+                29.996961159028704
+              ],
+              [
+                31.483647090805682,
+                29.996960297356164
+              ],
+              [
+                31.483649866440093,
+                29.996959193559572
+              ],
+              [
+                31.483652504412948,
+                29.996957858269106
+              ],
+              [
+                31.483654979319112,
+                29.996956304344355
+              ],
+              [
+                31.483657267323867,
+                29.996954546750455
+              ],
+              [
+                31.48365934639249,
+                29.996952602414023
+              ],
+              [
+                31.483661196502403,
+                29.99695049006008
+              ],
+              [
+                31.483662799836047,
+                29.996948230031784
+              ],
+              [
+                31.48366414095245,
+                29.996945844094423
+              ],
+              [
+                31.483665206935942,
+                29.996943355225895
+              ],
+              [
+                31.483665987520535,
+                29.996940787395367
+              ],
+              [
+                31.483666475188794,
+                29.99693816533246
+              ],
+              [
+                31.483666665244233,
+                29.996935514289106
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_223824b422ef",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_2fc6f3499be8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483977595837985,
+                29.996939095724734
+              ],
+              [
+                31.483977486441997,
+                29.996936441231878
+              ],
+              [
+                31.483977078656377,
+                29.996933808854457
+              ],
+              [
+                31.483976376408364,
+                29.99693122394372
+              ],
+              [
+                31.483975386461,
+                29.996928711393775
+              ],
+              [
+                31.483974118348033,
+                29.996926295401835
+              ],
+              [
+                31.48397258428212,
+                29.996923999235207
+              ],
+              [
+                31.483970799037145,
+                29.996921845007236
+              ],
+              [
+                31.483968779806023,
+                29.99691985346431
+              ],
+              [
+                31.483966546035035,
+                29.996918043786046
+              ],
+              [
+                31.483964119236635,
+                29.99691643340065
+              ],
+              [
+                31.483961522782202,
+                29.996915037816994
+              ],
+              [
+                31.483958781677007,
+                29.996913870475286
+              ],
+              [
+                31.483955922319367,
+                29.996912942617673
+              ],
+              [
+                31.483952972246463,
+                29.996912263179922
+              ],
+              [
+                31.48394995986907,
+                29.996911838705373
+              ],
+              [
+                31.483946914198008,
+                29.996911673281954
+              ],
+              [
+                31.483943864564747,
+                29.996911768502788
+              ],
+              [
+                31.48394084033888,
+                29.996912123450834
+              ],
+              [
+                31.483937870645338,
+                29.996912734707752
+              ],
+              [
+                31.48393498408388,
+                29.99691359638681
+              ],
+              [
+                31.483932208453645,
+                29.996914700189567
+              ],
+              [
+                31.483929570485447,
+                29.996916035485828
+              ],
+              [
+                31.48392709558436,
+                29.996917589415936
+              ],
+              [
+                31.483924807585016,
+                29.996919347014735
+              ],
+              [
+                31.483922728522106,
+                29.99692129135557
+              ],
+              [
+                31.483920878418136,
+                29.996923403713403
+              ],
+              [
+                31.48391927509062,
+                29.996925663745078
+              ],
+              [
+                31.4839179339805,
+                29.996928049685284
+              ],
+              [
+                31.483916868003405,
+                29.996930538556086
+              ],
+              [
+                31.483916087425296,
+                29.996933106388322
+              ],
+              [
+                31.483915599763595,
+                29.99693572845237
+              ],
+              [
+                31.483915409714758,
+                29.996938379496324
+              ],
+              [
+                31.48391551910909,
+                29.996941033989184
+              ],
+              [
+                31.483915926893093,
+                29.99694366636673
+              ],
+              [
+                31.4839166291396,
+                29.996946251277734
+              ],
+              [
+                31.483917619085616,
+                29.996948763828073
+              ],
+              [
+                31.48391888719745,
+                29.996951179820524
+              ],
+              [
+                31.48392042126249,
+                29.996953475987716
+              ],
+              [
+                31.483922206506875,
+                29.996955630216338
+              ],
+              [
+                31.483924225737734,
+                29.996957621759975
+              ],
+              [
+                31.48392645950877,
+                29.996959431438942
+              ],
+              [
+                31.483928886307545,
+                29.996961041825042
+              ],
+              [
+                31.48393148276266,
+                29.996962437409366
+              ],
+              [
+                31.483934223868822,
+                29.99696360475167
+              ],
+              [
+                31.483937083227662,
+                29.996964532609788
+              ],
+              [
+                31.48394003330198,
+                29.996965212047936
+              ],
+              [
+                31.48394304568092,
+                29.996965636522766
+              ],
+              [
+                31.48394609135361,
+                29.996965801946324
+              ],
+              [
+                31.48394914098853,
+                29.996965706725504
+              ],
+              [
+                31.48395216521601,
+                29.996965351777327
+              ],
+              [
+                31.483955134911053,
+                29.996964740520134
+              ],
+              [
+                31.483958021473867,
+                29.996963878840692
+              ],
+              [
+                31.483960797105237,
+                29.99696277503742
+              ],
+              [
+                31.483963435074305,
+                29.996961439740588
+              ],
+              [
+                31.48396590997598,
+                29.99695988580981
+              ],
+              [
+                31.483968197975596,
+                29.996958128210334
+              ],
+              [
+                31.483970277038456,
+                29.99695618386877
+              ],
+              [
+                31.48397212714205,
+                29.99695407151024
+              ],
+              [
+                31.483973730468882,
+                29.996951811477906
+              ],
+              [
+                31.48397507157804,
+                29.996949425537117
+              ],
+              [
+                31.483976137553924,
+                29.996946936665804
+              ],
+              [
+                31.48397691813063,
+                29.99694436883316
+              ],
+              [
+                31.483977405790785,
+                29.996941746768833
+              ],
+              [
+                31.483977595837985,
+                29.996939095724734
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_2fc6f3499be8",
+          "feature_type": "tree",
+          "canopy_radius_m": 3.0,
+          "canopy_source": "radius of the drawn circle",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('TREE_CANOPY')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_6d177cf49452",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48085952962477,
+                29.995436906775083
+              ],
+              [
+                31.48417607136969,
+                29.995475139908002
+              ],
+              [
+                31.484175248697216,
+                29.99552926858994
+              ],
+              [
+                31.48085870515402,
+                29.995491035374013
+              ],
+              [
+                31.48085952962477,
+                29.995436906775083
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_6d177cf49452",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_b2cbf9bb47a7",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48085870515402,
+                29.995491035374013
+              ],
+              [
+                31.480920890286782,
+                29.995491753014928
+              ],
+              [
+                31.48090247727502,
+                29.996700624971083
+              ],
+              [
+                31.48084029138921,
+                29.996699907295383
+              ],
+              [
+                31.48085870515402,
+                29.995491035374013
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_b2cbf9bb47a7",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_2475ef84d28d",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.484113063447147,
+                29.995528552485247
+              ],
+              [
+                31.484175248697216,
+                29.99552926858994
+              ],
+              [
+                31.48413575778517,
+                29.998127444774855
+              ],
+              [
+                31.484073570916536,
+                29.998126728595555
+              ],
+              [
+                31.484113063447147,
+                29.995528552485247
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_2475ef84d28d",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_df486adf9e1b",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481002704607693,
+                29.99556488129317
+              ],
+              [
+                31.482992631574593,
+                29.99558782911705
+              ],
+              [
+                31.48299153381631,
+                29.995660000652006
+              ],
+              [
+                31.481001605410775,
+                29.99563705276171
+              ],
+              [
+                31.481002704607693,
+                29.99556488129317
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_df486adf9e1b",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_63ac65b0eaef",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481001605410775,
+                29.99563705276171
+              ],
+              [
+                31.482369680942938,
+                29.99565283266531
+              ],
+              [
+                31.482369406390355,
+                29.99567087554373
+              ],
+              [
+                31.481001330610926,
+                29.995655095628706
+              ],
+              [
+                31.481001605410775,
+                29.99563705276171
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_63ac65b0eaef",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_60d47fe0f90d",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482784249500284,
+                29.99565761164927
+              ],
+              [
+                31.48299153381631,
+                29.995660000652006
+              ],
+              [
+                31.48298659385473,
+                29.995984772549082
+              ],
+              [
+                31.482779308864338,
+                29.995982383515226
+              ],
+              [
+                31.482784249500284,
+                29.99565761164927
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_60d47fe0f90d",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_e967ef1092d9",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481001330610926,
+                29.995655095628706
+              ],
+              [
+                31.481125701091464,
+                29.995656530753532
+              ],
+              [
+                31.481121304619585,
+                29.99594521663518
+              ],
+              [
+                31.480996933779387,
+                29.995943781493732
+              ],
+              [
+                31.481001330610926,
+                29.995655095628706
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_e967ef1092d9",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_a05020c8742c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481498812586935,
+                29.995660835423493
+              ],
+              [
+                31.48174755362877,
+                29.99566370461637
+              ],
+              [
+                31.481743158955197,
+                29.995952390581074
+              ],
+              [
+                31.481494417194035,
+                29.995949521354976
+              ],
+              [
+                31.481498812586935,
+                29.995660835423493
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_a05020c8742c",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_394097226e61",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48212066525881,
+                29.995668007525044
+              ],
+              [
+                31.482369406390355,
+                29.99567087554373
+              ],
+              [
+                31.482365013515082,
+                29.995959561591466
+              ],
+              [
+                31.482116271664225,
+                29.995956693539572
+              ],
+              [
+                31.48212066525881,
+                29.995668007525044
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_394097226e61",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_28f8c32f9a5a",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480996933779387,
+                29.995943781493732
+              ],
+              [
+                31.482365013515082,
+                29.995959561591466
+              ],
+              [
+                31.482364738958267,
+                29.99597760446901
+              ],
+              [
+                31.480996658975297,
+                29.995961824359863
+              ],
+              [
+                31.480996933779387,
+                29.995943781493732
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_28f8c32f9a5a",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_68dc0cf31c91",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480996658975297,
+                29.995961824359863
+              ],
+              [
+                31.48298659385473,
+                29.995984772549082
+              ],
+              [
+                31.482985496074534,
+                29.996056944079474
+              ],
+              [
+                31.48099555975644,
+                29.996033995823833
+              ],
+              [
+                31.480996658975297,
+                29.995961824359863
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_68dc0cf31c91",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_dacdbaa36707",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48211489865283,
+                29.996046907916387
+              ],
+              [
+                31.482301455206212,
+                29.996049059007124
+              ],
+              [
+                31.482298709501933,
+                29.99622948777246
+              ],
+              [
+                31.482112152611364,
+                29.996227336666156
+              ],
+              [
+                31.48211489865283,
+                29.996046907916387
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_dacdbaa36707",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_2166e55a8a47",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48279893944719,
+                29.99605479395747
+              ],
+              [
+                31.482985496074534,
+                29.996056944079474
+              ],
+              [
+                31.482982751606613,
+                29.996237372901867
+              ],
+              [
+                31.482796194642077,
+                29.996235222764298
+              ],
+              [
+                31.48279893944719,
+                29.99605479395747
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_2166e55a8a47",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_09c6ad1babcf",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482112152611364,
+                29.996227336666156
+              ],
+              [
+                31.482982751606613,
+                29.996237372901867
+              ],
+              [
+                31.482981928261385,
+                29.99629150154757
+              ],
+              [
+                31.482111328794073,
+                29.996281465290068
+              ],
+              [
+                31.482112152611364,
+                29.996227336666156
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_09c6ad1babcf",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_106146c0bb3c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482111328794073,
+                29.996281465290068
+              ],
+              [
+                31.48223570011964,
+                29.996282899393403
+              ],
+              [
+                31.482234601783013,
+                29.996355070895383
+              ],
+              [
+                31.482110230367518,
+                29.9963536367879
+              ],
+              [
+                31.482111328794073,
+                29.996281465290068
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_106146c0bb3c",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_ed9089d9b192",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482857556882017,
+                29.996290068148763
+              ],
+              [
+                31.484018356771333,
+                29.996303441971193
+              ],
+              [
+                31.48401616267173,
+                29.99644778509326
+              ],
+              [
+                31.482855361103937,
+                29.996434411193405
+              ],
+              [
+                31.482857556882017,
+                29.996290068148763
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_ed9089d9b192",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_25e97fe9f3e8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480990888031805,
+                29.9963407245365
+              ],
+              [
+                31.482234601783013,
+                29.996355070895383
+              ],
+              [
+                31.482233503442387,
+                29.996427242396546
+              ],
+              [
+                31.480989788792005,
+                29.996412895996137
+              ],
+              [
+                31.480990888031805,
+                29.9963407245365
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_25e97fe9f3e8",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_d700fc9be098",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480989788792005,
+                29.996412895996137
+              ],
+              [
+                31.481114160216666,
+                29.99641433116458
+              ],
+              [
+                31.481111137533926,
+                29.996612802685704
+              ],
+              [
+                31.48098676586199,
+                29.996611367505835
+              ],
+              [
+                31.480989788792005,
+                29.996412895996137
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_d700fc9be098",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_076bf02901ca",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48148727454449,
+                29.996418635965362
+              ],
+              [
+                31.481736017474574,
+                29.99642150524545
+              ],
+              [
+                31.481732996028214,
+                29.99661997682369
+              ],
+              [
+                31.481484252603583,
+                29.99661710752077
+              ],
+              [
+                31.48148727454449,
+                29.996418635965362
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_076bf02901ca",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_fca0e1651833",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48210913193698,
+                29.99642580828491
+              ],
+              [
+                31.482233503442387,
+                29.996427242396546
+              ],
+              [
+                31.48223048298513,
+                29.996625714020446
+              ],
+              [
+                31.482106111232447,
+                29.996624279897393
+              ],
+              [
+                31.48210913193698,
+                29.99642580828491
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_fca0e1651833",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_be133db8a833",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482855361103937,
+                29.996434411193405
+              ],
+              [
+                31.482979732663143,
+                29.996435844600512
+              ],
+              [
+                31.482976713689546,
+                29.99663431629289
+              ],
+              [
+                31.482852341883063,
+                29.996632882874373
+              ],
+              [
+                31.482855361103937,
+                29.996434411193405
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_be133db8a833",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_6e7623d8488c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483352847394546,
+                29.996440144117287
+              ],
+              [
+                31.483601590593622,
+                29.996443009874692
+              ],
+              [
+                31.483598572856405,
+                29.996641481624103
+              ],
+              [
+                31.483349829162773,
+                29.99663861584389
+              ],
+              [
+                31.483352847394546,
+                29.996440144117287
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_6e7623d8488c",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_914199a23ffe",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483974705459435,
+                29.99644730763012
+              ],
+              [
+                31.48401616267173,
+                29.99644778509326
+              ],
+              [
+                31.48401314575877,
+                29.996646256880698
+              ],
+              [
+                31.483971688464052,
+                29.996645779413743
+              ],
+              [
+                31.483974705459435,
+                29.99644730763012
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_914199a23ffe",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_7ed2935d8356",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480837542970107,
+                29.99688033592043
+              ],
+              [
+                31.48089972896831,
+                29.996881053601328
+              ],
+              [
+                31.4808813146702,
+                29.998089925290376
+              ],
+              [
+                31.48081912791889,
+                29.998089207574683
+              ],
+              [
+                31.480837542970107,
+                29.99688033592043
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_7ed2935d8356",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_da11d309a1e6",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480981269548312,
+                29.996972224780173
+              ],
+              [
+                31.481105641669846,
+                29.996973659980803
+              ],
+              [
+                31.481102618902096,
+                29.99717213148428
+              ],
+              [
+                31.48097824653328,
+                29.99717069627222
+              ],
+              [
+                31.480981269548312,
+                29.996972224780173
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_da11d309a1e6",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_89125de865bf",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481478758088294,
+                29.996977964878173
+              ],
+              [
+                31.481727502412127,
+                29.996980834222615
+              ],
+              [
+                31.481724480880782,
+                29.997179305783202
+              ],
+              [
+                31.481475736062393,
+                29.997176436415913
+              ],
+              [
+                31.481478758088294,
+                29.996977964878173
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_89125de865bf",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_6ab5a7edd9f0",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482100618965156,
+                29.996985137358607
+              ],
+              [
+                31.48234936337869,
+                29.996988005528806
+              ],
+              [
+                31.482346343083766,
+                29.997186477146467
+              ],
+              [
+                31.482097598175663,
+                29.997183608953442
+              ],
+              [
+                31.482100618965156,
+                29.996985137358607
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_6ab5a7edd9f0",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_0391d6edfd11",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482722480066247,
+                29.99699230690341
+              ],
+              [
+                31.48297122456945,
+                29.99699517389935
+              ],
+              [
+                31.482968205510936,
+                29.997193645574082
+              ],
+              [
+                31.48271946051317,
+                29.997190778555314
+              ],
+              [
+                31.482722480066247,
+                29.99699230690341
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_0391d6edfd11",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_88354090f487",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483344341391483,
+                29.99699947351258
+              ],
+              [
+                31.483593085984307,
+                29.99700233933427
+              ],
+              [
+                31.483590068162222,
+                29.997200811066037
+              ],
+              [
+                31.48334132307482,
+                29.99719794522153
+              ],
+              [
+                31.483344341391483,
+                29.99699947351258
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_88354090f487",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_4e570d610640",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48396620294076,
+                29.99700663718612
+              ],
+              [
+                31.48400766038534,
+                29.997007114659976
+              ],
+              [
+                31.48400464338753,
+                29.997205586429747
+              ],
+              [
+                31.483963185860517,
+                29.99720510895209
+              ],
+              [
+                31.48396620294076,
+                29.99700663718612
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_4e570d610640",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_dba3aa374d09",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.480971650759393,
+                29.997603724960417
+              ],
+              [
+                31.481096023667746,
+                29.997605160197402
+              ],
+              [
+                31.481093000804,
+                29.997803631680945
+              ],
+              [
+                31.48096862764837,
+                29.99780219643253
+              ],
+              [
+                31.480971650759393,
+                29.997603724960417
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_dba3aa374d09",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_189f5ef7a567",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.481469142446638,
+                29.997609465203794
+              ],
+              [
+                31.481717888344104,
+                29.99761233462091
+              ],
+              [
+                31.48171486671682,
+                29.99781080616157
+              ],
+              [
+                31.481466120324775,
+                29.997807936721607
+              ],
+              [
+                31.481469142446638,
+                29.997609465203794
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_189f5ef7a567",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_463763b2c1f4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.482091007257587,
+                29.99761663786589
+              ],
+              [
+                31.482339753244755,
+                29.997619506108737
+              ],
+              [
+                31.482336732853927,
+                29.99781797770647
+              ],
+              [
+                31.482087986372175,
+                29.99781510944079
+              ],
+              [
+                31.482091007257587,
+                29.99761663786589
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_463763b2c1f4",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_0ef5158217e5",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48271287229277,
+                29.997623807592287
+              ],
+              [
+                31.48296161836961,
+                29.997626674660836
+              ],
+              [
+                31.482958599215234,
+                29.997825146315634
+              ],
+              [
+                31.48270985264381,
+                29.99782227922426
+              ],
+              [
+                31.48271287229277,
+                29.997623807592287
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_0ef5158217e5",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_7e19570bb6c4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483334737552106,
+                29.99763097438296
+              ],
+              [
+                31.483583483718572,
+                29.99763384027724
+              ],
+              [
+                31.483580465800653,
+                29.997832311989075
+              ],
+              [
+                31.4833317191396,
+                29.997829446071982
+              ],
+              [
+                31.483334737552106,
+                29.99763097438296
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_7e19570bb6c4",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_0afe416197c2",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.483956603035484,
+                29.99763813823793
+              ],
+              [
+                31.483998060742344,
+                29.997638615723883
+              ],
+              [
+                31.483995043648726,
+                29.997837087473727
+              ],
+              [
+                31.48395358585944,
+                29.99783660998398
+              ],
+              [
+                31.483956603035484,
+                29.99763813823793
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_0afe416197c2",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ftr_cc748ebfb7af",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                31.48081912791889,
+                29.998089207574683
+              ],
+              [
+                31.48413575778517,
+                29.998127444774855
+              ],
+              [
+                31.484134935002977,
+                29.998181573433964
+              ],
+              [
+                31.480818303338175,
+                29.99814333615078
+              ],
+              [
+                31.48081912791889,
+                29.998089207574683
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "feature_id": "ftr_cc748ebfb7af",
+          "feature_type": "open_space",
+          "review_status": "auto_classified",
+          "classification_source": "keyword in DXF layer ('OPEN_SPACE_BARE')",
+          "classification_confidence": "medium",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "summary": {
+    "status": "extracted",
+    "source_crs": "EPSG:32636",
+    "features_extracted": 82,
+    "by_type": {
+      "site_boundary": 1,
+      "road": 7,
+      "open_space": 42,
+      "building": 17,
+      "green_space": 2,
+      "parking": 2,
+      "water": 1,
+      "tree": 10
+    },
+    "needs_review": 0,
+    "notes": [
+      "Entities not used as plan geometry: 19 TEXT."
+    ],
+    "units_unconfirmed": false,
+    "skipped_entities": {
+      "TEXT": 19
+    },
+    "quality": {
+      "feature_count": 82,
+      "needs_review": [],
+      "unclassified": [],
+      "building_overlaps": [],
+      "outside_site": [],
+      "buildings_without_height": [
+        "ftr_49a9203a71f9",
+        "ftr_93f63c7223c4",
+        "ftr_1f2f4f043453",
+        "ftr_7d9c6a95cef5",
+        "ftr_c55ee3fff2bd",
+        "ftr_009ea4c75c55",
+        "ftr_fbf12a3f2902",
+        "ftr_a5e2ce895ea5",
+        "ftr_61decfdc107f",
+        "ftr_c11cc699b9f1",
+        "ftr_c2d7a5610cb8",
+        "ftr_6f02e2357858",
+        "ftr_3a876d98001d",
+        "ftr_4ea073902e1d",
+        "ftr_61956993a6e6",
+        "ftr_ab34786c0ec9",
+        "ftr_c24c82142c04"
+      ],
+      "units_unconfirmed": [],
+      "boundary_conflict": null
+    },
+    "enabled_analyses": [
+      "Building coverage and footprint metrics",
+      "Planned green-space proportion",
+      "Scenario creation and comparison"
+    ]
+  }
+}

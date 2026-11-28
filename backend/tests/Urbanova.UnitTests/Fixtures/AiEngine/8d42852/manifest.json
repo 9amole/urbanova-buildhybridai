@@ -1,0 +1,53 @@
+{
+  "schema": "urbanova.ai-engine-fixtures/v1",
+  "aiRepoUrl": "https://github.com/Urbanoova/urbanova-1.1",
+  "aiSha": "8d428521c5ef418e8e7f5d7bf8880efc2b057dd3",
+  "fixtureDirectory": "backend/tests/Urbanova.UnitTests/Fixtures/AiEngine/8d42852",
+  "note": "Four files copied byte-for-byte from the pinned AI evidence repository (hashes verified). These are upstream examples, not real captures of a live service and are not schema-validated anywhere.",
+  "files": [
+    {
+      "file": "health.json",
+      "sourceRepoUrl": "https://github.com/Urbanoova/urbanova-1.1",
+      "aiSha": "8d428521c5ef418e8e7f5d7bf8880efc2b057dd3",
+      "sourcePath": "examples/service/health.json",
+      "sha256": "A1C8EC185A4F1B93F74AED79F0F15BF2E7D793C7C95C3ADE9BBCC1B4F168F067",
+      "byteLength": 103,
+      "verificationDate": "2026-11-25",
+      "purpose": "Example /internal/health payload used by AIEngineHttpProbeClient unit tests (fixture parsing of the upstream health contract).",
+      "kind": "mock snapshot"
+    },
+    {
+      "file": "ready.json",
+      "sourceRepoUrl": "https://github.com/Urbanoova/urbanova-1.1",
+      "aiSha": "8d428521c5ef418e8e7f5d7bf8880efc2b057dd3",
+      "sourcePath": "examples/service/ready.json",
+      "sha256": "32064F5D70E73F443F057AFC8AEEB3593AA68598ED012DE11B5E66163E617F56",
+      "byteLength": 740,
+      "verificationDate": "2026-11-25",
+      "purpose": "Example /internal/ready 200 payload used by AIEngineHttpProbeClient unit tests (fixture parsing of the upstream readiness contract).",
+      "kind": "mock snapshot"
+    },
+    {
+      "file": "error.401.json",
+      "sourceRepoUrl": "https://github.com/Urbanoova/urbanova-1.1",
+      "aiSha": "8d428521c5ef418e8e7f5d7bf8880efc2b057dd3",
+      "sourcePath": "examples/service/error.401.json",
+      "sha256": "160911CCB0361B47DC0601664B21822A6E0312D67124D21A5F41E398186C54CC",
+      "byteLength": 190,
+      "verificationDate": "2026-11-25",
+      "purpose": "Upstream 401 ErrorBody snapshot used by AIEngineHttpProbeClient unit tests (ErrorBody parsing for readiness).",
+      "kind": "error snapshot"
+    },
+    {
+      "file": "error.503.json",
+      "sourceRepoUrl": "https://github.com/Urbanoova/urbanova-1.1",
+      "aiSha": "8d428521c5ef418e8e7f5d7bf8880efc2b057dd3",
+      "sourcePath": "examples/service/error.503.json",
+      "sha256": "322D8405AD72E5DFD33B474708F75BDED051257A8D35694FA36D1F3B32864346",
+      "byteLength": 236,
+      "verificationDate": "2026-11-25",
+      "purpose": "Upstream 503 not_ready ErrorBody snapshot used by AIEngineHttpProbeClient unit tests (ErrorBody parsing plus Retry-After=30 behavior).",
+      "kind": "error snapshot"
+    }
+  ]
+}

@@ -1,0 +1,4802 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "URBANOVA engine service",
+    "description": "Private internal service called by the backend's job worker (ADR-003). Every route except /internal/health needs the X-Service-Key header. Errors always use ErrorBody.",
+    "version": "2.0"
+  },
+  "paths": {
+    "/internal/health": {
+      "get": {
+        "tags": [
+          "probes"
+        ],
+        "summary": "Liveness (no key)",
+        "operationId": "health_internal_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/ready": {
+      "get": {
+        "tags": [
+          "probes"
+        ],
+        "summary": "Readiness checks",
+        "operationId": "ready_internal_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/analyse": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Run an analysis job (deadline 14 min)",
+        "operationId": "analyse_internal_v2_analyse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/extract-plan": {
+      "post": {
+        "tags": [
+          "extraction"
+        ],
+        "summary": "Drawing (GeoJSON or DXF) to reviewable features (within 60 s)",
+        "operationId": "extract_plan_internal_v2_extract_plan_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_extract_plan_internal_v2_extract_plan_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractPlanResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/extract-rules": {
+      "post": {
+        "tags": [
+          "extraction"
+        ],
+        "summary": "Planning document (PDF, English or Arabic, scans by OCR) to rule candidates (within 60 s)",
+        "operationId": "extract_rules_internal_v2_extract_rules_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_extract_rules_internal_v2_extract_rules_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractRulesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/ai/insights": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Ai Insights",
+        "operationId": "ai_insights_internal_v2_ai_insights_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InsightsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/ai/ask": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Ai Ask",
+        "operationId": "ai_ask_internal_v2_ai_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/ai/chat": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Ai Chat",
+        "operationId": "ai_chat_internal_v2_ai_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/ai/what-if": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "mode 'parse': sentence to a structured change (AI); mode 'apply': change a copy of the design (no AI)",
+        "operationId": "ai_what_if_internal_v2_ai_what_if_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/WhatIfParseRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WhatIfApplyRequest"
+                  }
+                ],
+                "title": "Env",
+                "discriminator": {
+                  "propertyName": "mode",
+                  "mapping": {
+                    "parse": "#/components/schemas/WhatIfParseRequest",
+                    "apply": "#/components/schemas/WhatIfApplyRequest"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/WhatIfParseResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WhatIfApplyResponse"
+                    }
+                  ],
+                  "title": "Response 200 Ai What If Internal V2 Ai What If Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v2/report": {
+      "post": {
+        "tags": [
+          "report"
+        ],
+        "summary": "Report PDF and HTML in English or Arabic, written to the FileStore (within 60 s)",
+        "operationId": "report_internal_v2_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AiAnswer": {
+        "properties": {
+          "generated_by": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "fallback",
+              "rule"
+            ],
+            "title": "Generated By",
+            "description": "ai: written by a model and checked; fallback: the automatic answer because AI was off, over quota or failed the check; rule: a fixed answer (refusal or no AI needed)."
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ai_disabled",
+                  "ai_quota",
+                  "ai_failed",
+                  "local_only_unavailable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "generated_by"
+        ],
+        "title": "AiAnswer"
+      },
+      "AnalyseRequest": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id",
+            "description": "The backend's AnalysisJob id. A second call with a job_id that is still running gets 409."
+          },
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id",
+            "description": "Organisation id; used only for cache isolation and logs."
+          },
+          "output_prefix": {
+            "type": "string",
+            "title": "Output Prefix",
+            "description": "Where the engine writes its files in the FileStore: exactly tenants/<tenant_id>/jobs/<job_id>."
+          },
+          "request": {
+            "$ref": "#/components/schemas/AnalysisRequest",
+            "description": "The analysis request (contract 1.x or 2.0), see schemas/analysis_request.schema.json."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "tenant_id",
+          "output_prefix",
+          "request"
+        ],
+        "title": "AnalyseRequest"
+      },
+      "AnalyseResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "2.0",
+            "title": "Contract Version"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AnalysisResult-Output"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/OutputFile"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "timings": {
+            "$ref": "#/components/schemas/Timings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "contract_version",
+          "result",
+          "files",
+          "timings"
+        ],
+        "title": "AnalyseResponse"
+      },
+      "AnalysisRequest": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "enum": [
+              "1.0",
+              "1.1",
+              "1.2",
+              "1.3",
+              "2.0"
+            ],
+            "title": "Contract Version"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id",
+            "description": "Caller's identifier; echoed in the result and used as the project id in provenance."
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "objectives": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "main_concerns",
+                "surface_heat",
+                "vegetation",
+                "shade",
+                "compare_alternatives",
+                "planning_compliance",
+                "data_gaps"
+              ]
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "designs": {
+            "items": {
+              "$ref": "#/components/schemas/Design"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Designs",
+            "description": "0 designs = site-only analysis. At most 1 baseline + 5 alternatives. All designs share the same site data and settings, so they are comparable."
+          },
+          "rules": {
+            "$ref": "#/components/schemas/Rules"
+          },
+          "rates": {
+            "items": {
+              "$ref": "#/components/schemas/Rate"
+            },
+            "type": "array",
+            "title": "Rates"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "compare": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompareRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "contract_version",
+          "site"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisResult-Input": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "title": "Contract Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "analysis_version": {
+            "type": "string",
+            "title": "Analysis Version",
+            "description": "Version of the analysis methods; results with different versions are not comparable."
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "input_fingerprint": {
+            "type": "string",
+            "title": "Input Fingerprint",
+            "description": "SHA-256 (16 hex) of the normalised request; identical inputs give an identical fingerprint."
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "usage_context": {
+            "type": "string",
+            "enum": [
+              "non_commercial_evaluation",
+              "commercial"
+            ],
+            "title": "Usage Context"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "partially_succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "designs": {
+            "items": {
+              "$ref": "#/components/schemas/DesignResult-Input"
+            },
+            "type": "array",
+            "title": "Designs"
+          },
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/Dataset"
+            },
+            "type": "array",
+            "title": "Datasets"
+          },
+          "provider_requests": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Provider Requests",
+            "description": "One entry per outbound request or cache hit; secrets are redacted."
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "description": "Statements that apply to every result of this build (e.g. provisional thresholds)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_version",
+          "engine_version",
+          "analysis_version",
+          "request_id",
+          "input_fingerprint",
+          "generated_at",
+          "usage_context",
+          "status",
+          "designs",
+          "datasets",
+          "provider_requests",
+          "comparison",
+          "warnings",
+          "limitations"
+        ],
+        "title": "AnalysisResult"
+      },
+      "AnalysisResult-Output": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "title": "Contract Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "analysis_version": {
+            "type": "string",
+            "title": "Analysis Version",
+            "description": "Version of the analysis methods; results with different versions are not comparable."
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "input_fingerprint": {
+            "type": "string",
+            "title": "Input Fingerprint",
+            "description": "SHA-256 (16 hex) of the normalised request; identical inputs give an identical fingerprint."
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "usage_context": {
+            "type": "string",
+            "enum": [
+              "non_commercial_evaluation",
+              "commercial"
+            ],
+            "title": "Usage Context"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "partially_succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "designs": {
+            "items": {
+              "$ref": "#/components/schemas/DesignResult-Output"
+            },
+            "type": "array",
+            "title": "Designs"
+          },
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/Dataset"
+            },
+            "type": "array",
+            "title": "Datasets"
+          },
+          "provider_requests": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Provider Requests",
+            "description": "One entry per outbound request or cache hit; secrets are redacted."
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "description": "Statements that apply to every result of this build (e.g. provisional thresholds)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_version",
+          "engine_version",
+          "analysis_version",
+          "request_id",
+          "input_fingerprint",
+          "generated_at",
+          "usage_context",
+          "status",
+          "designs",
+          "datasets",
+          "provider_requests",
+          "comparison",
+          "warnings",
+          "limitations"
+        ],
+        "title": "AnalysisResult"
+      },
+      "AskRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "For logs only. The per-user daily AI limit (60) is enforced by the backend."
+          },
+          "ai_allowed": {
+            "type": "boolean",
+            "title": "Ai Allowed",
+            "description": "False: the automatic (rule-based) answer, never a call to an AI provider.",
+            "default": false
+          },
+          "local_only": {
+            "type": "boolean",
+            "title": "Local Only",
+            "description": "True: only local models; when none is configured, the automatic answer.",
+            "default": false
+          },
+          "result": {
+            "$ref": "#/components/schemas/AnalysisResult-Input",
+            "description": "The AnalysisResult the backend stored. The engine keeps nothing between calls."
+          },
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id",
+            "description": "Which design in the result; default the baseline, else the first design."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "result",
+          "question"
+        ],
+        "title": "AskRequest"
+      },
+      "Body_extract_plan_internal_v2_extract_plan_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "GeoJSON or DXF drawing"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site",
+            "description": "The site as JSON: {latitude, longitude, boundary?}"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id"
+          },
+          "epsg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epsg",
+            "description": "EPSG code of a DXF, e.g. 32636"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "site",
+          "tenant_id"
+        ],
+        "title": "Body_extract_plan_internal_v2_extract_plan_post"
+      },
+      "Body_extract_rules_internal_v2_extract_rules_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "PDF planning document"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "tenant_id"
+        ],
+        "title": "Body_extract_rules_internal_v2_extract_rules_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "For logs only. The per-user daily AI limit (60) is enforced by the backend."
+          },
+          "ai_allowed": {
+            "type": "boolean",
+            "title": "Ai Allowed",
+            "description": "False: the automatic (rule-based) answer, never a call to an AI provider.",
+            "default": false
+          },
+          "local_only": {
+            "type": "boolean",
+            "title": "Local Only",
+            "description": "True: only local models; when none is configured, the automatic answer.",
+            "default": false
+          },
+          "result": {
+            "$ref": "#/components/schemas/AnalysisResult-Input",
+            "description": "The AnalysisResult the backend stored. The engine keeps nothing between calls."
+          },
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id",
+            "description": "Which design in the result; default the baseline, else the first design."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatTurn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "History",
+            "description": "Earlier turns, oldest first (at most 20)."
+          },
+          "site_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Name",
+            "description": "The project's name, so a question naming this site is not refused as another site."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "result",
+          "question"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatTurn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "text"
+        ],
+        "title": "ChatTurn"
+      },
+      "Check": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "fail"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Check"
+      },
+      "ClimatePeriod": {
+        "properties": {
+          "start_year": {
+            "type": "integer",
+            "minimum": 1981.0,
+            "title": "Start Year",
+            "description": "First calendar year of the climate baseline."
+          },
+          "end_year": {
+            "type": "integer",
+            "title": "End Year",
+            "description": "Last completed calendar year; at most 30 years after start_year."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_year",
+          "end_year"
+        ],
+        "title": "ClimatePeriod"
+      },
+      "CompareRequest": {
+        "properties": {
+          "baseline_id": {
+            "type": "string",
+            "title": "Baseline Id"
+          },
+          "alternative_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Alternative Ids"
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Criterion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Criteria",
+            "description": "Optional weighted scoring; omit for a plain comparison (then there is no winner). Metric ids from comparison.CRITERIA, incl. the derived 'cost_typical' and 'compliance_failures'."
+          },
+          "budget_amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Amount",
+            "description": "Optional budget: a design over it, or without a complete price, cannot be the best."
+          },
+          "budget_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 3,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Currency"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "baseline_id",
+          "alternative_ids"
+        ],
+        "title": "CompareRequest"
+      },
+      "Criterion": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Weight"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric",
+          "weight"
+        ],
+        "title": "Criterion"
+      },
+      "Dataset": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "Dataset Type"
+          },
+          "data_nature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Nature"
+          },
+          "approval_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Status"
+          },
+          "approval_label": {
+            "type": "string",
+            "title": "Approval Label"
+          },
+          "terms_confirmed": {
+            "type": "boolean",
+            "title": "Terms Confirmed"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attribution"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "dataset_type",
+          "data_nature",
+          "approval_status",
+          "approval_label",
+          "terms_confirmed",
+          "license",
+          "attribution"
+        ],
+        "title": "Dataset"
+      },
+      "Design": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Id",
+            "description": "Caller's identifier for the design; echoed in the result."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "alternative"
+            ],
+            "title": "Kind",
+            "description": "Exactly one design may be the baseline (the original design)."
+          },
+          "features": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Features",
+            "description": "GeoJSON FeatureCollection in WGS 84. Every feature needs properties.feature_type (see FeatureType). Optional properties: height_m, floors, canopy_radius_m (point trees), name, land_use. Use extract_plan() to produce reviewed features from GeoJSON/DXF uploads."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "features"
+        ],
+        "title": "Design"
+      },
+      "DesignResult-Input": {
+        "properties": {
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id",
+            "description": "None for a site-only analysis."
+          },
+          "design_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Name"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "baseline",
+                  "alternative"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "partially_succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "analysis_mode": {
+            "type": "string",
+            "enum": [
+              "site",
+              "design"
+            ],
+            "title": "Analysis Mode",
+            "description": "'site' for a site analysis (no design: the design-only modules are left out with a note, not blocked); 'design' otherwise (contract 1.2).",
+            "default": "design"
+          },
+          "modules": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModuleOutcome"
+            },
+            "type": "object",
+            "title": "Modules"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/Layer"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "objectives": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectiveAnswer"
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "type": "array",
+            "title": "Hotspots",
+            "description": "Design hotspots, numbered by priority (contract 1.1)."
+          },
+          "site_context": {
+            "items": {
+              "$ref": "#/components/schemas/SiteContext"
+            },
+            "type": "array",
+            "title": "Site Context",
+            "description": "Existing-land context such as the observed hot cluster (contract 1.1)."
+          },
+          "package": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package",
+            "description": "Site-wide package of best-value options within the budget, re-evaluated together, as a DRAFT (contract 1.3: method, combinations_checked, sum_change_pct and greedy_comparison; contract 2.0: search, a list of SearchReport for the placement searches it used) design (features) to be approved before it is analysed (contract 1.1)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "design_id",
+          "design_name",
+          "kind",
+          "status",
+          "modules",
+          "metrics",
+          "findings",
+          "recommendations",
+          "layers",
+          "objectives",
+          "warnings"
+        ],
+        "title": "DesignResult"
+      },
+      "DesignResult-Output": {
+        "properties": {
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id",
+            "description": "None for a site-only analysis."
+          },
+          "design_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Name"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "baseline",
+                  "alternative"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "partially_succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "analysis_mode": {
+            "type": "string",
+            "enum": [
+              "site",
+              "design"
+            ],
+            "title": "Analysis Mode",
+            "description": "'site' for a site analysis (no design: the design-only modules are left out with a note, not blocked); 'design' otherwise (contract 1.2).",
+            "default": "design"
+          },
+          "modules": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModuleOutcome"
+            },
+            "type": "object",
+            "title": "Modules"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/Layer"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "objectives": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectiveAnswer"
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "type": "array",
+            "title": "Hotspots",
+            "description": "Design hotspots, numbered by priority (contract 1.1)."
+          },
+          "site_context": {
+            "items": {
+              "$ref": "#/components/schemas/SiteContext"
+            },
+            "type": "array",
+            "title": "Site Context",
+            "description": "Existing-land context such as the observed hot cluster (contract 1.1)."
+          },
+          "package": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package",
+            "description": "Site-wide package of best-value options within the budget, re-evaluated together, as a DRAFT (contract 1.3: method, combinations_checked, sum_change_pct and greedy_comparison; contract 2.0: search, a list of SearchReport for the placement searches it used) design (features) to be approved before it is analysed (contract 1.1)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "design_id",
+          "design_name",
+          "kind",
+          "status",
+          "modules",
+          "metrics",
+          "findings",
+          "recommendations",
+          "layers",
+          "objectives",
+          "warnings"
+        ],
+        "title": "DesignResult"
+      },
+      "ErrorBody": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorBody",
+        "description": "The one error shape of the engine service (contract 2.0)."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc",
+            "description": "Path to the field at fault, e.g. ['request', 'site', 'latitude']."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "msg"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorInfo": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "bad_json",
+              "unauthorised",
+              "not_found",
+              "job_running",
+              "too_large",
+              "unsupported_file",
+              "invalid_request",
+              "rate_limited",
+              "cancelled",
+              "internal",
+              "not_implemented",
+              "busy",
+              "not_ready",
+              "deadline"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Plain words; never contains client data or a stack trace."
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id",
+            "description": "The X-Request-Id of the call, for the logs."
+          },
+          "retryable": {
+            "type": "boolean",
+            "title": "Retryable",
+            "description": "True only for busy, not_ready, rate_limited and deadline: retry after Retry-After."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "title": "ErrorInfo"
+      },
+      "ExtractPlanResponse": {
+        "properties": {
+          "detected_type": {
+            "type": "string",
+            "title": "Detected Type"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "features": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Features",
+            "description": "GeoJSON FeatureCollection with feature_type, classification and review_status per feature."
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "detected_type",
+          "warnings",
+          "features",
+          "summary"
+        ],
+        "title": "ExtractPlanResponse"
+      },
+      "ExtractRulesResponse": {
+        "properties": {
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          },
+          "pages_with_text": {
+            "type": "integer",
+            "title": "Pages With Text"
+          },
+          "pages_read_by_ocr": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Pages Read By Ocr"
+          },
+          "ocr_available": {
+            "type": "boolean",
+            "title": "Ocr Available"
+          },
+          "candidates": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Candidates",
+            "description": "Candidate conditions with page, exact wording and confidence; none is applied until a person verifies it."
+          },
+          "conflicts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Service notes, e.g. pages not read because of the 60 s limit."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "pages",
+          "pages_with_text",
+          "pages_read_by_ocr",
+          "ocr_available",
+          "candidates",
+          "conflicts",
+          "issues"
+        ],
+        "title": "ExtractRulesResponse"
+      },
+      "Finding": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "environmental_indicator",
+              "potential_environmental_concern",
+              "planning_rule_check",
+              "data_quality_issue",
+              "modelled_outcome"
+            ],
+            "title": "Classification"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "moderate",
+              "low",
+              "info"
+            ],
+            "title": "Severity"
+          },
+          "severity_rule": {
+            "type": "string",
+            "title": "Severity Rule"
+          },
+          "affected_area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Affected Area"
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geometry"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "Includes status 'provisional_not_approved' for unapproved bands; such findings never exceed 'moderate'."
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "hotspot_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hotspot Ids",
+            "description": "Design hotspots this finding is about (contract 1.1)."
+          },
+          "checks": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Checks",
+            "description": "Check-only results (e.g. I7 street orientation) for the hotspot (contract 1.1)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "classification",
+          "title",
+          "summary",
+          "severity",
+          "severity_rule",
+          "affected_area",
+          "geometry",
+          "rule_id",
+          "threshold",
+          "evidence",
+          "sources",
+          "confidence",
+          "limitations"
+        ],
+        "title": "Finding"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "contract_version": {
+            "type": "string",
+            "title": "Contract Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "mock"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "engine_version",
+          "contract_version",
+          "mode"
+        ],
+        "title": "HealthResponse"
+      },
+      "Hotspot": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number",
+            "description": "Priority order: severity, then area."
+          },
+          "types": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "H1",
+                "H3",
+                "H4"
+              ]
+            },
+            "type": "array",
+            "title": "Types"
+          },
+          "type_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Type Labels"
+          },
+          "condition": {
+            "type": "string",
+            "const": "design",
+            "title": "Condition"
+          },
+          "site_wide": {
+            "type": "boolean",
+            "title": "Site Wide",
+            "description": "True for a site-wide planning shortfall with no polygon."
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geometry",
+            "description": "WGS 84 GeoJSON geometry; None when site_wide."
+          },
+          "area_m2": {
+            "type": "number",
+            "title": "Area M2"
+          },
+          "site_share_pct": {
+            "type": "number",
+            "title": "Site Share Pct"
+          },
+          "size_class": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "title": "Size Class"
+          },
+          "intensity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "moderate",
+              "low"
+            ],
+            "title": "Intensity"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "moderate",
+              "low"
+            ],
+            "title": "Severity"
+          },
+          "severity_uncapped": {
+            "type": "string",
+            "enum": [
+              "high",
+              "moderate",
+              "low"
+            ],
+            "title": "Severity Uncapped"
+          },
+          "severity_capped": {
+            "type": "boolean",
+            "title": "Severity Capped",
+            "description": "True when an unapproved project-choice value capped the severity at moderate."
+          },
+          "provisional_basis": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Provisional Basis"
+          },
+          "severity_basis": {
+            "type": "string",
+            "title": "Severity Basis"
+          },
+          "supporting_metrics": {
+            "items": {
+              "$ref": "#/components/schemas/HotspotEvidence"
+            },
+            "type": "array",
+            "title": "Supporting Metrics"
+          },
+          "likely_causes": {
+            "items": {
+              "$ref": "#/components/schemas/HotspotCause"
+            },
+            "type": "array",
+            "title": "Likely Causes"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "merged_from": {
+            "type": "integer",
+            "title": "Merged From",
+            "default": 1
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "confidence_reason": {
+            "type": "string",
+            "title": "Confidence Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "types",
+          "type_labels",
+          "condition",
+          "site_wide",
+          "geometry",
+          "area_m2",
+          "site_share_pct",
+          "size_class",
+          "intensity",
+          "severity",
+          "severity_uncapped",
+          "severity_capped",
+          "provisional_basis",
+          "severity_basis",
+          "supporting_metrics",
+          "likely_causes",
+          "confidence",
+          "confidence_reason"
+        ],
+        "title": "Hotspot",
+        "description": "A place on the drawing with a measured problem, a size, a severity, supporting metrics and likely causes (PHASE2_SPEC §4)."
+      },
+      "HotspotCause": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "LARGE_PAVED_AREA",
+              "NO_AFTERNOON_SHADE",
+              "NO_TREES_NEARBY",
+              "EXPOSED_WEST_EDGE",
+              "ORIENTATION_EXPOSES_STREETS",
+              "EXCEEDS_RULE"
+            ],
+            "title": "Code"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Evidence"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids",
+            "description": "Ids of the design metrics supporting the cause."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "text",
+          "evidence",
+          "evidence_ids"
+        ],
+        "title": "HotspotCause"
+      },
+      "HotspotEvidence": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "title": "Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "source_metric_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Metric Ids",
+            "description": "Ids of the design metrics this value was derived from."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "value",
+          "unit",
+          "source_metric_ids"
+        ],
+        "title": "HotspotEvidence"
+      },
+      "InsightsRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "For logs only. The per-user daily AI limit (60) is enforced by the backend."
+          },
+          "ai_allowed": {
+            "type": "boolean",
+            "title": "Ai Allowed",
+            "description": "False: the automatic (rule-based) answer, never a call to an AI provider.",
+            "default": false
+          },
+          "local_only": {
+            "type": "boolean",
+            "title": "Local Only",
+            "description": "True: only local models; when none is configured, the automatic answer.",
+            "default": false
+          },
+          "result": {
+            "$ref": "#/components/schemas/AnalysisResult-Input",
+            "description": "The AnalysisResult the backend stored. The engine keeps nothing between calls."
+          },
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id",
+            "description": "Which design in the result; default the baseline, else the first design."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "result"
+        ],
+        "title": "InsightsRequest"
+      },
+      "Layer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "layer_kind": {
+            "type": "string",
+            "title": "Layer Kind"
+          },
+          "output_kind": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "reanalysis",
+              "calculated",
+              "classified",
+              "modelled",
+              "user_provided"
+            ],
+            "title": "Output Kind"
+          },
+          "file": {
+            "type": "string",
+            "title": "File",
+            "description": "Path relative to the output directory (PNG overlay in Web Mercator, or GeoJSON)."
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounds",
+            "description": "WGS 84 south/west/north/east of a raster overlay."
+          },
+          "legend": {
+            "title": "Legend"
+          },
+          "meta": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Meta",
+            "description": "geotiff: relative path of the analysis-grade GeoTIFF in the local UTM CRS, when produced."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "module",
+          "name",
+          "layer_kind",
+          "output_kind",
+          "file"
+        ],
+        "title": "Layer"
+      },
+      "Metric": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unknown",
+              "unavailable",
+              "invalid",
+              "blocked",
+              "not_applicable"
+            ],
+            "title": "State",
+            "description": "Missing values are never 0: a value is present only when state is 'available'."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why the value is not available."
+          },
+          "output_kind": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "reanalysis",
+              "calculated",
+              "classified",
+              "modelled",
+              "user_provided"
+            ],
+            "title": "Output Kind"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "design_dependent": {
+            "type": "integer",
+            "title": "Design Dependent",
+            "description": "1 when condition is 'design' (kept for contract 1.0 readers)."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "existing",
+              "design"
+            ],
+            "title": "Condition",
+            "description": "Whether the value describes the existing land (observations of today's site) or the proposed design. Only design values differ between designs."
+          },
+          "source_dataset_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Dataset Ids",
+            "default": []
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "uncertainty": {
+            "title": "Uncertainty"
+          },
+          "extra": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "metric_name",
+          "label",
+          "module",
+          "state",
+          "value",
+          "unit",
+          "output_kind",
+          "method",
+          "design_dependent",
+          "condition"
+        ],
+        "title": "Metric"
+      },
+      "ModuleOutcome": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial",
+              "blocked",
+              "unavailable",
+              "failed",
+              "skipped"
+            ],
+            "title": "Status"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "site_mode": {
+            "type": "boolean",
+            "title": "Site Mode",
+            "description": "True when a design-only module was left out because the run is a site analysis (contract 1.2).",
+            "default": false
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details",
+            "default": {}
+          },
+          "provider_failures": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Provider Failures",
+            "default": []
+          },
+          "shared_across_designs": {
+            "type": "boolean",
+            "title": "Shared Across Designs",
+            "description": "True when this outcome was computed once for the site and reused for this design.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "label"
+        ],
+        "title": "ModuleOutcome"
+      },
+      "ObjectiveAnswer": {
+        "properties": {
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answerable": {
+            "type": "boolean",
+            "title": "Answerable"
+          },
+          "supported_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported By",
+            "default": []
+          },
+          "not_available": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Not Available",
+            "default": []
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "objective",
+          "question",
+          "answerable"
+        ],
+        "title": "ObjectiveAnswer"
+      },
+      "OutputFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "description": "Relative to output_prefix in the FileStore; the result refers to files by the same relative paths."
+          },
+          "media_type": {
+            "type": "string",
+            "title": "Media Type"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Bytes",
+            "description": "Size in bytes (the file itself is already in the FileStore, never in this response)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "media_type",
+          "bytes",
+          "sha256"
+        ],
+        "title": "OutputFile"
+      },
+      "ProjectMeta": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "location_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Label"
+          },
+          "prepared_for": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prepared For"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ProjectMeta"
+      },
+      "Rate": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "quantity_type": {
+            "type": "string",
+            "enum": [
+              "green_space_added_m2",
+              "hard_surface_removed_m2",
+              "trees_added_count",
+              "shade_structure_added_m2",
+              "building_footprint_removed_m2",
+              "cool_paving_m2"
+            ],
+            "title": "Quantity Type"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rate"
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3,
+            "minLength": 3,
+            "title": "Currency",
+            "description": "ISO 4217 code, e.g. EGP; XTS for test values."
+          },
+          "price_date": {
+            "type": "string",
+            "title": "Price Date",
+            "description": "YYYY-MM-DD"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source",
+            "description": "Quotation reference, supplier or schedule of rates. Prices are never invented."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "maintenance_per_year": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maintenance Per Year",
+            "description": "Annual maintenance per unit, same currency (optional)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quantity_type",
+          "unit",
+          "rate",
+          "currency",
+          "price_date",
+          "source"
+        ],
+        "title": "Rate"
+      },
+      "ReadyResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "fail"
+            ],
+            "title": "Status"
+          },
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "ReadyResponse"
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "problem": {
+            "type": "string",
+            "title": "Problem"
+          },
+          "intervention": {
+            "type": "string",
+            "title": "Intervention"
+          },
+          "expected_direction": {
+            "type": "string",
+            "title": "Expected Direction",
+            "description": "Direction of impact only; never a quantified prediction."
+          },
+          "required_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Inputs"
+          },
+          "tradeoffs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tradeoffs"
+          },
+          "evaluation_method": {
+            "type": "string",
+            "title": "Evaluation Method"
+          },
+          "target": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Target"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          },
+          "intervention_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intervention Id",
+            "description": "Catalogue intervention (I1–I7) for a measured recommendation (contract 1.1)."
+          },
+          "hotspot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hotspot Id"
+          },
+          "options": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Options",
+            "description": "Measured options: intensity, quantity, effect before → after, cost range or 'price required', confidences, water, roles (best_value, largest_benefit, cheapest_effective), Pareto flag, recipe; contract 1.3: placement (grid|optimised) and vs_grid_pct (measured change against the evenly spaced option of the same intensity)."
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence",
+            "description": "Two separate confidences with reasons: effect and cost (never combined)."
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
+          "literature": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Literature",
+            "description": "Literature context; never attached to the site as a number."
+          },
+          "search": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchReport"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Contract 2.0: how the optimised placement for this recommendation was searched, when one was made."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "finding_id",
+          "title",
+          "problem",
+          "intervention",
+          "expected_direction",
+          "required_inputs",
+          "tradeoffs",
+          "evaluation_method",
+          "target",
+          "review_status"
+        ],
+        "title": "Recommendation"
+      },
+      "ReportRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AnalysisResult-Input"
+          },
+          "design_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Design Id"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "title": "Lang",
+            "default": "en"
+          },
+          "project": {
+            "$ref": "#/components/schemas/ProjectMeta"
+          },
+          "output_prefix": {
+            "type": "string",
+            "title": "Output Prefix",
+            "description": "tenants/<tenant_id>/jobs/<job_id>/report"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "result",
+          "project",
+          "output_prefix"
+        ],
+        "title": "ReportRequest"
+      },
+      "ReportResponse": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/OutputFile"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "ReportResponse"
+      },
+      "RuleSource": {
+        "properties": {
+          "document": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Document",
+            "description": "Document, authority or clause the rule comes from."
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text",
+            "description": "Exact wording of the condition, kept as evidence (any language)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document"
+        ],
+        "title": "RuleSource"
+      },
+      "Rules": {
+        "properties": {
+          "verified": {
+            "items": {
+              "$ref": "#/components/schemas/VerifiedRule"
+            },
+            "type": "array",
+            "title": "Verified",
+            "description": "Only user-verified rules are applied. At most one per rule_type."
+          },
+          "unverified_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unverified Count",
+            "description": "Number of candidate rules not yet verified; reported as a warning, never applied.",
+            "default": 0
+          },
+          "conflicting_plot_areas_m2": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Conflicting Plot Areas M2",
+            "description": "Plot areas stated differently in the documents and not yet resolved. Two or more values block ratio checks until resolved."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Rules"
+      },
+      "SearchReport": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "grid_greedy",
+              "centres_rotations"
+            ],
+            "title": "Method",
+            "description": "grid_greedy: generated trees on a candidate grid; centres_rotations: shade structures."
+          },
+          "grid_step_requested_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid Step Requested M",
+            "description": "Candidate grid step asked for by the settings (trees)."
+          },
+          "grid_step_used_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid Step Used M",
+            "description": "Grid step actually used; larger than requested when the site is large (trees)."
+          },
+          "candidates_evaluated": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidates Evaluated",
+            "description": "Candidate positions tried (trees)."
+          },
+          "max_candidates": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Candidates",
+            "description": "Upper limit on candidate positions (trees)."
+          },
+          "centres_evaluated": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Centres Evaluated",
+            "description": "Candidate centres tried (shade structures)."
+          },
+          "rotations": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rotations",
+            "description": "Rotations tried, in degrees (shade structures)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "capped",
+              "exhaustive"
+            ],
+            "title": "Mode",
+            "description": "capped: the step was raised or the candidate count cut to stay within the limit; exhaustive otherwise."
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "mode"
+        ],
+        "title": "SearchReport",
+        "description": "How a placement search was done (contract 2.0): whether every candidate was tried or the search was capped."
+      },
+      "Settings": {
+        "properties": {
+          "modules": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "climate_baseline",
+                    "site_context",
+                    "land_cover",
+                    "urban_form",
+                    "vegetation",
+                    "surface_heat",
+                    "solar_shade",
+                    "heat_stress",
+                    "planning_compliance",
+                    "hotspots",
+                    "interventions"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modules",
+            "description": "Modules to run. Default: derived from the objectives."
+          },
+          "hot_months": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hot Months",
+            "description": "Override of the hot-season months (1-12). Default: the 3 hottest months of the climate record."
+          },
+          "solar_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Solar Date",
+            "description": "Date (YYYY-MM-DD) for the shade analysis. Default: the 21st of the middle hottest month."
+          },
+          "context_buffer_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Buffer M"
+          },
+          "lst_buffer_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lst Buffer M"
+          },
+          "ndvi_buffer_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ndvi Buffer M"
+          },
+          "satellite_years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Satellite Years"
+          },
+          "lst_max_scenes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lst Max Scenes"
+          },
+          "ndvi_max_scenes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ndvi Max Scenes"
+          },
+          "ndvi_lookback_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ndvi Lookback Days"
+          },
+          "max_scene_cloud_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Scene Cloud Pct"
+          },
+          "min_valid_site_fraction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Valid Site Fraction"
+          },
+          "lst_downscale": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lst Downscale",
+            "description": "Experimental (S7): downscale land surface temperature to 30 m with a random forest. Existing land only; kept only when its own checks pass. Default false."
+          },
+          "optimised_placement": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Optimised Placement",
+            "description": "Contract 1.3: also place generated trees and shade structures where they shade the most of each hotspot (measured like every option; options carry placement grid|optimised). Default true."
+          },
+          "budget_amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Amount",
+            "description": "Budget for a site-wide package of intervention options (FR-29); needs budget_currency."
+          },
+          "budget_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 3,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Currency",
+            "description": "ISO 4217 code of the budget, e.g. EGP; XTS for test values."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Settings"
+      },
+      "Site": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude",
+            "description": "WGS 84 latitude of the site, decimal degrees."
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude",
+            "description": "WGS 84 longitude of the site, decimal degrees."
+          },
+          "boundary": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boundary",
+            "description": "Site boundary as a GeoJSON Polygon or MultiPolygon (or a Feature / FeatureCollection holding one), WGS 84. Without it, site statistics use a 100 m radius around the point and site-relative ratios are blocked."
+          },
+          "verified_site_area_m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified Site Area M2",
+            "description": "Plot area from a verified planning document, used instead of the boundary area for ratios when set."
+          },
+          "climate_period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClimatePeriod"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Climate baseline period. Default: the last 5 complete calendar years."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Site"
+      },
+      "SiteContext": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "H2",
+              "land_cover"
+            ],
+            "title": "Type"
+          },
+          "condition": {
+            "type": "string",
+            "const": "existing",
+            "title": "Condition"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "in_cluster": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Cluster",
+            "description": "H2 only."
+          },
+          "site_share_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Share Pct",
+            "description": "H2 only."
+          },
+          "cluster_geometry": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Geometry",
+            "description": "H2 only."
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "condition",
+          "metric",
+          "method",
+          "statement",
+          "note"
+        ],
+        "title": "SiteContext",
+        "description": "Existing-land context: the H2 observed hot cluster, or the land cover of the surroundings (contract 2.0 documents the\nland_cover entry, which the engine already produced). Never a design hotspot and never a cause."
+      },
+      "Timings": {
+        "properties": {
+          "total_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total S"
+          },
+          "modules": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Modules",
+            "description": "Seconds per analysis module (summed over designs)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_s"
+        ],
+        "title": "Timings"
+      },
+      "VerifiedRule": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "Caller's rule identifier; generated when omitted."
+          },
+          "rule_type": {
+            "type": "string",
+            "enum": [
+              "max_building_coverage_pct",
+              "max_height_m",
+              "max_floors",
+              "min_setback_m",
+              "min_green_space_pct",
+              "min_open_space_pct",
+              "max_far",
+              "plot_area_m2",
+              "permitted_land_use",
+              "parking_requirement"
+            ],
+            "title": "Rule Type"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "Numeric limit (required for numeric rule types)."
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text",
+            "description": "Text value for permitted_land_use / parking_requirement."
+          },
+          "source": {
+            "$ref": "#/components/schemas/RuleSource"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_type",
+          "source"
+        ],
+        "title": "VerifiedRule"
+      },
+      "WhatIfApplyRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "mode": {
+            "type": "string",
+            "const": "apply",
+            "title": "Mode"
+          },
+          "design": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Design",
+            "description": "The design FeatureCollection as sent to analyse."
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request",
+            "description": "The structured change: {action, target, amount} (see engine.propose_change)."
+          },
+          "hotspots": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hotspots",
+            "description": "The hotspots of the design's latest result (needed for a hotspot target)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "mode",
+          "design",
+          "site",
+          "request"
+        ],
+        "title": "WhatIfApplyRequest"
+      },
+      "WhatIfApplyResponse": {
+        "properties": {
+          "features": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Features"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "changes": {
+            "title": "Changes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "features",
+          "request",
+          "description",
+          "changes"
+        ],
+        "title": "WhatIfApplyResponse"
+      },
+      "WhatIfParseRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Tenant Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "For logs only. The per-user daily AI limit (60) is enforced by the backend."
+          },
+          "ai_allowed": {
+            "type": "boolean",
+            "title": "Ai Allowed",
+            "description": "False: the automatic (rule-based) answer, never a call to an AI provider.",
+            "default": false
+          },
+          "local_only": {
+            "type": "boolean",
+            "title": "Local Only",
+            "description": "True: only local models; when none is configured, the automatic answer.",
+            "default": false
+          },
+          "mode": {
+            "type": "string",
+            "const": "parse",
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text",
+            "description": "One change in English or Egyptian Arabic."
+          },
+          "hotspot_numbers": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Hotspot Numbers",
+            "description": "Hotspots with a place on the drawing in the latest result."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "mode",
+          "text"
+        ],
+        "title": "WhatIfParseRequest"
+      },
+      "WhatIfParseResponse": {
+        "properties": {
+          "generated_by": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "fallback"
+            ],
+            "title": "Generated By"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ai_disabled",
+                  "ai_quota",
+                  "ai_failed",
+                  "local_only_unavailable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "request": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request",
+            "description": "The structured change for mode 'apply', or null when it could not be understood."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "Why there is no request (shown to the user)."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "generated_by",
+          "request"
+        ],
+        "title": "WhatIfParseResponse"
+      }
+    }
+  }
+}

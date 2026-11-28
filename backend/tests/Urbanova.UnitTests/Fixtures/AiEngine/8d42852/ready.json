@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "checks": {
+    "tesseract": {
+      "status": "ok",
+      "reason": "Tesseract with Arabic and English"
+    },
+    "config": {
+      "status": "ok",
+      "reason": "73 basis values loaded"
+    },
+    "shape_model": {
+      "status": "ok",
+      "reason": "switched off (basis shape_model.enabled)"
+    },
+    "output_dir": {
+      "status": "ok",
+      "reason": "the output folder is writable"
+    },
+    "temp_disk": {
+      "status": "ok",
+      "reason": "34 GB free"
+    },
+    "ai_providers": {
+      "status": "ok",
+      "reason": "3 AI model(s) configured: groq"
+    },
+    "data_providers": {
+      "status": "ok",
+      "reason": "no data provider called yet"
+    }
+  }
+}

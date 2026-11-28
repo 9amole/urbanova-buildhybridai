@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "busy",
+    "message": "The engine is running its maximum number of analyses; retry after Retry-After seconds.",
+    "details": [],
+    "request_id": "example-request-id",
+    "retryable": true
+  }
+}

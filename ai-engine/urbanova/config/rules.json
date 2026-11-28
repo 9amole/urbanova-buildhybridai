@@ -1,0 +1,63 @@
+{
+  "_comment": "Configurable analysis rules (FR-44). Every rule states its justification and status. 'standard' = taken from a recognised index definition; 'provisional_not_approved' = a provisional relative comparison that the AI/Analysis team must confirm before release; 'project_choice' = a team-chosen value whose approval is recorded in basis.json. No rule here is a regulatory limit — regulatory limits come only from user-verified planning rules.",
+  "version": "2026.10-p1",
+  "climate_indices": [
+    {"id": "SU", "label": "Summer days (Tmax > 25 °C)", "variable": "tmax_c", "op": ">", "threshold": 25, "status": "standard", "justification": "ETCCDI climate index SU (Expert Team on Climate Change Detection and Indices)."},
+    {"id": "TR", "label": "Tropical nights (Tmin > 20 °C)", "variable": "tmin_c", "op": ">", "threshold": 20, "status": "standard", "justification": "ETCCDI climate index TR."},
+    {"id": "TX35", "label": "Very hot days (Tmax ≥ 35 °C)", "variable": "tmax_c", "op": ">=", "threshold": 35, "status": "project_choice", "justification": "35 °C is used by several national meteorological services as a 'very hot day' marker; not an international standard. Confirm for the project region."},
+    {"id": "TX40", "label": "Extremely hot days (Tmax ≥ 40 °C)", "variable": "tmax_c", "op": ">=", "threshold": 40, "status": "project_choice", "justification": "Project default extreme marker; confirm for the project region."}
+  ],
+  "findings": [
+    {
+      "id": "HEAT-CLIM-01", "category": "heat", "classification": "potential_environmental_concern",
+      "title": "Frequent very hot days in the regional climate record",
+      "metric": "climate_mean_annual_TX35_days", "applies_to": "any",
+      "severity": [{"min": 60, "level": "high"}, {"min": 20, "level": "moderate"}, {"min": 1, "level": "low"}],
+      "status": "project_choice",
+      "justification": "Counts of days with Tmax ≥ 35 °C (see TX35). Severity bands are a provisional project default and must be confirmed.",
+      "limitation": "Regional reanalysis air temperature (~25 km grid). It describes regional climate exposure, not conditions inside the development.",
+      "recommendation_keys": ["shade_public_space", "add_vegetation"]
+    },
+    {
+      "id": "HEAT-LST-01", "category": "heat", "classification": "potential_environmental_concern",
+      "title": "Site surfaces observed warmer than their surroundings",
+      "metric": "lst_site_percentile_in_surroundings", "applies_to": "any",
+      "min_effect": {"metric": "lst_site_minus_surroundings_k", "min": 1.0, "basis": "finding.HEAT-LST-01.min_effect"},
+      "severity": [{"min": 95, "level": "high"}, {"min": 90, "level": "moderate"}],
+      "status": "statistical",
+      "justification": "Where the site's mean surface temperature sits among the surrounding 90 m blocks (close to the 100 m native thermal resolution). Above the 95th or 90th percentile of the surroundings corresponds to the conventional one-sided 5 % or 10 % level: the site is unusually warm for its area.",
+      "limitation": "Landsat LST is the temperature of observed surfaces at ~10:30 local solar time on clear days (thermal band native resolution 100 m). It is not air temperature or pedestrian comfort, and warmer surfaces do not prove that any building causes heating. Neighbouring blocks are spatially correlated, so the percentile is a position, not an exact p-value.",
+      "recommendation_keys": ["add_vegetation", "reduce_hard_surface", "shade_public_space"]
+    },
+    {
+      "id": "HEAT-LST-02", "category": "heat", "classification": "potential_environmental_concern",
+      "title": "Concentration of the study area's hottest surfaces within the site",
+      "metric": "lst_site_hottest_decile_share_pct", "applies_to": "any",
+      "severity": [{"min": 40, "level": "high"}, {"min": 20, "level": "moderate"}],
+      "status": "project_choice",
+      "justification": "By construction 10% of study-area pixels are in the hottest decile; a site share of ≥ 20% (2× expectation) is flagged as a relative concentration. Provisional project default.",
+      "limitation": "Relative classification within one study area; not comparable across cities. Based on the cloud-free scenes listed.",
+      "recommendation_keys": ["add_vegetation", "reduce_hard_surface"]
+    },
+    {
+      "id": "VEG-NDVI-01", "category": "vegetation", "classification": "potential_environmental_concern",
+      "title": "Limited observed vegetation on the site",
+      "metric": "ndvi_site_vegetated_share_pct", "applies_to": "any", "direction": "below",
+      "severity": [{"max": 10, "level": "moderate"}, {"max": 25, "level": "low"}],
+      "status": "project_choice",
+      "justification": "Share of site pixels with NDVI ≥ 0.2. NDVI ≈ 0.2 is a widely used remote-sensing convention separating bare/built surfaces from sparse vegetation; the 10%/25% bands are provisional.",
+      "limitation": "NDVI indicates vegetation-related reflectance at the image dates only. It does not measure canopy health, shade, irrigation or cooling.",
+      "recommendation_keys": ["add_vegetation"]
+    }
+  ],
+  "planning_checks": {
+    "max_building_coverage_pct": {"metric": "building_coverage_ratio_pct"},
+    "min_green_space_pct": {"metric": "green_space_pct"},
+    "min_open_space_pct": {"metric": "open_space_pct"},
+    "max_height_m": {"metric": "max_building_height_m"},
+    "max_floors": {"metric": "max_building_floors"},
+    "max_far": {"metric": "floor_area_ratio"},
+    "min_setback_m": {"metric": "min_building_setback_m"}
+  },
+  "plot_area_tolerance_pct": 5
+}

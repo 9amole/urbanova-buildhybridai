@@ -1,0 +1,498 @@
+{
+  "generated_at": "2026-11-21T13:47:36+00:00",
+  "method": "S19: real-site case study from open data. Does the engine flag hotspots where the ground is really hot?",
+  "settings": {
+    "site_half_m": 300,
+    "road_width_m": {
+      "motorway": 28,
+      "trunk": 24,
+      "primary": 20,
+      "secondary": 16,
+      "tertiary": 12,
+      "unclassified": 8,
+      "residential": 8,
+      "living_street": 6,
+      "service": 5,
+      "pedestrian": 6,
+      "footway": 3,
+      "cycleway": 2.5,
+      "motorway_link": 8,
+      "trunk_link": 8,
+      "primary_link": 8,
+      "secondary_link": 7,
+      "tertiary_link": 6
+    },
+    "default_floors": 4,
+    "sensitivity_floors": [
+      2,
+      8
+    ],
+    "tree": {
+      "canopy_radius_m": 3,
+      "height_m": 6,
+      "row_spacing_m": 8
+    }
+  },
+  "sites": [
+    {
+      "site": "garden_city",
+      "label": "Garden City, Cairo (old, dense, tree-lined streets)",
+      "latitude": 30.037,
+      "longitude": 31.232,
+      "size_m": 600.0,
+      "osm_snapshot": "2026-11-21T12:39:00Z",
+      "design": {
+        "buildings": 335,
+        "buildings_added_from_microsoft": 57,
+        "buildings_with_mapped_height": 10,
+        "default_floors": 8,
+        "default_from": "site median of mapped buildings",
+        "trees": 10,
+        "car_parks": 1,
+        "road_segments": 102,
+        "green_areas": 12,
+        "hard_surface_m2": 76497,
+        "site_m2": 360000
+      },
+      "seconds": 164,
+      "modules": {
+        "climate_baseline": "completed",
+        "land_cover": "completed",
+        "urban_form": "completed",
+        "vegetation": "completed",
+        "surface_heat": "completed",
+        "solar_shade": "completed",
+        "heat_stress": "completed",
+        "hotspots": "completed"
+      },
+      "reasons": {},
+      "hotspots": {
+        "count": 301,
+        "by_type": {
+          "H1": 296,
+          "H3": 5
+        },
+        "by_severity": {
+          "high": 2,
+          "moderate": 87,
+          "low": 212
+        },
+        "area_m2": 79841
+      },
+      "metrics": {
+        "building_coverage_ratio_pct": 40.41,
+        "green_space_pct": 2.73,
+        "lst_site_median_c": 42.12,
+        "lst_ds_site_median_c": 42.2,
+        "lst_scenes_used": 6.0
+      },
+      "checks": {
+        "observed_landsat": {
+          "pixels_inside": 50,
+          "pixels_outside": 215,
+          "median_inside_c": 42.01,
+          "median_outside_c": 42.08,
+          "difference_c": -0.06,
+          "auc": 0.549,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.508,
+            "p_value": 0.4763
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 265,
+            "spearman": 0.227,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": 0.044,
+              "p_value": 0.3965
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": -0.23,
+            "auc": 0.505,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.487,
+              "p_value": 0.4663
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 265,
+              "spearman": 0.146,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.035,
+                "p_value": 0.197
+              }
+            }
+          }
+        },
+        "downscaled_30m": {
+          "pixels_inside": 50,
+          "pixels_outside": 215,
+          "median_inside_c": 42.56,
+          "median_outside_c": 42.06,
+          "difference_c": 0.5,
+          "auc": 0.558,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.506,
+            "p_value": 0.4439
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 265,
+            "spearman": 0.255,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": 0.05,
+              "p_value": 0.3317
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": 0.17,
+            "auc": 0.525,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.491,
+              "p_value": 0.399
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 265,
+              "spearman": 0.212,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.019,
+                "p_value": 0.0025
+              }
+            }
+          }
+        }
+      },
+      "height_sensitivity_observed_landsat": {
+        "2_floors": {
+          "pixels_inside": 56,
+          "pixels_outside": 209,
+          "median_inside_c": 41.54,
+          "median_outside_c": 42.08,
+          "difference_c": -0.55,
+          "auc": 0.515,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.498,
+            "p_value": 0.4938
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 265,
+            "spearman": 0.169,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": 0.041,
+              "p_value": 0.4389
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": -0.13,
+            "auc": 0.538,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.485,
+              "p_value": 0.4015
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 265,
+              "spearman": 0.192,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.037,
+                "p_value": 0.1097
+              }
+            }
+          }
+        },
+        "8_floors": {
+          "pixels_inside": 53,
+          "pixels_outside": 212,
+          "median_inside_c": 41.72,
+          "median_outside_c": 42.08,
+          "difference_c": -0.36,
+          "auc": 0.531,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.503,
+            "p_value": 0.4888
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 265,
+            "spearman": 0.178,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": 0.044,
+              "p_value": 0.4314
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": -0.21,
+            "auc": 0.522,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.487,
+              "p_value": 0.4339
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 265,
+              "spearman": 0.179,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.037,
+                "p_value": 0.1471
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "site": "new_cairo",
+      "label": "Al Rehab City centre, New Cairo (wide roads, car parks, little shade)",
+      "latitude": 30.06,
+      "longitude": 31.492,
+      "size_m": 600.0,
+      "osm_snapshot": "2026-11-21T12:37:04Z",
+      "design": {
+        "buildings": 217,
+        "buildings_added_from_microsoft": 151,
+        "buildings_with_mapped_height": 1,
+        "default_floors": 4,
+        "default_from": "basis default",
+        "trees": 0,
+        "car_parks": 10,
+        "road_segments": 436,
+        "green_areas": 16,
+        "hard_surface_m2": 99860,
+        "site_m2": 360000
+      },
+      "seconds": 61,
+      "modules": {
+        "climate_baseline": "completed",
+        "land_cover": "completed",
+        "urban_form": "completed",
+        "vegetation": "completed",
+        "surface_heat": "completed",
+        "solar_shade": "completed",
+        "heat_stress": "completed",
+        "hotspots": "completed"
+      },
+      "reasons": {},
+      "hotspots": {
+        "count": 143,
+        "by_type": {
+          "H1": 134,
+          "H3": 9
+        },
+        "by_severity": {
+          "high": 1,
+          "moderate": 31,
+          "low": 111
+        },
+        "area_m2": 102211
+      },
+      "metrics": {
+        "building_coverage_ratio_pct": 26.86,
+        "green_space_pct": 1.49,
+        "lst_site_median_c": 43.88,
+        "lst_ds_site_median_c": 43.64,
+        "lst_scenes_used": 6.0
+      },
+      "checks": {
+        "observed_landsat": {
+          "pixels_inside": 77,
+          "pixels_outside": 249,
+          "median_inside_c": 44.64,
+          "median_outside_c": 43.54,
+          "difference_c": 1.09,
+          "auc": 0.732,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.525,
+            "p_value": 0.212
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 326,
+            "spearman": 0.263,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": -0.049,
+              "p_value": 0.2544
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": 0.47,
+            "auc": 0.639,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.469,
+              "p_value": 0.1571
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 326,
+              "spearman": 0.116,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.035,
+                "p_value": 0.2494
+              }
+            }
+          }
+        },
+        "downscaled_30m": {
+          "pixels_inside": 77,
+          "pixels_outside": 249,
+          "median_inside_c": 45.03,
+          "median_outside_c": 43.33,
+          "difference_c": 1.7,
+          "auc": 0.767,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.534,
+            "p_value": 0.1072
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 326,
+            "spearman": 0.315,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": -0.032,
+              "p_value": 0.1746
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": 1.32,
+            "auc": 0.703,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.491,
+              "p_value": 0.0274
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 326,
+              "spearman": 0.231,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.022,
+                "p_value": 0.0025
+              }
+            }
+          }
+        }
+      },
+      "height_sensitivity_observed_landsat": {
+        "2_floors": {
+          "pixels_inside": 77,
+          "pixels_outside": 249,
+          "median_inside_c": 44.64,
+          "median_outside_c": 43.54,
+          "difference_c": 1.09,
+          "auc": 0.732,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.525,
+            "p_value": 0.212
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 326,
+            "spearman": 0.263,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": -0.05,
+              "p_value": 0.2544
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": 0.47,
+            "auc": 0.639,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.469,
+              "p_value": 0.1571
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 326,
+              "spearman": 0.116,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.035,
+                "p_value": 0.2494
+              }
+            }
+          }
+        },
+        "8_floors": {
+          "pixels_inside": 76,
+          "pixels_outside": 250,
+          "median_inside_c": 44.61,
+          "median_outside_c": 43.55,
+          "difference_c": 1.07,
+          "auc": 0.729,
+          "shift_test": {
+            "shifts": 400,
+            "auc_shifted_median": 0.527,
+            "p_value": 0.2145
+          },
+          "hotspot_cover_vs_lst": {
+            "pixels": 326,
+            "spearman": 0.26,
+            "shift_test": {
+              "shifts": 400,
+              "spearman_shifted_median": -0.049,
+              "p_value": 0.2544
+            }
+          },
+          "exploratory_gradient_removed": {
+            "note": "Added after seeing the Garden City map: a plane fitted to the LST (site-wide gradient, e.g. the Nile) is removed first. Exploratory.",
+            "difference_c": 0.48,
+            "auc": 0.647,
+            "shift_test": {
+              "shifts": 400,
+              "auc_shifted_median": 0.466,
+              "p_value": 0.1496
+            },
+            "hotspot_cover_vs_lst": {
+              "pixels": 326,
+              "spearman": 0.121,
+              "shift_test": {
+                "shifts": 400,
+                "spearman_shifted_median": -0.034,
+                "p_value": 0.2369
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "cross_site": {
+    "hotspot_area_share_pct": {
+      "garden_city": 22.2,
+      "new_cairo": 28.4
+    },
+    "lst_site_median_c": {
+      "garden_city": 42.12,
+      "new_cairo": 43.88
+    },
+    "new_cairo_more_hotspot_area": true,
+    "new_cairo_hotter_lst": true,
+    "note": "Two sites only: consistent with expectation, not evidence on its own."
+  },
+  "sources": {
+    "OpenStreetMap": "© OpenStreetMap contributors, ODbL 1.0",
+    "Landsat Collection 2 Level-2": "USGS, public domain (via Microsoft Planetary Computer)",
+    "Sentinel-2 L2A / ESA WorldCover": "Copernicus / ESA, free and open (via Microsoft Planetary Computer)"
+  }
+}

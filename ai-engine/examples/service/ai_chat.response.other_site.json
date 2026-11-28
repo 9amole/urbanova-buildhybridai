@@ -1,0 +1,10 @@
+{
+  "answer": "This assistant only knows this analysis run, so it cannot answer about another site or project. Open that project and ask there, or ask about this run's results.",
+  "generated_by": "rule",
+  "label": "Fixed answer",
+  "claims": [],
+  "based_on": [],
+  "tool_calls": [],
+  "sufficient_evidence": false,
+  "refusal": "other_site"
+}

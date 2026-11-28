@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "report.html",
+      "media_type": "text/html",
+      "bytes": 340472,
+      "sha256": "7e545e872106304acbebaaa0862e52f94e1fddf25ddbc94134922115b9b21d3c"
+    },
+    {
+      "path": "report.pdf",
+      "media_type": "application/pdf",
+      "bytes": 422812,
+      "sha256": "498e49943e3e2d3be465ec47d7278a499825526418b4b44778ff263e23c7b77f"
+    },
+    {
+      "path": "report_climate.png",
+      "media_type": "image/png",
+      "bytes": 44037,
+      "sha256": "d41a998598ff008937ce0adc199ef426c1daa033e1146fbde4d873faa7a661e2"
+    },
+    {
+      "path": "report_hotspot_2.png",
+      "media_type": "image/png",
+      "bytes": 9671,
+      "sha256": "5dcfa255498aa7d035aa6239f6e98f8c7e4f02f5939274ea362ffc9ae0757394"
+    },
+    {
+      "path": "report_hotspot_3.png",
+      "media_type": "image/png",
+      "bytes": 9674,
+      "sha256": "bc61615664e80e6dd8df28f01b4dd761a26c840d4ac1d33513183dab9810b27c"
+    },
+    {
+      "path": "report_hotspot_4.png",
+      "media_type": "image/png",
+      "bytes": 9483,
+      "sha256": "4e4099fae446fbc76c393aea332c867fca1bbc2f7cf8aa8c845b4849b4e6a6f0"
+    },
+    {
+      "path": "report_hotspot_5.png",
+      "media_type": "image/png",
+      "bytes": 11517,
+      "sha256": "d38590d58b8d2d61359225bc7d69c7aa5ff4c0d37a1687016f5428d846592f6a"
+    },
+    {
+      "path": "report_hotspot_6.png",
+      "media_type": "image/png",
+      "bytes": 7587,
+      "sha256": "9950f91c54cf67b73c61c85ba32f20695fbee5adc5ccf3b967fd5543b98f924b"
+    },
+    {
+      "path": "report_hotspot_7.png",
+      "media_type": "image/png",
+      "bytes": 7756,
+      "sha256": "92406785b02ececfab281160bb31fc0bce23f28c9b23ff12350943991bd99250"
+    },
+    {
+      "path": "report_hotspot_8.png",
+      "media_type": "image/png",
+      "bytes": 7721,
+      "sha256": "0ab80cdb1e0dc930725ab05be1f5e589cb690649867e607af944406e814f3010"
+    },
+    {
+      "path": "report_map.png",
+      "media_type": "image/png",
+      "bytes": 49089,
+      "sha256": "1f565bf993486118246aa43c77bf8875b10f2b5081c8fb85faddbfe3e6400a98"
+    }
+  ]
+}

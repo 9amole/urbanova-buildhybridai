@@ -1,0 +1,24 @@
+{
+ "_comment": "S17 gold set: CAD layer names an architect's or planner's drawing might use, with the URBANOVA feature type a reviewer would choose. 'unclassified' means no type should be guessed (annotation, grids, text...). Written by the developer: NCS-style (US National CAD Standard), common abbreviations, Arabic names, and the New Cairo case-study layers.",
+ "items": [
+  ["SITE_BOUNDARY", "site_boundary"], ["C-PROP", "site_boundary"], ["V-PROP-LINE", "site_boundary"], ["PLOT-BNDY", "site_boundary"], ["BOUNDARY", "site_boundary"], ["RED_LINE", "site_boundary"],
+  ["BUILDING_RESIDENTIAL", "building"], ["BUILDING_CLUBHOUSE", "building"], ["A-BLDG", "building"], ["C-BLDG-FTPT", "building"], ["BLDG", "building"], ["A-BLDG-OUTL", "building"], ["VILLA", "building"], ["TOWER-A", "building"],
+  ["ROAD", "road"], ["C-ROAD", "road"], ["C-ROAD-CURB", "road"], ["C-CURB", "road"], ["STREET", "road"], ["FOOTPATH", "road"],
+  ["PARKING", "parking"], ["C-PKNG", "parking"], ["C-PKNG-STALL", "parking"], ["PRKG", "parking"], ["CAR_PARK", "parking"], ["STALLS", "parking"],
+  ["TREE_CANOPY", "tree"], ["L-PLNT-TREE", "tree"], ["TREES", "tree"], ["L-TREE", "tree"],
+  ["GREEN_LANDSCAPE", "green_space"], ["L-PLNT", "green_space"], ["L-PLNT-SHRB", "green_space"], ["TURF", "green_space"], ["L-SOD", "green_space"], ["LAWN", "green_space"], ["SHRUBS", "green_space"], ["PARK", "green_space"],
+  ["OPEN_SPACE_PAVED", "open_space"], ["OPEN_SPACE_BARE", "open_space"], ["L-PAVE", "open_space"], ["C-PVMT", "open_space"], ["HARDSCAPE", "open_space"], ["L-HARD", "open_space"], ["PLAZA", "open_space"],
+  ["WATER_POOL", "water"], ["L-WATR", "water"], ["POOL", "water"], ["FOUNTAIN", "water"],
+  ["SHADE_STRUCTURE", "shade_structure"], ["PERGOLA", "shade_structure"],
+  ["مباني", "building"], ["مبنى سكني", "building"], ["المبانى", "building"], ["عمارات", "building"],
+  ["طرق", "road"], ["شارع رئيسي", "road"], ["الطريق", "road"],
+  ["مواقف سيارات", "parking"], ["جراج", "parking"], ["باركينج", "parking"],
+  ["أشجار", "tree"], ["شجرة", "tree"], ["اشجار", "tree"],
+  ["حديقة", "green_space"], ["مسطحات خضراء", "green_space"], ["زراعة", "green_space"], ["نجيلة", "green_space"],
+  ["ساحة", "open_space"], ["ممرات", "open_space"], ["بلاط", "open_space"],
+  ["مياه", "water"], ["حمام سباحة", "water"], ["نافورة", "water"],
+  ["حدود الموقع", "site_boundary"], ["حد الأرض", "site_boundary"],
+  ["مظلات", "shade_structure"], ["برجولة", "shade_structure"],
+  ["0", "unclassified"], ["ANNOTATION", "unclassified"], ["TEXT", "unclassified"], ["A-GRID", "unclassified"], ["DIMENSIONS", "unclassified"], ["ORCHARD-NOTES", "unclassified"], ["DEFPOINTS", "unclassified"], ["TITLE-BLOCK", "unclassified"], ["نصوص", "unclassified"]
+ ]
+}

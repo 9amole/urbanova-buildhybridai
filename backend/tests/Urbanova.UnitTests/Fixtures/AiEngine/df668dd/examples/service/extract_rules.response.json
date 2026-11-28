@@ -1,0 +1,156 @@
+{
+  "pages": 2,
+  "pages_with_text": 2,
+  "pages_read_by_ocr": [],
+  "ocr_available": true,
+  "candidates": [
+    {
+      "rule_type": "max_building_coverage_pct",
+      "page": 1,
+      "exact_text": "Building coverage shall not exceed 35% of the net plot area.",
+      "match": "Building coverage shall not exceed 35%",
+      "language": "en",
+      "value": 35.0,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": "%"
+    },
+    {
+      "rule_type": "max_height_m",
+      "page": 1,
+      "exact_text": "Maximum building height: 18 m above finished ground level.",
+      "match": "Maximum building height: 18 m",
+      "language": "en",
+      "value": 18.0,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": "m"
+    },
+    {
+      "rule_type": "max_floors",
+      "page": 1,
+      "exact_text": "Buildings shall not exceed 6 floors (G+5).",
+      "match": "not exceed 6 floors",
+      "language": "en",
+      "value": 6.0,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": "floors"
+    },
+    {
+      "rule_type": "max_floors",
+      "page": 1,
+      "exact_text": "Buildings shall not exceed 6 floors (G+5).",
+      "match": "G+5",
+      "language": "en",
+      "value": 6.0,
+      "notes": [
+        "'G+5' interpreted as ground + 5 = 6 floors."
+      ],
+      "confidence": "low",
+      "source": "text",
+      "unit": "floors"
+    },
+    {
+      "rule_type": "min_setback_m",
+      "page": 1,
+      "exact_text": "A minimum setback of 6 m shall be maintained from all plot boundaries.",
+      "match": "setback of 6 m",
+      "language": "en",
+      "value": 6.0,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": "m"
+    },
+    {
+      "rule_type": "plot_area_m2",
+      "page": 1,
+      "exact_text": "The plot area is 40,000 m2 as recorded in the allocation schedule.",
+      "match": "plot area is 40,000 m2",
+      "language": "en",
+      "value": 40000.0,
+      "value_text": "40,000 m2",
+      "notes": [
+        "Conflicts with another value in the same document."
+      ],
+      "confidence": "low",
+      "source": "text",
+      "unit": "m²"
+    },
+    {
+      "rule_type": "permitted_land_use",
+      "page": 1,
+      "exact_text": "Permitted land uses: residential with ground-floor retail.",
+      "match": "Permitted land uses: residential with ground-floor retail",
+      "language": "en",
+      "value_text": "residential with ground-floor retail",
+      "value": null,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": null
+    },
+    {
+      "rule_type": "min_green_space_pct",
+      "page": 2,
+      "exact_text": "Green space shall be at least 20% of the plot area.",
+      "match": "Green space shall be at least 20%",
+      "language": "en",
+      "value": 20.0,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": "%"
+    },
+    {
+      "rule_type": "plot_area_m2",
+      "page": 2,
+      "exact_text": "For the avoidance of doubt, the total area of the plot is 42,000 m2 including the shared access",
+      "match": "total area of the plot is 42,000 m2",
+      "language": "en",
+      "value": 42000.0,
+      "value_text": "42,000 m2",
+      "notes": [
+        "Conflicts with another value in the same document."
+      ],
+      "confidence": "low",
+      "source": "text",
+      "unit": "m²"
+    },
+    {
+      "rule_type": "parking_requirement",
+      "page": 2,
+      "exact_text": "One parking space per residential unit shall be provided.",
+      "match": "One parking space per residential unit shall be provided",
+      "language": "en",
+      "value_text": "One parking space per residential unit shall be provided",
+      "value": null,
+      "notes": [],
+      "confidence": "medium",
+      "source": "text",
+      "unit": null
+    }
+  ],
+  "conflicts": [
+    {
+      "type": "conflicting_values",
+      "rule_type": "plot_area_m2",
+      "values": [
+        40000.0,
+        42000.0
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "message": "The document states different values for stated plot / site area (40000, 42000). Verify which applies before it is used."
+    }
+  ],
+  "issues": [],
+  "pages_not_read": [],
+  "warnings": []
+}

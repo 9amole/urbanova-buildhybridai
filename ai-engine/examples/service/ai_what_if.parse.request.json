@@ -1,0 +1,12 @@
+{
+  "tenant_id": "example-tenant",
+  "user_id": "example-user",
+  "mode": "parse",
+  "text": "add trees along the south edge",
+  "hotspot_numbers": [
+    1,
+    2
+  ],
+  "ai_allowed": false,
+  "local_only": false
+}

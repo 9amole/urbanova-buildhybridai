@@ -1,0 +1,14 @@
+{
+  "answer": "8 design hotspot(s), highest priority first. Hotspot 1: Planning violation, high severity, 4376 m²; likely cause: Shortfall against the verified minimum (site-wide): measured 9.06 vs verified limit 20 % • Hotspot 2: Sun-exposed hard surface, high severity, 3299.9 m²; likely cause: 100% of the area is hard surface • Hotspot 3: Sun-exposed hard surface, high severity, 3274.3 m²; likely cause: 100% of the area is hard surface • Hotspot 4: Shade deficit, high severity, 2125.2 m²; likely cause: 100% of the area is in sun at 15:00 solar time • Hotspot 5: Sun-exposed hard surface + Shade deficit, high severity, 2100.1 m²; likely cause: 100% of the area is hard surface",
+  "based_on": [
+    "hs_b31f232576a3",
+    "hs_1efe3196a137",
+    "hs_bae2b38b7beb",
+    "hs_a09c6032c2ac",
+    "hs_d9b6905654c4"
+  ],
+  "sufficient_evidence": true,
+  "note": "Answer assembled only from stored results of this run (no generative AI).",
+  "generated_by": "fallback",
+  "fallback_reason": "ai_disabled"
+}

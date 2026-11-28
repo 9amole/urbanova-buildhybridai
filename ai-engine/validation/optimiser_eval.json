@@ -1,0 +1,430 @@
+{
+ "generated_at": "2026-11-18T22:54:06+00:00",
+ "hot_day": "synthetic (tests/test_stage_s2.hot_day)",
+ "designs": [
+  {
+   "design": "Synthetic sample site",
+   "hotspots_optimised": 5,
+   "grid_options_I1_I2": 25,
+   "optimised_options": 10,
+   "rows": [
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 42.0,
+     "optimised_quantity": 42.0,
+     "grid_change_pct": 32.4,
+     "optimised_change_pct": 36.4,
+     "vs_grid_pct": 12.3,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 25.0,
+     "optimised_quantity": 25.0,
+     "grid_change_pct": 18.7,
+     "optimised_change_pct": 21.7,
+     "vs_grid_pct": 15.8,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 1649.97,
+     "optimised_quantity": 1703.36,
+     "grid_change_pct": 50.7,
+     "optimised_change_pct": 52.1,
+     "vs_grid_pct": 2.7,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 2,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 52.0,
+     "optimised_quantity": 52.0,
+     "grid_change_pct": 35.6,
+     "optimised_change_pct": 40.7,
+     "vs_grid_pct": 14.2,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 2,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 20.0,
+     "optimised_quantity": 20.0,
+     "grid_change_pct": 14.6,
+     "optimised_change_pct": 17.3,
+     "vs_grid_pct": 18.5,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I1",
+     "intensity": "spacing 6 m",
+     "grid_quantity": 56.0,
+     "optimised_quantity": 3.0,
+     "grid_change_pct": 100.0,
+     "optimised_change_pct": 100.0,
+     "vs_grid_pct": -0.0,
+     "unit": "m²"
+    },
+    {
+     "hotspot": 4,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 24.0,
+     "optimised_quantity": 24.0,
+     "grid_change_pct": 30.6,
+     "optimised_change_pct": 32.2,
+     "vs_grid_pct": 5.4,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 4,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 12.0,
+     "optimised_quantity": 12.0,
+     "grid_change_pct": 15.4,
+     "optimised_change_pct": 16.1,
+     "vs_grid_pct": 4.6,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 4,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 1050.06,
+     "optimised_quantity": 1120.35,
+     "grid_change_pct": 49.8,
+     "optimised_change_pct": 51.6,
+     "vs_grid_pct": 3.5,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 4.0,
+     "optimised_quantity": 4.0,
+     "grid_change_pct": 15.2,
+     "optimised_change_pct": 15.3,
+     "vs_grid_pct": 0.5,
+     "unit": "m²·h"
+    }
+   ],
+   "median_vs_grid_pct": 5.0,
+   "fewer_units_same_effect": 1,
+   "package": {
+    "budget": {
+     "amount": 2819856.0,
+     "currency": "XTS"
+    },
+    "status": "draft",
+    "exact_sum_change_pct": 411.6,
+    "greedy_sum_change_pct": 197.4,
+    "combinations_checked": 1750
+   },
+   "seconds": {
+    "even_spacing_only": 3.3,
+    "with_optimiser_and_package": 12.5
+   }
+  },
+  {
+   "design": "New Cairo NC-01 baseline",
+   "hotspots_optimised": 5,
+   "grid_options_I1_I2": 23,
+   "optimised_options": 11,
+   "rows": [
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 855.0,
+     "optimised_quantity": 855.0,
+     "grid_change_pct": 32.0,
+     "optimised_change_pct": 35.2,
+     "vs_grid_pct": 10.2,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 517.0,
+     "optimised_quantity": 517.0,
+     "grid_change_pct": 18.8,
+     "optimised_change_pct": 23.4,
+     "vs_grid_pct": 24.6,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 37028.35,
+     "optimised_quantity": 38145.62,
+     "grid_change_pct": 48.3,
+     "optimised_change_pct": 56.5,
+     "vs_grid_pct": 17.0,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 2,
+     "intervention": "I1",
+     "intensity": "spacing 6 m",
+     "grid_quantity": 205.0,
+     "optimised_quantity": 6.0,
+     "grid_change_pct": 100.0,
+     "optimised_change_pct": 100.0,
+     "vs_grid_pct": -0.0,
+     "unit": "m²"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 19.0,
+     "optimised_quantity": 19.0,
+     "grid_change_pct": 32.3,
+     "optimised_change_pct": 36.7,
+     "vs_grid_pct": 13.7,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 13.0,
+     "optimised_quantity": 13.0,
+     "grid_change_pct": 16.2,
+     "optimised_change_pct": 25.7,
+     "vs_grid_pct": 58.8,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 875.77,
+     "optimised_quantity": 925.24,
+     "grid_change_pct": 49.1,
+     "optimised_change_pct": 50.9,
+     "vs_grid_pct": 3.6,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 4,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 2.0,
+     "optimised_quantity": 2.0,
+     "grid_change_pct": 15.5,
+     "optimised_change_pct": 20.9,
+     "vs_grid_pct": 35.2,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I1",
+     "intensity": "spacing 6 m",
+     "grid_quantity": 8.0,
+     "optimised_quantity": 8.0,
+     "grid_change_pct": 48.6,
+     "optimised_change_pct": 51.6,
+     "vs_grid_pct": 6.0,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 2.0,
+     "optimised_quantity": 2.0,
+     "grid_change_pct": 16.4,
+     "optimised_change_pct": 17.7,
+     "vs_grid_pct": 8.4,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 131.96,
+     "optimised_quantity": 141.5,
+     "grid_change_pct": 43.2,
+     "optimised_change_pct": 50.5,
+     "vs_grid_pct": 16.8,
+     "unit": "m²·h"
+    }
+   ],
+   "median_vs_grid_pct": 13.7,
+   "fewer_units_same_effect": 1,
+   "package": {
+    "budget": {
+     "amount": 20744123.0,
+     "currency": "XTS"
+    },
+    "status": "draft",
+    "exact_sum_change_pct": 397.1,
+    "greedy_sum_change_pct": 170.6,
+    "combinations_checked": 1400
+   },
+   "seconds": {
+    "even_spacing_only": 28.8,
+    "with_optimiser_and_package": 100.1
+   }
+  },
+  {
+   "design": "New Cairo NC-01 alternative",
+   "hotspots_optimised": 5,
+   "grid_options_I1_I2": 23,
+   "optimised_options": 11,
+   "rows": [
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 785.0,
+     "optimised_quantity": 785.0,
+     "grid_change_pct": 31.9,
+     "optimised_change_pct": 35.1,
+     "vs_grid_pct": 10.2,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 463.0,
+     "optimised_quantity": 463.0,
+     "grid_change_pct": 18.2,
+     "optimised_change_pct": 23.3,
+     "vs_grid_pct": 27.8,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 1,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 33487.59,
+     "optimised_quantity": 34574.51,
+     "grid_change_pct": 49.0,
+     "optimised_change_pct": 54.3,
+     "vs_grid_pct": 10.8,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 2,
+     "intervention": "I1",
+     "intensity": "spacing 6 m",
+     "grid_quantity": 101.0,
+     "optimised_quantity": 3.0,
+     "grid_change_pct": 100.0,
+     "optimised_change_pct": 100.0,
+     "vs_grid_pct": -0.0,
+     "unit": "m²"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 19.0,
+     "optimised_quantity": 19.0,
+     "grid_change_pct": 32.3,
+     "optimised_change_pct": 36.7,
+     "vs_grid_pct": 13.7,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 13.0,
+     "optimised_quantity": 13.0,
+     "grid_change_pct": 16.2,
+     "optimised_change_pct": 25.7,
+     "vs_grid_pct": 58.8,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 3,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 875.77,
+     "optimised_quantity": 925.24,
+     "grid_change_pct": 49.2,
+     "optimised_change_pct": 51.0,
+     "vs_grid_pct": 3.6,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 4,
+     "intervention": "I1",
+     "intensity": "spacing 9 m",
+     "grid_quantity": 2.0,
+     "optimised_quantity": 2.0,
+     "grid_change_pct": 16.1,
+     "optimised_change_pct": 21.8,
+     "vs_grid_pct": 35.2,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I1",
+     "intensity": "spacing 6 m",
+     "grid_quantity": 8.0,
+     "optimised_quantity": 8.0,
+     "grid_change_pct": 48.6,
+     "optimised_change_pct": 51.6,
+     "vs_grid_pct": 6.0,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I1",
+     "intensity": "spacing 12 m",
+     "grid_quantity": 2.0,
+     "optimised_quantity": 2.0,
+     "grid_change_pct": 16.4,
+     "optimised_change_pct": 17.7,
+     "vs_grid_pct": 8.4,
+     "unit": "m²·h"
+    },
+    {
+     "hotspot": 5,
+     "intervention": "I2",
+     "intensity": "50 % of the hotspot covered",
+     "grid_quantity": 131.96,
+     "optimised_quantity": 141.5,
+     "grid_change_pct": 43.2,
+     "optimised_change_pct": 50.5,
+     "vs_grid_pct": 16.8,
+     "unit": "m²·h"
+    }
+   ],
+   "median_vs_grid_pct": 10.8,
+   "fewer_units_same_effect": 1,
+   "package": {
+    "budget": {
+     "amount": 18105111.0,
+     "currency": "XTS"
+    },
+    "status": "draft",
+    "exact_sum_change_pct": 398.2,
+    "greedy_sum_change_pct": 170.0,
+    "combinations_checked": 1400
+   },
+   "seconds": {
+    "even_spacing_only": 34.1,
+    "with_optimiser_and_package": 92.2
+   }
+  }
+ ]
+}

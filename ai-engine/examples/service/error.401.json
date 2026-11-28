@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "unauthorised",
+    "message": "Missing or wrong X-Service-Key.",
+    "details": [],
+    "request_id": "example-request-id",
+    "retryable": false
+  }
+}

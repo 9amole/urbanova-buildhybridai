@@ -1,0 +1,538 @@
+{
+  "_schema": {
+    "version": "2.0",
+    "generator": "Urbanova AI Pipeline v4.0",
+    "generated_at": "2026-10-15T16:00:00Z",
+    "data_confidence": "HIGH",
+    "tri_active_weights": {
+      "LST": 0.30,
+      "NDVI": 0.20,
+      "ISF": 0.20,
+      "SVF": 0.15,
+      "Solar": 0.10,
+      "BCR": 0.05
+    }
+  },
+  "site_profile": {
+    "site_id": "SITE-SYNTH-001",
+    "site_name": "Synthetic Test Site",
+    "governorate": "Cairo",
+    "district": "New Cairo",
+    "country": "Egypt",
+    "location": {
+      "centroid_lat": 30.0008,
+      "centroid_lon": 31.301,
+      "utm_zone": "36N",
+      "utm_epsg": 32636,
+      "bounding_box": {
+        "min_lon": 31.300,
+        "min_lat": 30.000,
+        "max_lon": 31.302,
+        "max_lat": 30.0015
+      }
+    },
+    "site_metrics": {
+      "area_m2": 5400.0,
+      "area_ha": 0.54,
+      "perimeter_m": 300.0,
+      "total_zones": 6,
+      "grid_resolution_m": 30.0
+    },
+    "data_sources_used": ["LANDSAT_HLS", "OSM", "PVGIS_SARAH2"],
+    "analysis_date": "2026-10-15T16:00:00Z"
+  },
+  "analysis_results": {
+    "variables": {
+      "LST_C": {
+        "stats": { "count": 6, "min": 38.2, "max": 44.8, "mean": 41.5, "median": 41.2 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "Landsat 8/9 HLS",
+        "unit": "degC"
+      },
+      "NDVI": {
+        "stats": { "count": 6, "min": 0.12, "max": 0.48, "mean": 0.31, "median": 0.30 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "Sentinel-2 L2A",
+        "unit": "index [-1,1]"
+      },
+      "Albedo": {
+        "stats": { "count": 6, "min": 0.08, "max": 0.22, "mean": 0.15, "median": 0.15 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "Sentinel-2 L2A",
+        "unit": "fraction [0,1]"
+      },
+      "ISF": {
+        "stats": { "count": 6, "min": 0.10, "max": 0.35, "mean": 0.22, "median": 0.21 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "OSM",
+        "unit": "fraction [0,1]"
+      },
+      "Elevation_m": {
+        "stats": { "count": 6, "min": 245.0, "max": 252.0, "mean": 248.5, "median": 248.0 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "Copernicus DEM GLO-30",
+        "unit": "m"
+      },
+      "GHI_mean_Wm2": {
+        "stats": { "count": 6, "min": 5.6, "max": 6.4, "mean": 6.0, "median": 6.05 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "PVGIS TMY",
+        "unit": "W/m2"
+      },
+      "BCR_osm": {
+        "stats": { "count": 6, "min": 0.28, "max": 0.44, "mean": 0.35, "median": 0.34 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "OSM",
+        "unit": "fraction [0,1]"
+      },
+      "sky_view_factor": {
+        "stats": { "count": 6, "min": 0.55, "max": 0.78, "mean": 0.66, "median": 0.65 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "OSM height estimate",
+        "unit": "fraction [0,1]"
+      },
+      "green_fraction": {
+        "stats": { "count": 6, "min": 0.06, "max": 0.18, "mean": 0.12, "median": 0.11 },
+        "availability": { "available": 6, "total": 6, "coverage_pct": 100.0 },
+        "source": "OSM landuse",
+        "unit": "fraction [0,1]"
+      }
+    },
+    "data_confidence": "HIGH",
+    "note": "Synthetic fixture. Satellite variables fully populated; values are illustrative and internally consistent only."
+  },
+  "thermal_risk": {
+    "formula": {
+      "description": "TRI = w1*LST_norm + w2*(1-NDVI_norm) + w3*ISF_norm + w4*SVF_norm + w5*Solar_norm + w6*BCR_norm",
+      "weights": {
+        "LST": 0.30,
+        "NDVI": 0.20,
+        "ISF": 0.20,
+        "SVF": 0.15,
+        "Solar": 0.10,
+        "BCR": 0.05
+      },
+      "normalization": "Site-wide min-max with 2nd/98th percentile clipping."
+    },
+    "site_statistics": {
+      "min": 0.11,
+      "max": 0.82,
+      "mean": 0.4383,
+      "median": 0.42,
+      "p75": 0.64,
+      "p90": 0.82
+    },
+    "classification": {
+      "thresholds": {
+        "acceptable": { "min": 0.00, "max": 0.35, "label": "No significant intervention needed" },
+        "moderate": { "min": 0.35, "max": 0.60, "label": "Monitor; low-cost interventions recommended" },
+        "problem": { "min": 0.60, "max": 1.00, "label": "Priority intervention area" }
+      },
+      "counts": { "acceptable": 2, "moderate": 2, "problem": 2 },
+      "percentages": { "acceptable": 33.3, "moderate": 33.3, "problem": 33.4 }
+    },
+    "distribution": [
+      { "range": "0.0-0.1", "zone_count": 1, "pct": 16.7 },
+      { "range": "0.1-0.2", "zone_count": 1, "pct": 16.7 },
+      { "range": "0.2-0.3", "zone_count": 1, "pct": 16.7 },
+      { "range": "0.3-0.4", "zone_count": 1, "pct": 16.7 },
+      { "range": "0.4-0.5", "zone_count": 1, "pct": 16.7 },
+      { "range": "0.5-0.6", "zone_count": 1, "pct": 16.5 },
+      { "range": "0.6-0.7", "zone_count": 0, "pct": 0.0 },
+      { "range": "0.7-0.8", "zone_count": 0, "pct": 0.0 },
+      { "range": "0.8-0.9", "zone_count": 0, "pct": 0.0 },
+      { "range": "0.9-1.0", "zone_count": 0, "pct": 0.0 }
+    ],
+    "zone_scores": [
+      { "zone_id": "Z-01", "tri_score": 0.82, "condition_class": "problem", "tri_percentile": 95.0, "dominant_cause": "LST" },
+      { "zone_id": "Z-02", "tri_score": 0.64, "condition_class": "problem", "tri_percentile": 82.0, "dominant_cause": "NDVI" },
+      { "zone_id": "Z-03", "tri_score": 0.48, "condition_class": "moderate", "tri_percentile": 62.0, "dominant_cause": "ISF" },
+      { "zone_id": "Z-04", "tri_score": 0.36, "condition_class": "moderate", "tri_percentile": 45.0, "dominant_cause": "SVF" },
+      { "zone_id": "Z-05", "tri_score": 0.22, "condition_class": "acceptable", "tri_percentile": 28.0, "dominant_cause": "Solar" },
+      { "zone_id": "Z-06", "tri_score": 0.11, "condition_class": "acceptable", "tri_percentile": 8.0, "dominant_cause": "BCR" }
+    ]
+  },
+  "problem_areas": {
+    "summary": {
+      "total_hotspot_zones": 1,
+      "total_problem_zones": 2,
+      "total_moderate_zones": 2,
+      "hotspot_cluster_count": 1,
+      "hotspot_total_area_m2": 900.0,
+      "hotspot_pct_of_site": 16.7
+    },
+    "hotspot_clusters": [
+      {
+        "cluster_id": 1,
+        "cluster_rank": 1,
+        "zone_count": 1,
+        "zone_ids": ["Z-01"],
+        "tri_stats": { "mean": 0.82, "max": 0.82, "min": 0.82 },
+        "primary_cause": "LST",
+        "bounding_box": { "min_lat": 30.0004, "max_lat": 30.0006, "min_lon": 31.3003, "max_lon": 31.3005 },
+        "centroid": { "lat": 30.0005, "lon": 31.3004 },
+        "total_area_m2": 900.0
+      }
+    ],
+    "top_individual_zones": [
+      {
+        "zone_id": "Z-01",
+        "tri_score": 0.82,
+        "condition_class": "problem",
+        "is_hotspot": true,
+        "cluster_id": 1,
+        "cluster_rank": 1,
+        "centroid": { "lat": 30.0005, "lon": 31.3004 },
+        "dominant_cause": "LST",
+        "dominant_cause_label": "Land Surface Temperature",
+        "intervention_priority": "immediate"
+      },
+      {
+        "zone_id": "Z-02",
+        "tri_score": 0.64,
+        "condition_class": "problem",
+        "is_hotspot": false,
+        "cluster_id": null,
+        "cluster_rank": null,
+        "centroid": { "lat": 30.0007, "lon": 31.3008 },
+        "dominant_cause": "NDVI",
+        "dominant_cause_label": "Vegetation Absence",
+        "intervention_priority": "planned"
+      },
+      {
+        "zone_id": "Z-03",
+        "tri_score": 0.48,
+        "condition_class": "moderate",
+        "is_hotspot": false,
+        "cluster_id": null,
+        "cluster_rank": null,
+        "centroid": { "lat": 30.0009, "lon": 31.3012 },
+        "dominant_cause": "ISF",
+        "dominant_cause_label": "Impervious Surface Fraction",
+        "intervention_priority": "preventive"
+      },
+      {
+        "zone_id": "Z-04",
+        "tri_score": 0.36,
+        "condition_class": "moderate",
+        "is_hotspot": false,
+        "cluster_id": null,
+        "cluster_rank": null,
+        "centroid": { "lat": 30.0011, "lon": 31.3014 },
+        "dominant_cause": "SVF",
+        "dominant_cause_label": "Sky Exposure (Shade Deficit)",
+        "intervention_priority": "preventive"
+      }
+    ]
+  },
+  "cause_attribution": {
+    "site_dominant_cause": "LST",
+    "cause_distribution": [
+      { "factor": "LST", "label": "Land Surface Temperature", "zones": 1, "pct": 16.7 },
+      { "factor": "NDVI", "label": "Vegetation Absence", "zones": 1, "pct": 16.7 },
+      { "factor": "ISF", "label": "Impervious Surface Fraction", "zones": 1, "pct": 16.7 },
+      { "factor": "SVF", "label": "Sky Exposure (Shade Deficit)", "zones": 1, "pct": 16.7 },
+      { "factor": "Solar", "label": "Solar Exposure", "zones": 1, "pct": 16.7 },
+      { "factor": "BCR", "label": "Building Coverage Ratio", "zones": 1, "pct": 16.5 }
+    ],
+    "site_mean_attribution_pct": {
+      "LST": 35.0,
+      "NDVI": 18.0,
+      "ISF": 15.0,
+      "SVF": 12.0,
+      "Solar": 12.0,
+      "BCR": 8.0
+    },
+    "factor_details": [
+      {
+        "factor": "LST",
+        "label": "Land Surface Temperature",
+        "zones_count": 1,
+        "zones_pct": 16.7,
+        "mean_attribution_pct": 35.0,
+        "top_zones": [
+          { "zone_id": "Z-01", "tri_score": 0.82, "attribution_pct": 60.0, "cause_explanation": "Synthetic fixture explanation for LST dominance." }
+        ]
+      },
+      {
+        "factor": "NDVI",
+        "label": "Vegetation Absence",
+        "zones_count": 1,
+        "zones_pct": 16.7,
+        "mean_attribution_pct": 18.0,
+        "top_zones": [
+          { "zone_id": "Z-02", "tri_score": 0.64, "attribution_pct": 45.0, "cause_explanation": "Synthetic fixture explanation for vegetation absence." }
+        ]
+      },
+      {
+        "factor": "ISF",
+        "label": "Impervious Surface Fraction",
+        "zones_count": 1,
+        "zones_pct": 16.7,
+        "mean_attribution_pct": 15.0,
+        "top_zones": [
+          { "zone_id": "Z-03", "tri_score": 0.48, "attribution_pct": 50.0, "cause_explanation": "Synthetic fixture explanation for impervious cover." }
+        ]
+      },
+      {
+        "factor": "SVF",
+        "label": "Sky Exposure (Shade Deficit)",
+        "zones_count": 1,
+        "zones_pct": 16.7,
+        "mean_attribution_pct": 12.0,
+        "top_zones": [
+          { "zone_id": "Z-04", "tri_score": 0.36, "attribution_pct": 40.0, "cause_explanation": "Synthetic fixture explanation for shade deficit." }
+        ]
+      },
+      {
+        "factor": "Solar",
+        "label": "Solar Exposure",
+        "zones_count": 1,
+        "zones_pct": 16.6,
+        "mean_attribution_pct": 12.0,
+        "top_zones": [
+          { "zone_id": "Z-05", "tri_score": 0.22, "attribution_pct": 35.0, "cause_explanation": "Synthetic fixture explanation for solar exposure." }
+        ]
+      },
+      {
+        "factor": "BCR",
+        "label": "Building Coverage Ratio",
+        "zones_count": 1,
+        "zones_pct": 16.5,
+        "mean_attribution_pct": 8.0,
+        "top_zones": [
+          { "zone_id": "Z-06", "tri_score": 0.11, "attribution_pct": 35.0, "cause_explanation": "Synthetic fixture explanation for building coverage." }
+        ]
+      }
+    ]
+  },
+  "recommendations": {
+    "priority_breakdown": { "immediate": 1, "planned": 1, "preventive": 2, "none": 2 },
+    "intervention_tally": { "INT-01": 2, "INT-02": 1, "INT-03": 2 },
+    "zones_with_interventions": 4,
+    "zone_recommendations": [
+      {
+        "zone_id": "Z-01",
+        "intervention_priority": "immediate",
+        "condition_class": "problem",
+        "tri_score": 0.82,
+        "dominant_cause": "LST",
+        "interventions": [
+          {
+            "rank": 1,
+            "id": "INT-01",
+            "name_en": "Cool Pavements",
+            "name_ar": "الأرصفة الباردة",
+            "targets": ["LST", "Albedo"],
+            "cost_egp_zone": 5000.0
+          },
+          {
+            "rank": 2,
+            "id": "INT-02",
+            "name_en": "Urban Tree Canopy",
+            "name_ar": "المظلة الحضرية للأشجار",
+            "targets": ["NDVI", "LST"],
+            "cost_egp_zone": 2500.0
+          }
+        ]
+      },
+      {
+        "zone_id": "Z-02",
+        "intervention_priority": "planned",
+        "condition_class": "problem",
+        "tri_score": 0.64,
+        "dominant_cause": "NDVI",
+        "interventions": [
+          {
+            "rank": 1,
+            "id": "INT-01",
+            "name_en": "Cool Pavements",
+            "name_ar": "الأرصفة الباردة",
+            "targets": ["LST", "Albedo"],
+            "cost_egp_zone": 5000.0
+          }
+        ]
+      },
+      {
+        "zone_id": "Z-03",
+        "intervention_priority": "preventive",
+        "condition_class": "moderate",
+        "tri_score": 0.48,
+        "dominant_cause": "ISF",
+        "interventions": [
+          {
+            "rank": 1,
+            "id": "INT-03",
+            "name_en": "Cool Roofs",
+            "name_ar": "الأسطح الباردة",
+            "targets": ["LST", "Albedo"],
+            "cost_egp_zone": 1000.0
+          }
+        ]
+      },
+      {
+        "zone_id": "Z-04",
+        "intervention_priority": "preventive",
+        "condition_class": "moderate",
+        "tri_score": 0.36,
+        "dominant_cause": "SVF",
+        "interventions": [
+          {
+            "rank": 1,
+            "id": "INT-03",
+            "name_en": "Cool Roofs",
+            "name_ar": "الأسطح الباردة",
+            "targets": ["LST", "Albedo"],
+            "cost_egp_zone": 1000.0
+          }
+        ]
+      }
+    ]
+  },
+  "expected_impact": {
+    "scope": "Priority zones (immediate + planned) only",
+    "zones_assessed": 2,
+    "aggregate": {
+      "mean_delta_lst_c": -1.8,
+      "mean_delta_tri_abs": -0.135,
+      "mean_delta_utci_c": -1.2,
+      "total_delta_tri_all_priority_zones": -0.27
+    },
+    "pre_intervention": { "mean_tri": 0.73, "max_tri": 0.82, "median_tri": 0.73 },
+    "post_intervention_estimate": { "mean_tri": 0.595, "max_tri": 0.69, "median_tri": 0.595 },
+    "per_zone": [
+      {
+        "zone_id": "Z-01",
+        "tri_before": 0.82,
+        "tri_after": 0.66,
+        "delta_lst_c": -2.0,
+        "delta_utci_c": -1.4
+      },
+      {
+        "zone_id": "Z-02",
+        "tri_before": 0.64,
+        "tri_after": 0.53,
+        "delta_lst_c": -1.6,
+        "delta_utci_c": -1.0
+      }
+    ],
+    "disclaimer": "Synthetic fixture. All impact estimates are literature-derived. 80% stacking discount applied..."
+  },
+  "cost_estimate": {
+    "currency": "EGP",
+    "price_year": 2026,
+    "total_cost_egp": 15000.0,
+    "by_priority": {
+      "immediate_egp": 8000.0,
+      "planned_egp": 2500.0,
+      "preventive_egp": 4500.0
+    },
+    "by_intervention": [
+      {
+        "id": "INT-01",
+        "name_en": "Cool Pavements",
+        "name_ar": "الأرصفة الباردة",
+        "zones": 2,
+        "total_egp": 8000.0,
+        "cost_egp_m2": 100.0,
+        "total_area_m2": 80.0,
+        "pct_of_budget": 53.3
+      },
+      {
+        "id": "INT-02",
+        "name_en": "Urban Tree Canopy",
+        "name_ar": "المظلة الحضرية للأشجار",
+        "zones": 1,
+        "total_egp": 2500.0,
+        "cost_egp_m2": 100.0,
+        "total_area_m2": 25.0,
+        "pct_of_budget": 16.7
+      },
+      {
+        "id": "INT-03",
+        "name_en": "Cool Roofs",
+        "name_ar": "الأسطح الباردة",
+        "zones": 2,
+        "total_egp": 4500.0,
+        "cost_egp_m2": 100.0,
+        "total_area_m2": 45.0,
+        "pct_of_budget": 30.0
+      }
+    ],
+    "roi_metrics": {
+      "tri_points_reduced": 0.27,
+      "cost_per_tri_point_egp": 55555.56,
+      "cost_per_zone_treated_egp": 3750.0
+    },
+    "disclaimer": "Synthetic fixture. Costs are 2026 Egypt market rate estimates..."
+  },
+  "future_predictions": {
+    "methodology": "Rule-based scenario estimates using IPCC AR6 Chapter 10 MENA projections (synthetic fixture).",
+    "baseline": {
+      "period": "1995–2014",
+      "current_mean_tri": 0.4383,
+      "current_hotspot_zones": 1
+    },
+    "climate_scenarios": [
+      {
+        "scenario": "SSP2-4.5",
+        "scenario_label": "Moderate emissions (SSP2-4.5)",
+        "horizon_year": 2050,
+        "background_warming_c": 1.5,
+        "uhi_amplification_c": 0.45,
+        "total_local_warming_c": 1.95,
+        "projected_mean_tri": 0.512,
+        "tri_increase_vs_baseline": 0.074,
+        "projected_hotspot_zones_estimate": 2
+      },
+      {
+        "scenario": "SSP2-4.5",
+        "scenario_label": "Moderate emissions (SSP2-4.5)",
+        "horizon_year": 2070,
+        "background_warming_c": 2.1,
+        "uhi_amplification_c": 0.6,
+        "total_local_warming_c": 2.7,
+        "projected_mean_tri": 0.551,
+        "tri_increase_vs_baseline": 0.113,
+        "projected_hotspot_zones_estimate": 3
+      },
+      {
+        "scenario": "SSP5-8.5",
+        "scenario_label": "High emissions (SSP5-8.5)",
+        "horizon_year": 2050,
+        "background_warming_c": 2.0,
+        "uhi_amplification_c": 0.7,
+        "total_local_warming_c": 2.7,
+        "projected_mean_tri": 0.585,
+        "tri_increase_vs_baseline": 0.147,
+        "projected_hotspot_zones_estimate": 4
+      },
+      {
+        "scenario": "SSP5-8.5",
+        "scenario_label": "High emissions (SSP5-8.5)",
+        "horizon_year": 2070,
+        "background_warming_c": 3.2,
+        "uhi_amplification_c": 1.0,
+        "total_local_warming_c": 4.2,
+        "projected_mean_tri": 0.664,
+        "tri_increase_vs_baseline": 0.226,
+        "projected_hotspot_zones_estimate": 5
+      }
+    ],
+    "seasonal_context": {
+      "summer_peak": {
+        "months": "June–September",
+        "typical_lst_offset_c": 8.0,
+        "typical_utci_offset_c": 5.0,
+        "note": "Synthetic fixture seasonal note."
+      },
+      "winter_min": {
+        "months": "December–February",
+        "typical_lst_offset_c": -12.0,
+        "typical_utci_offset_c": -8.0,
+        "note": "Synthetic fixture seasonal note."
+      }
+    },
+    "intervention_effectiveness_note": "Synthetic fixture: under SSP5-8.5, interventions designed today offset only part of the projected warming."
+  }
+}

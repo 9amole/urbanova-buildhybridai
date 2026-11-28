@@ -1,0 +1,292 @@
+{
+ "card": {
+  "version": "shape-20261118-random_forest",
+  "model": "random_forest",
+  "class_min_probability": {
+   "building": 0.5,
+   "green_space": 0.82
+  },
+  "sklearn_version": "1.9.1",
+  "seed": 0,
+  "features": [
+   "log_area",
+   "log_perimeter",
+   "compactness",
+   "rectangularity",
+   "convexity",
+   "elongation",
+   "log_vertices",
+   "vertices_per_100m",
+   "holes",
+   "log_nearest_m",
+   "neighbours_50m",
+   "contains",
+   "inside_other"
+  ],
+  "classes": [
+   "building",
+   "green_space"
+  ],
+  "trained_at": "2026-11-18T23:47:11+00:00",
+  "data": {
+   "source": "OpenStreetMap via Overpass (ODbL, \u00a9 OpenStreetMap contributors)",
+   "snapshot_sha256_16": "12ee2ede5ef4fef9",
+   "areas": {
+    "cairo_downtown": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "heliopolis": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "nasr_city": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "dokki_mohandessin": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "new_cairo_5th": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "rehab": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "october_6th": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "sheikh_zayed": {
+     "split": "train",
+     "side_km": 1.5
+    },
+    "alex_smouha": {
+     "split": "test",
+     "side_km": 1.5
+    },
+    "alex_gleem": {
+     "split": "test",
+     "side_km": 1.5
+    },
+    "alex_miami": {
+     "split": "test",
+     "side_km": 1.5
+    },
+    "madinaty": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "katameya_heights": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "maadi": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "zamalek": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "new_cairo_mivida": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "sheraton_airport": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "october_dreamland": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "nasr_city_stadium": {
+     "split": "train",
+     "side_km": 2.5
+    },
+    "alex_san_stefano": {
+     "split": "test",
+     "side_km": 2.5
+    },
+    "alex_sidi_gaber": {
+     "split": "test",
+     "side_km": 2.5
+    },
+    "alex_montaza": {
+     "split": "test",
+     "side_km": 2.5
+    },
+    "alex_agami": {
+     "split": "test",
+     "side_km": 2.5
+    },
+    "alex_downtown": {
+     "split": "test",
+     "side_km": 2.5
+    }
+   },
+   "counts": {
+    "train": {
+     "building": 14829,
+     "green_space": 1875
+    },
+    "test": {
+     "building": 8553,
+     "green_space": 1479
+    }
+   },
+   "table": "validation/feature_classifier_table.csv.gz"
+  },
+  "selection": {
+   "method": "GroupKFold(4) by area on the training cities, macro-F1",
+   "cv_macro_f1": {
+    "majority_class": 0.469,
+    "decision_tree_depth3": 0.554,
+    "random_forest": 0.722,
+    "gradient_boosting": 0.704
+   }
+  },
+  "test_alexandria": {
+   "macro_f1_by_model": {
+    "majority_class": 0.46,
+    "decision_tree_depth3": 0.57,
+    "random_forest": 0.712,
+    "gradient_boosting": 0.672
+   },
+   "per_class": {
+    "building": {
+     "precision": 0.931,
+     "recall": 0.869,
+     "f1-score": 0.899,
+     "support": 8553.0
+    },
+    "green_space": {
+     "precision": 0.452,
+     "recall": 0.627,
+     "f1-score": 0.526,
+     "support": 1479.0
+    }
+   },
+   "confusion_matrix": {
+    "labels": [
+     "building",
+     "green_space"
+    ],
+    "rows_true_cols_pred": [
+     [
+      7430,
+      1123
+     ],
+     [
+      551,
+      928
+     ]
+    ]
+   },
+   "at_min_probability": {
+    "min_probability": 0.6,
+    "class_min_probability": {
+     "building": 0.5,
+     "green_space": 0.82
+    },
+    "target_precision": 0.8,
+    "share_shown": 0.764,
+    "accuracy_when_shown": 0.932,
+    "precision_when_shown_by_class": {
+     "building": 0.945,
+     "green_space": 0.74
+    },
+    "majority_class_accuracy": 0.853
+   }
+  },
+  "classes_not_learned": {
+   "counts_train_test": {
+    "parking": {
+     "train": 114,
+     "test": 41
+    },
+    "water": {
+     "train": 140,
+     "test": 55
+    },
+    "open_space": {
+     "train": 43,
+     "test": 5
+    }
+   },
+   "reason": "Parking and water: F1 about 0.05 on the Alexandria test in a 4-class model (shape alone does not separate them; many buildings were called parking). Open space: too few mapped squares. Left to layer names, attributes and the reviewer."
+  },
+  "limits": [
+   "Learned from OpenStreetMap polygons, not from CAD drawings: CAD outlines (plots, hatches, detailed edges) differ, so accuracy on drawings is lower than on the test city.",
+   "Roads (lines in OSM) and open space (too few mapped squares) are not learned.",
+   "Egyptian cities only.",
+   "Suggestions only: a person accepts or changes the type."
+  ]
+ },
+ "drawing_check": {
+  "what": "New Cairo NC-01 case-study DXF drawings (constructed for this project, not a client drawing), layer names hidden",
+  "results": {
+   "nc01_baseline_plan.dxf": {
+    "polygons": 81,
+    "by_true_type": {
+     "road": 7,
+     "open_space": 42,
+     "building": 17,
+     "green_space": 2,
+     "parking": 2,
+     "water": 1,
+     "tree": 10
+    },
+    "suggestions_shown": 50,
+    "correct": 2,
+    "pairs_true_suggested": {
+     "road -> building": 1,
+     "road -> green_space": 6,
+     "open_space -> green_space": 17,
+     "green_space -> green_space": 2,
+     "parking -> green_space": 2,
+     "building -> green_space": 3,
+     "tree -> green_space": 10,
+     "open_space -> building": 9
+    },
+    "learned_types_covered": {
+     "building": "3 of 17",
+     "green_space": "2 of 2"
+    }
+   },
+   "nc01_alternative_full.dxf": {
+    "polygons": 112,
+    "by_true_type": {
+     "road": 7,
+     "open_space": 42,
+     "building": 17,
+     "green_space": 3,
+     "parking": 2,
+     "water": 1,
+     "tree": 38,
+     "shade_structure": 2
+    },
+    "suggestions_shown": 63,
+    "correct": 3,
+    "pairs_true_suggested": {
+     "road -> building": 1,
+     "road -> green_space": 6,
+     "open_space -> green_space": 17,
+     "green_space -> green_space": 3,
+     "parking -> green_space": 1,
+     "building -> green_space": 3,
+     "tree -> green_space": 23,
+     "open_space -> building": 9
+    },
+    "learned_types_covered": {
+     "building": "3 of 17",
+     "green_space": "3 of 3"
+    }
+   }
+  }
+ }
+}

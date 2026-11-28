@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.env
+.env.*
+!.env.example
+.claude/
+build/
+dist/
+*.egg-info/
+review/
+# S14 shape model weights: rebuilt by scripts/train_feature_classifier.py train (switched off; card and evaluation are kept)
+urbanova/models/*.joblib

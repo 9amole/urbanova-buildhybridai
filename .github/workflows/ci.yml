@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # Integration tests override this per-run; the default below serves local SQL Server.
+  ConnectionStrings__UrbanovaDb: "Server=(localdb)\\MSSQLLocalDB;Database=Urbanova_Test;Trusted_Connection=True;TrustServerCertificate=True"
+  Jwt__Key: "ci-only-test-key-0123456789abcdef"
+  URBANOVA_TEST_SQL_SERVER: "(localdb)\\MSSQLLocalDB"
+
+jobs:
+  repository-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node deploy/check-repository.mjs
+
+      # PR-1A: secret scanning gate. The self-test proves the rules detect synthetic secrets
+      # without writing a real credential; the scan then covers the whole working tree.
+      - name: Secret scan self-test
+        run: node deploy/check-secrets.mjs --self-test
+      - name: Secret scan
+        run: node deploy/check-secrets.mjs
+
+  backend-build-and-test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore Urbanova.slnx
+
+      - name: Build
+        run: dotnet build Urbanova.slnx --no-restore --nologo -v minimal
+
+      - name: Unit tests
+        run: dotnet test tests/Urbanova.UnitTests --no-build --nologo -v minimal
+
+      - name: Start LocalDB
+        shell: pwsh
+        run: |
+          $sqlLocalDb = Get-Command sqllocaldb -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
+          if (-not $sqlLocalDb) {
+            $candidate = @(
+              "C:\Program Files\Microsoft SQL Server\160\Tools\Binn\SqlLocalDB.exe",
+              "C:\Program Files\Microsoft SQL Server\150\Tools\Binn\SqlLocalDB.exe",
+              "C:\Program Files\Microsoft SQL Server\140\Tools\Binn\SqlLocalDB.exe",
+              "C:\Program Files\Microsoft SQL Server\130\Tools\Binn\SqlLocalDB.exe"
+            ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+            if ($candidate) {
+              $sqlLocalDb = $candidate
+              $dir = Split-Path $candidate -Parent
+              $env:PATH = "$dir;$env:PATH"
+              "$dir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            }
+          }
+
+          if ($sqlLocalDb) {
+            Write-Host "Found SqlLocalDB at: $sqlLocalDb"
+            $info = & $sqlLocalDb info MSSQLLocalDB 2>&1
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "Creating MSSQLLocalDB instance..."
+              & $sqlLocalDb create MSSQLLocalDB
+            }
+            Write-Host "Starting MSSQLLocalDB instance..."
+            & $sqlLocalDb start MSSQLLocalDB
+            & $sqlLocalDb info MSSQLLocalDB
+          } else {
+            Write-Warning "SqlLocalDB executable not found on runner."
+          }
+
+      - name: Integration tests (LocalDB on windows-latest)
+        run: dotnet test tests/Urbanova.IntegrationTests --no-build --nologo -v minimal
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build

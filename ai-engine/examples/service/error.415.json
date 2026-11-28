@@ -1,0 +1,16 @@
+{
+  "error": {
+    "code": "unsupported_file",
+    "message": "The file content is not a supported format for planning document (supported: pdf). It may be corrupted or in an unsupported format.",
+    "details": [
+      {
+        "loc": [
+          "file"
+        ],
+        "msg": "The file content is not a supported format for planning document (supported: pdf). It may be corrupted or in an unsupported format."
+      }
+    ],
+    "request_id": "example-request-id",
+    "retryable": false
+  }
+}

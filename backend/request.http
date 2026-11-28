@@ -1,0 +1,1040 @@
+# ==============================================================================
+# URBANOVA API — REST CLIENT MANUAL TESTING SUITE
+# ==============================================================================
+# Base URL: http://localhost:5202 (Kestrel API default)
+# Startup Command: dotnet run --project backend/src/Urbanova.Api
+# Swagger UI: http://localhost:5202/swagger
+#
+# QUICK START GUIDE:
+# 1. Register test accounts and fill in your own local tokens; no active sessions are included.
+# 2. Set the variables below, then use "Send Request" in VS Code (REST Client).
+# 3. Endpoints are ordered sequentially from Step 0 to Step 9 for smooth manual verification.
+# ==============================================================================
+# HOW TO USE (VS Code REST Client):
+# 1. Send Register (or Login) -> copy `accessToken` from response into @token below.
+#    Multi-step wizard (personal + company in one atomic call): send 1.7
+#    (POST /api/auth/register-with-company) -> 202 neutral, NO tokens: it never returns
+#    an AuthResponse. Redeem the emailed single-use link via 2.5 (Verify email) OR the
+#    6-digit code via 2.9 (Verify email with OTP), then sign in via 2.1 (Login) and copy
+#    its `accessToken`. A fresh code can be requested via 2.12 (Resend verification).
+#    Until verification, login answers exactly like a wrong password (by design — VULN-004).
+# 2. Send Create Project -> copy `id` into @projectId.
+# 3. Upload a .geojson file -> copy `id` into @fileId, then Validate / ExtractGeometry / Run Analysis, etc.
+# 4. IDs flow: projectId -> fileId -> runId -> scenarioId/baselineId/alternativeId -> recommendationId/estimateId/reportId
+# 5. Ownership (403) checks: Register a second user -> put its token in @token2, then call
+#    7.3 / 12.3 with @token2 against the first user's project/file -> 403.
+# 6. Companies are GLOBAL (no owner): any authenticated user can create/list/update/delete.
+#    Optional profile fields (companyType/companySize/industry/country/city/address/website,
+#    see 31.6) are validated when present; multi-step registration requires them (1.7).
+#    Users list shows every user + their company (emails visible by design).
+# 7. Public analysis (36/37): the project id travels ONLY in the X-Project-Id header (no body
+#    or query fallback); a valid run persists one durable queued job and answers 202. Execution
+#    is not implemented, so every accepted job stays queued.
+#
+# NOTE: This file is shared WITHOUT secrets — never commit live tokens, passwords,
+# or refresh tokens here. Paste your own values into @token/@projectId/etc. locally
+# and keep them out of commits.
+
+# ------------------------------------------------------------------------------
+# GLOBAL VARIABLES (Pre-populated & Ready for Instant Testing)
+# ------------------------------------------------------------------------------
+@baseUrl = http://localhost:5202
+
+# Authentication & Session Bearer Tokens
+@token = 
+@refreshToken = 
+@adminToken = 
+@editorToken = 
+@viewerToken = 
+
+# OTP & Email Verification Tokens (Real Tokens from Local Mail Service)
+@otpCode = 000000
+@verificationToken = 
+@passwordResetToken = 
+
+# Active Tenant, Organization, User & Session IDs
+@orgId = 00000000-0000-0000-0000-000000000000
+@memberUserId = 00000000-0000-0000-0000-000000000000
+@newOwnerUserId = 00000000-0000-0000-0000-000000000000
+@invitationId = 00000000-0000-0000-0000-000000000000
+@inviteToken = 
+@transferId = 00000000-0000-0000-0000-000000000000
+@sessionId = 00000000-0000-0000-0000-000000000000
+
+
+# ==============================================================================
+# MODULE 1: AUTHENTICATION, ACCOUNTS & PERMISSIONS
+# ==============================================================================
+
+### ============================================================================
+### SECTION 0: System Health & Availability (Public - No Auth Required)
+### ============================================================================
+
+### 0.1 Liveness Probe (Confirms ASP.NET Core process is running)
+GET {{baseUrl}}/health/live
+Accept: application/json
+
+### 0.2 Readiness Probe (Confirms SQL Server DB connectivity & health checks)
+GET {{baseUrl}}/health/ready
+Accept: application/json
+
+### 0.3 OpenAPI Contract (Swagger Specification JSON)
+GET {{baseUrl}}/swagger/v1/swagger.json
+Accept: application/json
+
+
+### ============================================================================
+### SECTION 1: User Registration Flows (Public - Rate Limited: 10/min)
+### ============================================================================
+
+### 1.1 Simple Registration (Creates Account with Professional Profile)
+# Expected Response: 201 Created with AuthResponse (or 202 if email verification is mandated)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manual-user-1@example.com",
+  "password": "ExampleOnly!123",
+  "firstName": "Sarah",
+  "lastName": "Jenkins",
+  "role": "Architect",
+  "yearsOfExperience": 7
+}
+
+### 1.2 Multi-Step Wizard: Register Account + Organization Atomically
+# Creates User + Company + Owner Membership in a single transactional unit
+POST {{baseUrl}}/api/auth/register-with-company
+Content-Type: application/json
+
+{
+  "fullName": "Clara Oswald",
+  "email": "manual-user-2@example.com",
+  "password": "ExampleOnly!123",
+  "confirmPassword": "ExampleOnly!123",
+  "phoneNumber": "+441234567890",
+  "role": "Project Manager",
+  "company": {
+    "name": "Tardis Eco Urban",
+    "companyType": "Urban Planning Firm",
+    "companySize": "51-200",
+    "industry": "Urban Planning",
+    "country": "United Kingdom",
+    "city": "London",
+    "address": "Baker St 221",
+    "website": "https://tardis-eco.com"
+  }
+}
+
+### 1.3 Register Second User (To test Organization Member / Editor role)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manual-user-3@example.com",
+  "password": "ExampleOnly!123",
+  "firstName": "Marcus",
+  "lastName": "Stone",
+  "role": "LandscapeArchitect",
+  "yearsOfExperience": 4
+}
+
+### 1.4 Register Third User (To test Viewer role)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manual-user-4@example.com",
+  "password": "ExampleOnly!123",
+  "firstName": "Elena",
+  "lastName": "Rostova",
+  "role": "CivilEngineer",
+  "yearsOfExperience": 2
+}
+
+
+### ============================================================================
+### SECTION 2: Email Verification & OTP Challenges (Public)
+### ============================================================================
+
+### 2.1 Verify Email via 6-Digit OTP Code
+# Rate limited: 10/min/IP. Prevents brute-forcing with transactional attempt limits.
+POST {{baseUrl}}/api/auth/verify-email/otp
+Content-Type: application/json
+
+{
+  "email": "manual-user-2@example.com",
+  "code": "{{otpCode}}"
+}
+
+### 2.2 Verify Email via Cryptographic Token (Link Click Flow)
+POST {{baseUrl}}/api/auth/verify-email
+Content-Type: application/json
+
+{
+  "token": "{{verificationToken}}"
+}
+
+### 2.3 Resend Verification Email / OTP (Rate Limited: 5/hour/IP)
+POST {{baseUrl}}/api/auth/resend-verification
+Content-Type: application/json
+
+{
+  "email": "manual-user-2@example.com"
+}
+
+
+### ============================================================================
+### SECTION 3: Login & Token Issuance (Public - Rate Limited: 10/min)
+### ============================================================================
+
+### 3.1 Login as Primary Owner User (Sarah)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manual-user-1@example.com",
+  "password": "ExampleOnly!123"
+}
+
+### 3.2 Login as Second User (Marcus - Editor)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manual-user-3@example.com",
+  "password": "ExampleOnly!123"
+}
+
+### 3.3 Login as Third User (Elena - Viewer)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manual-user-4@example.com",
+  "password": "ExampleOnly!123"
+}
+
+
+### ============================================================================
+### SECTION 4: Profile & Session Management (Requires Bearer Token)
+### ============================================================================
+
+### 4.1 Get Current User Profile & Claims (/api/auth/me)
+# Returns user ID, display name, email, company ID, and assigned roles
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.2 Refresh Access Token (Single-Use Token Rotation with Replay Detection)
+# Rotates the refresh token and returns a new Access Token + Refresh Token pair
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 4.3 Change Password (Authenticated)
+POST {{baseUrl}}/api/auth/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "ExampleOnly!123",
+  "newPassword": "ExampleOnly!123"
+}
+
+### 4.4 List Active User Sessions (Audit all active devices & IP addresses)
+GET {{baseUrl}}/api/auth/sessions
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.5 Revoke / Terminate a Specific Active Session
+POST {{baseUrl}}/api/auth/sessions/{{sessionId}}/revoke
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.6 Revoke All Other Active Sessions (Signs out all other devices)
+POST {{baseUrl}}/api/auth/sessions/revoke-others
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### ============================================================================
+### SECTION 5: Password Recovery Workflow (Public - Rate Limited)
+### ============================================================================
+
+### 5.1 Request Password Reset (Forgot Password)
+# Rate limited: 5/hour/IP. Returns neutral 200/202 to prevent account enumeration.
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "manual-user-1@example.com"
+}
+
+### 5.2 Reset Password with Single-Use Cryptographic Token
+# Token expires in 1 hour. Invalidation is transactional.
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "{{passwordResetToken}}",
+  "newPassword": "ExampleOnly!123"
+}
+
+
+### ============================================================================
+### SECTION 6: Organization & Multi-Tenant RBAC (Requires Bearer Token)
+### ============================================================================
+
+### 6.1 Create New Organization (Caller automatically becomes Owner)
+POST {{baseUrl}}/api/organizations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "NeoGreen Urban Systems",
+  "companyType": "Consulting",
+  "companySize": "11-50",
+  "industry": "EnvironmentalEngineering",
+  "country": "Netherlands",
+  "city": "Amsterdam",
+  "address": "Keizersgracht 421",
+  "website": "https://neogreen.io"
+}
+
+### 6.2 Get Organization Details
+GET {{baseUrl}}/api/organizations/{{orgId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.3 List Organization Members (View all active members & their roles)
+GET {{baseUrl}}/api/organizations/{{orgId}}/members
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.4 List Pending Organization Invitations
+GET {{baseUrl}}/api/organizations/{{orgId}}/invitations
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.5 Invite New Member (0=Member, 1=Admin)
+# Rate limited: 20/hour/IP to prevent email-bombing relays.
+POST {{baseUrl}}/api/organizations/{{orgId}}/invitations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "manual-user-3@example.com",
+  "role": 0
+}
+
+### 6.6 Resend Pending Invitation
+POST {{baseUrl}}/api/organizations/{{orgId}}/invitations/{{invitationId}}/resend
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.7 Revoke Pending Invitation (Cancels access token before acceptance)
+POST {{baseUrl}}/api/organizations/{{orgId}}/invitations/{{invitationId}}/revoke
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.8 Accept Member Invitation (Called with Invited User's Bearer Token)
+# Links invited user to the organization with assigned role (single-use token)
+POST {{baseUrl}}/api/organizations/invitations/accept
+Authorization: Bearer {{editorToken}}
+Content-Type: application/json
+
+{
+  "token": "{{inviteToken}}"
+}
+
+### 6.9 Update Member Role (Owner or Admin Only; 0=Member, 1=Admin)
+# Cannot promote to Owner directly; Admins cannot demote/promote fellow Admins without Owner.
+PUT {{baseUrl}}/api/organizations/{{orgId}}/members/{{memberUserId}}/role
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "role": 1
+}
+
+### 6.10 Update Organization Subscription Plan (Owner / Admin Only)
+# Supported plans: Individual | Professional | Business | Enterprise
+PUT {{baseUrl}}/api/organizations/{{orgId}}/subscription-plan
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plan": "Business"
+}
+
+### 6.11 View Organization Security Audit Log (Owner / Admin Only)
+GET {{baseUrl}}/api/organizations/{{orgId}}/audit
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.12 Remove Member from Organization (Owner / Admin Only)
+# Immediately revokes organization & project access while preserving project data.
+DELETE {{baseUrl}}/api/organizations/{{orgId}}/members/{{memberUserId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### ============================================================================
+### SECTION 7: Organization Ownership Transfer (Two-Step Secure Workflow)
+### ============================================================================
+
+### 7.1 Step 1: Initiate Ownership Transfer (Current Owner Only)
+# Proposes a designated active member as the new Organization Owner.
+POST {{baseUrl}}/api/organizations/{{orgId}}/transfer-ownership
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "newOwnerId": "{{newOwnerUserId}}"
+}
+
+### 7.2 View Pending Ownership Transfer Status
+GET {{baseUrl}}/api/organizations/{{orgId}}/transfer-ownership/pending
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.3 Cancel Pending Ownership Transfer (Current Owner Only)
+POST {{baseUrl}}/api/organizations/{{orgId}}/transfer-ownership/{{transferId}}/cancel
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.4 Step 2: Accept Ownership Transfer (Proposed New Owner Only)
+# Must be executed using the Proposed Owner's Bearer token
+POST {{baseUrl}}/api/organizations/{{orgId}}/transfer-ownership/{{transferId}}/accept
+Authorization: Bearer {{adminToken}}
+Accept: application/json
+
+
+### ============================================================================
+### SECTION 8: Platform Administration (Internal Governance)
+### ============================================================================
+
+### 8.1 List All Registered Organizations (Platform Admin Only)
+GET {{baseUrl}}/api/platform/organizations
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 8.2 Update User Account Status (Platform Admin Only)
+# Supported Statuses: Active | Suspended | Deactivated
+PUT {{baseUrl}}/api/platform/accounts/{{memberUserId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Suspended"
+}
+
+
+### ============================================================================
+### SECTION 9: Session Termination / Logout
+### ============================================================================
+
+### 9.1 Logout Current Session (Invalidates current Refresh Token & Session)
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+
+
+################################################################################
+################################################################################
+###                                                                          ###
+###             ==============================================               ###
+###             MODULE 2: 2D GEOMETRY & SPATIAL DATA PIPELINE                ###
+###             ==============================================               ###
+###                                                                          ###
+###   The endpoints below will be activated and expanded in Module 2:       ###
+###   - 2.1 Project Lifecycle (Create, List, Details, Update, Delete)        ###
+###   - 2.2 Spatial File Ingestion (GeoJSON / Shapefile .zip Uploads)        ###
+###   - 2.3 Geometry Validation & Polygon Extraction (CRS EPSG:4326/3857)    ###
+###   - 2.4 Environmental Heat Island & Canopy Analysis Engine Execution     ###
+###   - 2.5 Mitigation Recommendations Engine Query & Generation             ###
+###   - 2.6 Cost Estimation & Multi-Currency Calculations                    ###
+###   - 2.7 Scenarios Management (Baseline vs Alternatives Comparison)       ###
+###   - 2.8 Executive Decision-Support Reports (PDF, HTML, JSON Export)      ###
+###                                                                          ###
+################################################################################
+################################################################################
+
+# ------------------------------------------------------------------------------
+# MODULE 2 VARIABLES (Placeholder for upcoming Module 2 implementation)
+# ------------------------------------------------------------------------------
+@projectId = 00000000-0000-0000-0000-000000000000
+@fileId = 00000000-0000-0000-0000-000000000000
+@runId = 00000000-0000-0000-0000-000000000000
+@scenarioId = 00000000-0000-0000-0000-000000000000
+@reportId = 00000000-0000-0000-0000-000000000000
+
+
+### ============================================================================
+### PREVIEW: Module 2 Core Project & Spatial Endpoints (Coming Soon)
+### ============================================================================
+
+###############################################################################
+# SECTION 2: MODULE 2 — PROJECT MANAGEMENT
+###############################################################################
+
+### PM 1.1 Create Project (Coordinate & Boundary Workflow)
+# @name createProject
+POST {{baseUrl}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Riyadh Downtown Urban Heat Mitigation Pilot",
+  "description": "2D microclimate and surface temperature analysis for parcel A",
+  "projectType": "Commercial",
+  "analysisObjective": "Urban Heat Island Reduction",
+  "site": {
+    "address": "King Fahd Road 101",
+    "city": "Riyadh",
+    "country": "Saudi Arabia",
+    "latitude": 24.7136,
+    "longitude": 46.6753,
+    "crs": "EPSG:4326",
+    "areaM2": 12500.5,
+    "boundaryGeoJson": "{\"type\":\"Polygon\",\"coordinates\":[[[46.675,24.713],[46.676,24.713],[46.676,24.714],[46.675,24.714],[46.675,24.713]]]}"
+  }
+}
+
+### PM 1.2 List Accessible Projects (With Associated Records Summary)
+GET {{baseUrl}}/api/projects?page=1&pageSize=20
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### PM 1.3 Get Project by ID (Includes Associated Records Summary)
+GET {{baseUrl}}/api/projects/{{projectId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### PM 1.4 Check Analysis Readiness (Pre-Flight Analysis Validation)
+GET {{baseUrl}}/api/projects/{{projectId}}/readiness
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### PM 1.5 Update Project Metadata & Site (Invalidates Stale Runs if Coordinates Change)
+PUT {{baseUrl}}/api/projects/{{projectId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Riyadh Downtown Urban Heat Mitigation Pilot - Phase 2",
+  "description": "Updated boundaries and expanded analysis scope",
+  "projectType": "Mixed-Use",
+  "analysisObjective": "Comprehensive Cooling & Shading Assessment",
+  "status": "Active",
+  "site": {
+    "address": "King Fahd Road 101, Building B",
+    "city": "Riyadh",
+    "country": "Saudi Arabia",
+    "latitude": 24.7136,
+    "longitude": 46.6753,
+    "crs": "EPSG:4326",
+    "areaM2": 15000.0,
+    "boundaryGeoJson": "{\"type\":\"Polygon\",\"coordinates\":[[[46.675,24.713],[46.678,24.713],[46.678,24.716],[46.675,24.716],[46.675,24.713]]]}"
+  },
+  "rowVersion": null
+}
+
+### PM 1.6 Delete Project (Atomic Safe Cleanup in Explicit Dependency Order)
+DELETE {{baseUrl}}/api/projects/{{projectId}}
+Authorization: Bearer {{token}}
+
+### PM 2.1 List Project Members
+GET {{baseUrl}}/api/projects/{{projectId}}/members
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### PM 2.2 Assign Project Member (1 = Editor, 2 = Viewer)
+POST {{baseUrl}}/api/projects/{{projectId}}/members
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": "{{memberUserId}}",
+  "role": 2
+}
+
+### PM 2.3 Remove Project Member
+DELETE {{baseUrl}}/api/projects/{{projectId}}/members/{{memberUserId}}
+Authorization: Bearer {{token}}
+
+
+### ============================================================================
+### MODULE 3: INPUT PROCESSING & DATA INGESTION
+### ============================================================================
+
+### IP 1.1 Upload Valid Engineering File (Multipart Form-Data)
+# Eager synchronous validation (FeatureCollection/Feature, coordinate checks, CRS verification)
+# SHA-256 deduplication returns 409 Conflict if identical content is uploaded.
+POST {{baseUrl}}/api/projects/{{projectId}}/files
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="district_masterplan.geojson"
+Content-Type: application/geo+json
+
+{
+  "type": "FeatureCollection",
+  "crs": { "type": "name", "properties": { "name": "EPSG:4326" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Zone Alpha", "buildingType": "Commercial" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[46.675, 24.713], [46.678, 24.713], [46.678, 24.716], [46.675, 24.716], [46.675, 24.713]]]
+      }
+    }
+  ]
+}
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### IP 1.2 List Project Files
+GET {{baseUrl}}/api/projects/{{projectId}}/files
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### IP 1.3 Get File Details & Structural Diagnostics
+GET {{baseUrl}}/api/files/{{fileId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### IP 1.4 Re-Validate Stored File In-Place
+POST {{baseUrl}}/api/files/{{fileId}}/validate
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### IP 1.5 Extract Usable Geometry
+# Extracts normalized polygons, computes planar areas, bounding boxes, and skips non-polygonal elements.
+POST {{baseUrl}}/api/files/{{fileId}}/extract-geometry
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### IP 1.6 Delete File
+DELETE {{baseUrl}}/api/files/{{fileId}}
+Authorization: Bearer {{token}}
+
+###############################################################################
+# MODULE 5: ANALYSIS ENGINE (Phase 1 MVP)
+###############################################################################
+
+@analysisRunId = 00000000-0000-0000-0000-000000000000
+
+### AE 1.1 List Supported Environmental Analysis Types
+# AE FR 001, BR 01: Retrieves explicit registry of enabled MVP analyses and planned candidates
+GET {{baseUrl}}/api/analysis/types
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### AE 1.2 Validate Environmental Analysis Readiness
+# AE FR 002, BR 02, BR 03: Pre-flight check verifying site coordinates, valid geometry, and parameter ranges
+GET {{baseUrl}}/api/projects/{{projectId}}/analysis/readiness?type=HeatAnalysis&fileId={{fileId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### AE 1.3 List Project Environmental Analysis Runs
+# AE FR 018, AE FR 021: Lists all successful runs for project with input hashes and staleness flag
+GET {{baseUrl}}/api/projects/{{projectId}}/analysis
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### AE 1.4 Execute Environmental Analysis (Heat Analysis)
+# AE FR 003, AE FR 005, AE FR 008: Deterministic land surface temperature proxy + thermal zone grouping
+POST {{baseUrl}}/api/projects/{{projectId}}/analysis
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "fileId": "{{fileId}}",
+  "analysisType": "HeatAnalysis",
+  "clusteringMethod": "Adjacency-UnionFind-v1",
+  "parameters": {
+    "vegetationCoverPct": 25.0,
+    "albedo": 0.45,
+    "shadingPct": 30.0
+  }
+}
+
+### AE 1.5 Get Analysis Run Details
+# AE FR 014, AE FR 018: Full scientific metadata, polygon values, clustered thermal zones, and disclaimers
+GET {{baseUrl}}/api/analysis/{{analysisRunId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### ============================================================
+### 33. Companies — PUT api/companies/{id} + DELETE api/companies/{id} [Authorize]
+### PUT is a FULL replace: name is always required (there is no concurrency token).
+### ============================================================
+
+### 33.1 Update company -> 200 CompanyResponse
+PUT {{baseUrl}}/api/companies/{{companyId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Acme v2",
+  "description": "Updated description"
+}
+
+### 33.2 Update company — validation error -> 400 (empty name)
+PUT {{baseUrl}}/api/companies/{{companyId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "",
+  "description": "bad request"
+}
+
+### 33.3 Update company — random guid -> 404
+PUT {{baseUrl}}/api/companies/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Ghost",
+  "description": null
+}
+
+### 33.4 Update company — clear description -> 200 (description null clears it)
+PUT {{baseUrl}}/api/companies/{{companyId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Acme v2",
+  "description": null
+}
+
+### 33.5 Delete company -> 204 (members unlinked, never deleted)
+DELETE {{baseUrl}}/api/companies/{{companyId}}
+Authorization: Bearer {{token}}
+
+### 33.6 Delete company — random guid -> 404
+DELETE {{baseUrl}}/api/companies/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### 33.7 Update company — set/clear profile fields -> 200 (null clears; values validated as in 31.7)
+PUT {{baseUrl}}/api/companies/{{companyId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Acme v2",
+  "description": null,
+  "companyType": "Consulting Office",
+  "companySize": "200+",
+  "industry": "Environmental Services",
+  "country": "Kenya",
+  "city": "Nairobi",
+  "address": null,
+  "website": "https://acme.example.com"
+}
+
+### ============================================================
+### 34. Users — GET api/users + GET api/users/{id} [Authorize]
+### ============================================================
+
+### 34.1 List users with their company -> 200 DirectoryUserResponse[]
+GET {{baseUrl}}/api/users
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 34.2 Get user by id -> 200 DirectoryUserResponse
+GET {{baseUrl}}/api/users/{{userId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 34.3 Get user — random guid -> 404
+GET {{baseUrl}}/api/users/00000000-0000-0000-0000-000000000000
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 34.4 List users — no token -> 401
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+### 34.5 NOTE — users list is ordered by email (no paging); company is null when
+# the user registered without one or their company was deleted (SET NULL).
+
+### ============================================================
+### 35. Auth — register with companyId (optional)
+### ============================================================
+
+### 35.1 Register linked to a company -> 201 (company echoed back)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manual-user-5@example.com",
+  "password": "ExampleOnly!123",
+  "displayName": "Member",
+  "companyId": "{{companyId}}"
+}
+
+### 35.2 Register with unknown companyId -> 400
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manual-user-6@example.com",
+  "password": "ExampleOnly!123",
+  "displayName": "Ghost",
+  "companyId": "00000000-0000-0000-0000-000000000000"
+}
+
+### 35.3 NOTE — multi-step wizard users register via 1.7 (register-with-company), which
+# CREATES the company; companyId here only LINKS to an existing one. Both paths remain supported.
+
+### ============================================================
+### 36. Public analysis — POST api/v1/analysis/run [Authorize, durable submission]
+### ============================================================
+# A fully valid, owned request is mapped to the canonical Python AnalysisRequestSchema body,
+# persisted as one durable queued AnalysisJob and answered 202 Accepted with exactly four fields
+# (job_id, status, status_url, result_url) plus Location: /api/v1/analysis/status/{job_id}.
+# No pipeline is invoked, no file/credential I/O happens and the job is never advanced beyond
+# queued. Status/result reads are section 37.
+# Idempotency scope: submitting user + project + canonical request hash, enforced by a filtered
+# unique index. Repeating 36.1 while that job is queued/running -> 202 with the SAME job_id and
+# current status; a succeeded/failed job is never reused (a new queued job is created). Every
+# submission, including an idempotent replay, consumes one 10/min rate-limit permit.
+# The project travels ONLY in the X-Project-Id header (no body or query fallback); a missing
+# header is 400 PROJECT_ID_REQUIRED and anything that is not exactly one non-empty GUID (empty,
+# multiple, non-GUID, all-zero) is 400 PROJECT_ID_INVALID. The header value is never logged.
+# Body: closed schema (unknown/duplicate members -> 400), site_geojson required, 4 MiB max
+# (413 PIPELINE_REQUEST_TOO_LARGE), rate limit 10/min per user -> 429.
+# Approved scalar ranges: grid_resolution_m 10-1000 m inclusive; analysis_year 2013-2030
+# inclusive; analysis_month 1-12. Server-owned AiPipeline settings (mode, cloud cover, hotspot
+# thresholds, retries, timeout) are never accepted in the body.
+
+### 36.1 Run public analysis — valid owned request -> 202 Accepted (creates/reuses one queued job)
+# Copy `job_id` from the response into @jobId, then use 37.1/37.3. Repeat this exact request
+# while the job is queued or running -> 202 with the same job_id.
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{
+  "site_geojson": {
+    "type": "Feature",
+    "properties": {
+      "site_id": "SITE-EG-2024-001",
+      "site_name": "New Cairo District 5",
+      "governorate": "Cairo",
+      "district": "New Cairo"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [31.45, 30.02],
+          [31.50, 30.02],
+          [31.50, 30.06],
+          [31.45, 30.06],
+          [31.45, 30.02]
+        ]
+      ]
+    }
+  },
+  "grid_resolution_m": 30,
+  "analysis_year": 2026,
+  "analysis_month": 10,
+  "clip_to_boundary": false
+}
+
+### 36.1.1 Idempotent replay — semantically identical body (reordered members) -> 202 same job_id
+# Canonicalization sorts object keys and normalizes numbers/spacing, so this is the same request
+# hash as 36.1: while the job is queued/running the response repeats its job_id (status may now
+# be `running`). Retrying after it is succeeded/failed creates a NEW queued job instead.
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{
+  "clip_to_boundary": false,
+  "analysis_month": 10,
+  "analysis_year": 2026,
+  "grid_resolution_m": 30,
+  "site_geojson": {
+    "geometry": {
+      "coordinates": [
+        [
+          [31.45, 30.02],
+          [31.50, 30.02],
+          [31.50, 30.06],
+          [31.45, 30.06],
+          [31.45, 30.02]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "properties": {
+      "district": "New Cairo",
+      "governorate": "Cairo",
+      "site_id": "SITE-EG-2024-001",
+      "site_name": "New Cairo District 5"
+    },
+    "type": "Feature"
+  }
+}
+
+### 36.2 Run public analysis — missing header -> 400 PROJECT_ID_REQUIRED
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### 36.3 Run public analysis — non-guid header -> 400 PROJECT_ID_INVALID
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: not-a-guid
+
+{}
+
+### 36.4 Run public analysis — unknown body member -> 400 PIPELINE_REQUEST_UNKNOWN_FIELD
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{
+  "site_geojson": null,
+  "project_id": "1"
+}
+
+### 36.5 Run public analysis — missing site_geojson -> 422 PIPELINE_REQUEST_SITE_GEOJSON_REQUIRED
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{}
+
+### 36.6 Run public analysis — unknown project -> 404 PROJECT_NOT_FOUND
+# Contract-valid body so parsing succeeds and the request reaches the project lookup.
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: 11111111-1111-1111-1111-111111111111
+
+{
+  "site_geojson": {
+    "type": "Feature",
+    "properties": {
+      "site_id": "SITE-EG-2024-001",
+      "site_name": "New Cairo District 5",
+      "governorate": "Cairo",
+      "district": "New Cairo"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [31.45, 30.02],
+          [31.50, 30.02],
+          [31.50, 30.06],
+          [31.45, 30.06],
+          [31.45, 30.02]
+        ]
+      ]
+    }
+  }
+}
+
+### 36.7 NOTE — another user's project -> 403 PROJECT_FORBIDDEN (use @token2 + first user's project).
+# The 11th submission within one minute from the same user -> 429 (fixed window, no queueing),
+# even when the body is an idempotent replay of 36.1.
+
+### ============================================================
+### 36.7 Run public analysis - grid_resolution_m outside 10-1000 -> 422 PIPELINE_REQUEST_GRID_RESOLUTION_INVALID
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{
+  "site_geojson": {
+    "type": "Feature",
+    "properties": {
+      "site_id": "SITE-EG-2024-001",
+      "site_name": "New Cairo District 5",
+      "governorate": "Cairo",
+      "district": "New Cairo"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [[[31.45, 30.02], [31.50, 30.02], [31.50, 30.06], [31.45, 30.06], [31.45, 30.02]]]
+    }
+  },
+  "grid_resolution_m": 1000.001
+}
+
+### 36.8 Run public analysis - analysis_year outside 2013-2030 -> 422 PIPELINE_REQUEST_ANALYSIS_YEAR_INVALID
+POST {{baseUrl}}/api/v1/analysis/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Project-Id: {{projectId}}
+
+{
+  "site_geojson": {
+    "type": "Feature",
+    "properties": {
+      "site_id": "SITE-EG-2024-001",
+      "site_name": "New Cairo District 5",
+      "governorate": "Cairo",
+      "district": "New Cairo"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [[[31.45, 30.02], [31.50, 30.02], [31.50, 30.06], [31.45, 30.06], [31.45, 30.02]]]
+    }
+  },
+  "analysis_year": 2031
+}
+
+### 37. Public analysis — GET api/v1/analysis/status/{job_id} + GET api/v1/analysis/result/{job_id} [Authorize]
+### ============================================================
+# Read-only projections over the job created by 36.1. Status is exactly 7 snake_case fields
+# (status ∈ queued|running|succeeded|failed; unknown persisted value -> 500 INTERNAL_ERROR).
+# Result serves the stored schema 2.0 pipeline response as the raw response root (no wrapper);
+# a queued/running job answers 409 ANALYSIS_NOT_READY and a failed job 409 ANALYSIS_FAILED.
+# Controlled failures are application/problem+json; a malformed job id fails the {job_id:guid}
+# route constraint and yields a bodyless framework 404.
+
+### 37.1 Get job status -> 200 {job_id, project_id, status, created_at, updated_at, has_result, row_version}
+GET {{baseUrl}}/api/v1/analysis/status/{{jobId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 37.2 Get job status — unknown job -> 404 ANALYSIS_JOB_NOT_FOUND (another user's job -> 403 ANALYSIS_JOB_FORBIDDEN)
+GET {{baseUrl}}/api/v1/analysis/status/11111111-1111-1111-1111-111111111111
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 37.3 Get job result -> 200 pipeline response root (application/json; charset=utf-8)
+GET {{baseUrl}}/api/v1/analysis/result/{{jobId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 37.4 Get job result — queued/running -> 409 ANALYSIS_NOT_READY, failed -> 409 ANALYSIS_FAILED,
+# succeeded without a result -> 500 ANALYSIS_RESULT_MISSING (never a partial body).
+GET {{baseUrl}}/api/v1/analysis/result/11111111-1111-1111-1111-111111111111
+Accept: application/json
+Authorization: Bearer {{token}}
+

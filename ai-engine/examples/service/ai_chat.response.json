@@ -1,0 +1,13 @@
+{
+  "answer": "Hotspot 1: Planning violation, high severity, 4376 m²; likely cause: Shortfall against the verified minimum (site-wide): measured 9.06 vs verified limit 20 %",
+  "generated_by": "fallback",
+  "label": "Automatic answer from this run's results (AI text unavailable)",
+  "claims": [],
+  "based_on": [
+    "hs_b31f232576a3"
+  ],
+  "tool_calls": [],
+  "sufficient_evidence": true,
+  "reason": "AI text is switched off for this project.",
+  "fallback_reason": "ai_disabled"
+}

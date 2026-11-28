@@ -1,0 +1,37 @@
+{
+  "about": "Expected answers for the NC-01 end-to-end test through the engine service (scripts/e2e_project.py). Taken from CASE_STUDY.md sections 4-5 (prototype run of 2 Nov 2026), not from the service. Design values are exact within 'tol'; site conditions come from live satellite and weather data, so they are ranges.",
+  "site": {"latitude": 29.996809, "longitude": 31.482497, "epsg": "32636", "name": "MOCK NC-01, New Cairo"},
+  "plan_from_dxf": {
+    "features": 82,
+    "by_type": {"site_boundary": 1, "building": 17, "road": 7, "parking": 2, "green_space": 2, "water": 1, "tree": 10, "open_space": 42},
+    "outside_site": 0,
+    "units_unconfirmed": false,
+    "match_to_labelled_drawing_m": 1.0
+  },
+  "rules_from_pdf": {
+    "to_verify": {"max_building_coverage_pct": 25.0, "max_height_m": 16.0, "max_floors": 4.0, "min_setback_m": 6.0, "min_green_space_pct": 15.0, "plot_area_m2": 96000.0},
+    "also_found": ["permitted_land_use", "parking_requirement"]
+  },
+  "alternative_edits": {
+    "remove": ["Surface car park (south-east)"],
+    "change": {"Block N2-3 (landmark, G+4)": {"height_m": 15.0, "floors": 4}},
+    "add_file": "nc01_alternative_additions.geojson",
+    "features_after": 112
+  },
+  "design_metrics": {
+    "tol": 0.1,
+    "baseline": {"green_space_pct": 11.1, "hard_surface_pct": 28.3, "max_building_height_m": 18.5, "max_building_floors": 5.0, "building_coverage_ratio_pct": 15.5, "solar_open_space_shade_hours": 1.09},
+    "alternative": {"green_space_pct": 17.6, "hard_surface_pct": 23.3, "max_building_height_m": 15.0, "max_building_floors": 4.0, "building_coverage_ratio_pct": 15.5, "solar_open_space_shade_hours": 1.36}
+  },
+  "planning_checks": {
+    "baseline": {"max_building_coverage_pct": "passes", "max_height_m": "fails", "max_floors": "fails", "min_setback_m": "passes", "min_green_space_pct": "fails"},
+    "alternative": {"max_building_coverage_pct": "passes", "max_height_m": "passes", "max_floors": "passes", "min_setback_m": "passes", "min_green_space_pct": "passes"}
+  },
+  "site_conditions_ranges": {
+    "climate_hot_season_mean_tmax_c": [33.0, 36.0],
+    "lst_site_median_c": [47.0, 54.0],
+    "lst_site_minus_surroundings_k": [0.5, 6.0],
+    "ndvi_site_mean": [0.0, 0.15]
+  },
+  "costs": {"currency": "XTS", "test_prices": true}
+}

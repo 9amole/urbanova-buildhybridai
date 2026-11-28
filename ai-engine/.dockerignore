@@ -1,0 +1,25 @@
+# Only urbanova/, examples/service/ and requirements.txt go into the image (docker/Dockerfile).
+.git
+.github
+.venv
+.cto-toolkit
+.claude
+**/__pycache__
+**/*.pyc
+data/
+validation/
+case_studies/
+review/
+build/
+docs/
+tests/
+web/
+samples/
+scripts/
+schemas/
+design-nasa/
+*.docx
+*.pdf
+.env*
+*credentials*
+*token*

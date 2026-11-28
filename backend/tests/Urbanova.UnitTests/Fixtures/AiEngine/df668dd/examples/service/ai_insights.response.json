@@ -1,0 +1,285 @@
+{
+  "prompt_version": "ins-2",
+  "pack_hash": "75c3bd391d403becb1dc79b0",
+  "pack_version": "ev-3",
+  "attempts": [],
+  "blocks": {
+    "site_status": [
+      {
+        "text": "8 of 11 analyses completed fully; the run status is partially succeeded.",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "site"
+        ]
+      },
+      {
+        "text": "8 design hotspots were found on the drawing.",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "site"
+        ]
+      },
+      {
+        "text": "The site lies in a statistically significant surface hot cluster of today's land (78 % of its 90 m blocks).",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "ctx_1"
+        ]
+      },
+      {
+        "text": "The surroundings are mainly bare / sparse vegetation (100 % of the ring, WorldCover 2021).",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "ctx_2"
+        ]
+      }
+    ],
+    "top_issues": [
+      {
+        "text": "Hotspot 1 (planning violation): 4,376 m², site-wide; severity high.",
+        "claim_type": "hotspot_location",
+        "evidence_ids": [
+          "hs_b31f232576a3"
+        ]
+      },
+      {
+        "text": "Likely cause (EXCEEDS_RULE): Shortfall against the verified minimum (site-wide): measured 9.06 vs verified limit 20 %.",
+        "claim_type": "cause",
+        "evidence_ids": [
+          "hs_b31f232576a3"
+        ],
+        "code": "EXCEEDS_RULE"
+      },
+      {
+        "text": "Hotspot 2 (sun-exposed hard surface): 3,299.9 m², 8.2 % of the site; severity high.",
+        "claim_type": "hotspot_location",
+        "evidence_ids": [
+          "hs_1efe3196a137"
+        ]
+      },
+      {
+        "text": "UTCI in sun reaches 44.4 °C there, against 40.6 °C in shade.",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "hs_1efe3196a137"
+        ]
+      },
+      {
+        "text": "Likely cause (LARGE_PAVED_AREA): 100% of the area is hard surface.",
+        "claim_type": "cause",
+        "evidence_ids": [
+          "hs_1efe3196a137"
+        ],
+        "code": "LARGE_PAVED_AREA"
+      },
+      {
+        "text": "Likely cause (NO_AFTERNOON_SHADE): 100% of the area is in sun at 15:00 solar time.",
+        "claim_type": "cause",
+        "evidence_ids": [
+          "hs_1efe3196a137"
+        ],
+        "code": "NO_AFTERNOON_SHADE"
+      },
+      {
+        "text": "Hotspot 3 (sun-exposed hard surface): 3,274.3 m², 8.2 % of the site; severity high.",
+        "claim_type": "hotspot_location",
+        "evidence_ids": [
+          "hs_bae2b38b7beb"
+        ]
+      },
+      {
+        "text": "UTCI in sun reaches 44.4 °C there, against 40.6 °C in shade.",
+        "claim_type": "metric_value",
+        "evidence_ids": [
+          "hs_bae2b38b7beb"
+        ]
+      },
+      {
+        "text": "Likely cause (LARGE_PAVED_AREA): 100% of the area is hard surface.",
+        "claim_type": "cause",
+        "evidence_ids": [
+          "hs_bae2b38b7beb"
+        ],
+        "code": "LARGE_PAVED_AREA"
+      },
+      {
+        "text": "Likely cause (NO_AFTERNOON_SHADE): 100% of the area is in sun at 15:00 solar time.",
+        "claim_type": "cause",
+        "evidence_ids": [
+          "hs_bae2b38b7beb"
+        ],
+        "code": "NO_AFTERNOON_SHADE"
+      }
+    ],
+    "attention_first": [
+      {
+        "text": "Address hotspot 1 first. The measured best-value option is fix the planning violation (meet the verified limit): 4,376 → 0 m² (−100 %).",
+        "claim_type": "recommendation",
+        "evidence_ids": [
+          "hs_b31f232576a3",
+          "opt_788cd91bbf5b"
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "q_main_concerns",
+        "claims": [
+          {
+            "text": "Answered with the available evidence from: Surrounding land context (OpenStreetMap); Intervention options (measured, with costs); Site & urban-form indicators (coverage, green space); Vegetation indicator (Sentinel-2 NDVI); Planning-rule checks; Design hotspots (where, how big, how severe); Land cover around the site (ESA WorldCover); Heat stress in sun and shade (UTCI, hot day); Regional climate & heat baseline (air temperature); Solar position & geometric shade; Land surface temperature (Landsat) — heat analysis.",
+            "claim_type": "explanation_of_term",
+            "evidence_ids": [
+              "q_main_concerns"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "q_surface_heat",
+        "claims": [
+          {
+            "text": "Answered with the available evidence from: Heat stress in sun and shade (UTCI, hot day); Regional climate & heat baseline (air temperature); Site & urban-form indicators (coverage, green space); Solar position & geometric shade; Vegetation indicator (Sentinel-2 NDVI); Design hotspots (where, how big, how severe); Land surface temperature (Landsat) — heat analysis.",
+            "claim_type": "explanation_of_term",
+            "evidence_ids": [
+              "q_surface_heat"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "q_vegetation",
+        "claims": [
+          {
+            "text": "Answered with the available evidence from: Site & urban-form indicators (coverage, green space); Vegetation indicator (Sentinel-2 NDVI).",
+            "claim_type": "explanation_of_term",
+            "evidence_ids": [
+              "q_vegetation"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "q_shade",
+        "claims": [
+          {
+            "text": "Answered with the available evidence from: Intervention options (measured, with costs); Site & urban-form indicators (coverage, green space); Solar position & geometric shade; Regional climate & heat baseline (air temperature); Design hotspots (where, how big, how severe); Heat stress in sun and shade (UTCI, hot day).",
+            "claim_type": "explanation_of_term",
+            "evidence_ids": [
+              "q_shade"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "q_planning_compliance",
+        "claims": [
+          {
+            "text": "Answered with the available evidence from: Site & urban-form indicators (coverage, green space); Planning-rule checks.",
+            "claim_type": "explanation_of_term",
+            "evidence_ids": [
+              "q_planning_compliance"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "q_compare_alternatives",
+        "claims": [
+          {
+            "text": "Cannot be answered with the available data, because: Answered on the Compare tab once the baseline and alternatives are analysed with the same settings..",
+            "claim_type": "limitation",
+            "evidence_ids": [
+              "q_compare_alternatives"
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "Values come from Open-Meteo Historical Weather API (ERA5 reanalysis) gridded reanalysis at ERA5 0.25° (~25 km…; Air temperature is not land surface temperature and neither alone measures pedestrian thermal comfort; Checked against two Egyptian weather stations, ERA5 daily maximum temperature was within about 0.7 °C on aver…",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_1"
+        ]
+      },
+      {
+        "text": "OSM tagging and coverage vary by place; mapped land use is not verified ground truth",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_2"
+        ]
+      },
+      {
+        "text": "WorldCover is a 2021 snapshot; construction or clearing since then is not shown; Land-cover classes have about 77 % overall accuracy (product validation); they describe the surroundings for …",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_3"
+        ]
+      },
+      {
+        "text": "Indicators describe the proposed geometry as supplied",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_4"
+        ]
+      },
+      {
+        "text": "NDVI indicates vegetation-related spectral characteristics; it does not measure tree health, shade quality, i…; Observed vegetation describes current conditions at the image dates, not the proposed design",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_5"
+        ]
+      },
+      {
+        "text": "Land SURFACE temperature at ~10:30 local solar time on clear days; not air temperature or pedestrian thermal …; Thermal band native resolution is 100 m, so features smaller than ~100 m are not resolved even on the 30 m gr…; Relative classes compare pixels within this study area only; they do not establish a causal link between any …",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_6"
+        ]
+      },
+      {
+        "text": "Flat terrain assumed; surrounding off-site buildings and terrain are not modelled; Trees and shade structures are treated as opaque; real canopies transmit some light; Times are true solar time (12:00 = sun due south/north), not clock time",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_7"
+        ]
+      },
+      {
+        "text": "Surfaces are assumed to be at air temperature: long-wave radiation from hot paving and walls is not modelled,…; Wind is the regional ERA5 10 m wind; wind inside the development is usually lower, which raises heat stress; SolarCal (ASHRAE 55) estimates diffuse and reflected short-wave radiation from the direct beam; the sky-view …",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_8"
+        ]
+      },
+      {
+        "text": "Results are labelled as geometric checks against user-verified rules; URBANOVA does not grant statutory appro…",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_9"
+        ]
+      },
+      {
+        "text": "Hotspots locate design problems on the drawing with exact polygons; heat stress uses the composite hot day an…; Open space is assumed paved unless its `surface` attribute says otherwise (grass, soil, planted, ...); Site context (today's surface hot cluster, regional climate) is reported separately and is never a hotspot or…",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_10"
+        ]
+      },
+      {
+        "text": "Effects are measured with the engine's geometric shade and UTCI model on the composite hot day; surface tempe…; Intervention sizes and spacings are project choices awaiting approval (basis interventions.*); Costs come only from supplied rates or the approved cost library; otherwise 'price required'",
+        "claim_type": "limitation",
+        "evidence_ids": [
+          "lim_11"
+        ]
+      }
+    ]
+  },
+  "generated_by": "fallback",
+  "provider": null,
+  "model": null,
+  "label": "AI text unavailable — automatic summary built from this run's evidence",
+  "reason": "AI text is switched off for this project.",
+  "fallback_validation_errors": [],
+  "fallback_reason": "ai_disabled"
+}

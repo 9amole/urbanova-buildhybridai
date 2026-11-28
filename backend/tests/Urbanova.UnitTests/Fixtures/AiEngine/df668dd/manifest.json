@@ -1,0 +1,157 @@
+{
+  "schema": "urbanova.ai-final-baseline-fixtures/v1",
+  "fixtureFamily": "final-s20-baseline",
+  "repository": "Urbanoova/urbanova-1.1",
+  "branch": "main",
+  "aiSha": "df668ddfa1939705890c342ddf5a281d05b495d7",
+  "imageTag": "ghcr.io/urbanoova/urbanova-engine:sha-bf47420",
+  "imageSourceSha": "bf474200f9f8937629e0c0698f4c877fb82b258a",
+  "handoverContractVersion": "2.0",
+  "fixtureDirectory": "backend/tests/Urbanova.UnitTests/Fixtures/AiEngine/df668dd",
+  "hashAlgorithm": "SHA-256",
+  "hashByteRule": "SHA-256 over the exact committed bytes of each fixture file: UTF-8 JSON text with LF (0x0A) line endings and no carriage-return (0x0D) bytes, identical on Windows and Linux. This directory is marked '-text' in .gitattributes so Git performs no line-ending conversion on checkout, and the stored bytes equal the AI repository's committed blob bytes at the pinned aiSha. The AI clone's Windows working tree checks the same blobs out with CRLF; those CRLF bytes are not the pinned form.",
+  "verification": {
+    "python": "3.11.9",
+    "focusedPassed": 173,
+    "focusedSkipped": 2,
+    "fullCollected": 624,
+    "fullPassed": 620,
+    "fullSkipped": 4,
+    "fullFailed": 0
+  },
+  "files": [
+    {
+      "file": "schemas/analysis_request.schema.json",
+      "sha256": "BB39E6E51E0B5403DBF05D30869A76CDB5845D5BAF3586BBB5089887938B5BE3",
+      "byteLength": 19624,
+      "kind": "schema snapshot",
+      "purpose": "AI Contract 2.0 request schema at the final S20 baseline; byte-identical to the 8d42852 request schema."
+    },
+    {
+      "file": "schemas/analysis_result.schema.json",
+      "sha256": "4578C16D082CF22BA3D02A0BF7D56FA90FD588DFA7C6F6667D4A0FDEF5F4DBBF",
+      "byteLength": 36658,
+      "kind": "schema snapshot",
+      "purpose": "AI Contract 2.0 result schema at the final S20 baseline; only the SearchReport.mode description changed since 8d42852 (capped also covers the analysis time budget)."
+    },
+    {
+      "file": "schemas/service_openapi.json",
+      "sha256": "95A474F58C946F020FF4452CBAF7D03F4D5B706AFB7F1E4642F1BBB3F2D90DEF",
+      "byteLength": 132700,
+      "kind": "openapi snapshot",
+      "purpose": "OpenAPI snapshot of the ten live engine routes at the final S20 baseline; additive since 8d42852: extract-rules pages_not_read, report request/insights members, updated SearchReport.mode description."
+    },
+    {
+      "file": "examples/service/analyse.request.sample_site.json",
+      "sha256": "464AFEF8F3F80C29C54188AAAB440350CCD2F8C3F8E1EFAAB063016A6FF0FBD1",
+      "byteLength": 30825,
+      "kind": "mock snapshot",
+      "purpose": "Positive analyse request (job envelope wrapping the Contract 2.0 request) for the sample site; byte-identical to the 8d42852 E2 fixture."
+    },
+    {
+      "file": "examples/service/analyse.response.sample_site.json",
+      "sha256": "3951E1E9ECB8B499768D77C532C19D0AD6DF12B4F08EEFF60F3064100121C713",
+      "byteLength": 875951,
+      "kind": "mock snapshot",
+      "purpose": "Positive analyse result (job envelope with result) for the sample site; byte-identical to the 8d42852 E2 fixture."
+    },
+    {
+      "file": "examples/service/analyse.request.nc01.json",
+      "sha256": "61C5A4EABE9FCEDF5EE52858D4C6DD02D3DA2C0B062052EC2655414804D02235",
+      "byteLength": 163539,
+      "kind": "mock snapshot",
+      "purpose": "Positive analyse request for the New Cairo NC-01 case study; byte-identical to the 8d42852 E2 fixture."
+    },
+    {
+      "file": "examples/service/analyse.response.nc01.json",
+      "sha256": "F03DB5502B9338E0D0584E5371BA0D35CC0612ADD6F1713D0A677AF2DC1CDCF9",
+      "byteLength": 3129918,
+      "kind": "mock snapshot",
+      "purpose": "Positive analyse result for the NC-01 case study; byte-identical to the 8d42852 E2 fixture."
+    },
+    {
+      "file": "examples/service/analyse.request.invalid.json",
+      "sha256": "9429DA5D440B50DF04456007D25A94DEEDB1477BA86525C39BE4A52371A017A1",
+      "byteLength": 29905,
+      "kind": "mock snapshot (invalid)",
+      "purpose": "NEGATIVE analyse request only (site.latitude = 95 is outside [-90, 90]); part of the closed 8d42852 E2 set and byte-identical to it. Not a golden request."
+    },
+    {
+      "file": "examples/service/health.json",
+      "sha256": "9376ED3D27C39E7247510670B9C6ACE6EC6503017CBF95BC0FD32E9F1CFEC7D1",
+      "byteLength": 97,
+      "kind": "probe snapshot",
+      "purpose": "Example GET /internal/health liveness payload (no service key); byte-identical to the 8d42852 E1 fixture."
+    },
+    {
+      "file": "examples/service/ready.json",
+      "sha256": "F904D343F36F160D259BF0C595AB126549367FD81D668805FC348FF8D05BC7FC",
+      "byteLength": 819,
+      "kind": "probe snapshot",
+      "purpose": "Example GET /internal/ready 200 payload at the final S20 baseline; differs from 8d42852 by the added filestore dependency check."
+    },
+    {
+      "file": "examples/service/error.401.json",
+      "sha256": "0F2F722A7636DB48B4DEA8937825B56C9FADF794CA17F919ECBB4625617BE84C",
+      "byteLength": 181,
+      "kind": "error snapshot",
+      "purpose": "Upstream 401 unauthorised ErrorBody example; byte-identical to the 8d42852 E1 fixture."
+    },
+    {
+      "file": "examples/service/error.503.json",
+      "sha256": "6484D93A74788DE1A2809B2BA45DFA9434915E3D6322FCE9085990FA8784D908",
+      "byteLength": 227,
+      "kind": "error snapshot",
+      "purpose": "Upstream 503 not_ready ErrorBody example (retryable, Retry-After: 30); byte-identical to the 8d42852 E1 fixture."
+    },
+    {
+      "file": "examples/service/extract_plan.response.json",
+      "sha256": "CA27AB7F06FD0F58CC2D26F6C68BAE9D33DB08307041379BBFDB44B1C281E805",
+      "byteLength": 149243,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/extract-plan response at the final S20 baseline (detected_type, features, summary, warnings)."
+    },
+    {
+      "file": "examples/service/extract_rules.response.json",
+      "sha256": "C32644FB0F7FF3309FD9079087CD8AFFE3DFC804D47A8CEBD6E989A55A2BDD27",
+      "byteLength": 4313,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/extract-rules response at the final S20 baseline, including pages_not_read (scanned pages not read within the time limit)."
+    },
+    {
+      "file": "examples/service/ai_insights.response.json",
+      "sha256": "DC706AF63B283D93CD1620F4AC3BF5EFBFB47E18F294FF8B7E2EFBA18117FDCC",
+      "byteLength": 11116,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/ai/insights response at the final S20 baseline; records AI evidence pack_version ev-3 with pack_hash and the generated_by/fallback fields."
+    },
+    {
+      "file": "examples/service/report.request.en.json",
+      "sha256": "2F846A2D825809B5E60096598863642ACE4F0B82D2C87804316108BEDED8252C",
+      "byteLength": 884107,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/report request (English) at the final S20 baseline: stored result plus the request that produced it, project and output_prefix."
+    },
+    {
+      "file": "examples/service/report.request.ar.json",
+      "sha256": "2574FD8A41121C4E46DCE3716F7799DDD6FEF61BF5AFCD8910D3C444B6B60FCC",
+      "byteLength": 884107,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/report request (Arabic) at the final S20 baseline; same contract surface as the English request with lang=ar."
+    },
+    {
+      "file": "examples/service/report.response.en.json",
+      "sha256": "C5A30D4CE85962FA1D63829BC875633CB4C83218242488654BA3B767B185BF4C",
+      "byteLength": 2074,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/report response (English): files[] with path, media_type, bytes and sha256 written under output_prefix."
+    },
+    {
+      "file": "examples/service/report.response.ar.json",
+      "sha256": "A78E115FB1802C0C4B8604C1342C5E55388E8CF36082225CDFD1012CF118A08A",
+      "byteLength": 763,
+      "kind": "route example",
+      "purpose": "Example POST /internal/v2/report response (Arabic): files[] with path, media_type, bytes and sha256 written under output_prefix."
+    }
+  ]
+}

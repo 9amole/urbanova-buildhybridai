@@ -1,0 +1,12 @@
+{
+ "_comment": "S17 held-out layer names, written after the rules and run once without changing the rules afterwards (19 Nov 2026). Mix of NCS names, office habits, Arabic and drawing furniture.",
+ "items": [
+  ["A-ROOF", "building"], ["A-BLDG-PRJT", "building"], ["S-BLDG", "building"], ["SCHOOL", "building"], ["مبنى إداري", "building"],
+  ["C-ROAD-CNTR", "road"], ["DRIVEWAY", "road"], ["ممر مشاة", "open_space"], ["C-SWLK", "open_space"],
+  ["L-PLNT-GRND", "green_space"], ["GRASS", "green_space"], ["LANDSCAPE_SOFT", "green_space"], ["مسطح أخضر", "green_space"],
+  ["L-PLNT-TREE-EXST", "tree"], ["PALM", "tree"], ["نخيل", "tree"],
+  ["PARKING_BAYS", "parking"], ["C-PKNG-STRP", "parking"], ["موقف انتظار", "parking"],
+  ["SWIMMING_POOL", "water"], ["بحيرة صناعية", "water"],
+  ["L-SITE-FURN", "unclassified"], ["A-ANNO-TEXT", "unclassified"], ["XREF", "unclassified"], ["HATCH-PATTERN", "unclassified"]
+ ]
+}

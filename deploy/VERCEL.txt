@@ -1,0 +1,23 @@
+URBANOVA frontend - production API: https://urbanova.runasp.net
+
+READY-BUILT ZIP (urbanova-frontend-vercel.zip)
+1. Extract the ZIP completely, including the .vercel folder.
+2. Install Node.js 22 or newer if needed.
+3. Run deploy-vercel.cmd. Sign in to your Vercel account if prompted.
+4. Select the EXISTING project assigned to urbanova-arch.vercel.app.
+   The local historical link is named urbanova; verify the domain in Vercel.
+5. The script runs: npx --yes vercel@latest deploy --prebuilt --prod
+   No local backend or AI service is needed.
+   If login is required first: npx --yes vercel@latest login
+
+SOURCE ZIP (urbanova-frontend-source.zip)
+1. Extract into a Git repository and import that repository into Vercel.
+2. Root Directory: the extracted frontend folder (or frontend for the full repo).
+3. Framework: Vite. Install: npm ci. Build: npm run build. Output: dist.
+4. Node.js: 24.x (or a version supported by Vite 8).
+5. Set VITE_API_URL=https://urbanova.runasp.net for Production.
+6. Keep vercel.json for SPA fallback. Deploy.
+   Vercel's dashboard does not use this source ZIP as a direct upload.
+
+Backend must be updated first, with database-update.sql applied to its SQL database.
+No private backend credentials are included in either frontend ZIP.

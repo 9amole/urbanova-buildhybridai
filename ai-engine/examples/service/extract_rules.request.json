@@ -1,0 +1,5 @@
+{
+  "_multipart": "multipart/form-data fields; 'file' is the PDF itself",
+  "file": "samples/sample_planning_conditions.pdf",
+  "tenant_id": "example-tenant"
+}
