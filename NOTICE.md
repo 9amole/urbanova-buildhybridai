@@ -30,7 +30,7 @@ pre-existing because they were not built for this contest.
 
 **The full project workflow restored:** the team's workspace pages run against the engine's workflow API through the backend bridge (turned on locally only in this edition); the hybrid AI is added to Planning rules and Results (`frontend/src/ai/ui.jsx`); Trend Detective is hidden because it is not in engine `df668dd`.
 
-**Running and checking it:** `scripts/run-local.ps1` (whole stack, keys generated locally and never printed), `scripts/e2e_workflow.py` (the full workflow on NC-01 through the bridge), `scripts/e2e_fullstack.py` (NC-01 through the contract 2.0 engine workspace).
+**Running and checking it:** `scripts/run-local.ps1` (whole stack, keys generated locally and never printed), `scripts/e2e_workflow.py` (the full workflow on NC-01 through the bridge), `scripts/record_demo.py` (records that run for the online demo, `frontend/src/demoWorkflow.js`), `scripts/e2e_fullstack.py` (NC-01 through the contract 2.0 engine workspace).
 
 ## Third-party data and services
 

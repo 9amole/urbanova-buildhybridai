@@ -1,0 +1,161 @@
+{
+"pid": "prj_9380b16355a1",
+"routes": {
+"GET /meta": {
+"file": "f2b77c4b70183397.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1": {
+"file": "4a891c31dc62bd27.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/files": {
+"file": "74972161598fea5f.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/features": {
+"file": "bf636990c06b054a.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/rates": {
+"file": "c99cee0a8d908404.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/rules": {
+"file": "7404002266aba324.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/scenarios": {
+"file": "bb969e6223a91095.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/analysis-runs": {
+"file": "8c4e10d4502a2c69.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/scenario-comparisons": {
+"file": "3fed4e8dadaa6a8b.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/reports": {
+"file": "d22e3c7c842da245.json",
+"type": "application/json"
+},
+"GET /projects/prj_9380b16355a1/project-dashboard": {
+"file": "1965cb3f57265f6b.json",
+"type": "application/json"
+},
+"GET /scenarios/scn_8089c2f30f13": {
+"file": "d5ec27c588bf3f8e.json",
+"type": "application/json"
+},
+"POST /projects/prj_9380b16355a1/readiness-check#scn_8089c2f30f13": {
+"file": "a9f8cfadb8fd3c55.json",
+"type": "application/json"
+},
+"GET /scenarios/scn_6778a9a50a34": {
+"file": "c01619591765ab91.json",
+"type": "application/json"
+},
+"POST /projects/prj_9380b16355a1/readiness-check#scn_6778a9a50a34": {
+"file": "5cf724b962e95def.json",
+"type": "application/json"
+},
+"POST /projects/prj_9380b16355a1/readiness-check#": {
+"file": "78ad2a8a79c9b425.json",
+"type": "application/json"
+},
+"GET /analysis-runs/run_97c5e2138701": {
+"file": "f6480cf1c08bc90b.json",
+"type": "application/json"
+},
+"GET /analysis-runs/run_97c5e2138701/insights": {
+"file": "bbf180f262077c6f.json",
+"type": "application/json"
+},
+"GET /layers/lyr_0b6efae52061/data": {
+"file": "928bf984d532d936.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_fb23ad6d7c4d/data": {
+"file": "88614e47cae25745.png",
+"type": "image/png"
+},
+"GET /layers/lyr_50328ca53dcb/data": {
+"file": "6f9ad32286e456de.png",
+"type": "image/png"
+},
+"GET /layers/lyr_f6a0bcf2e70e/data": {
+"file": "825e18ad60fabc75.png",
+"type": "image/png"
+},
+"GET /layers/lyr_1fd37d976bc5/data": {
+"file": "bd10de64c5763f3d.png",
+"type": "image/png"
+},
+"GET /layers/lyr_87fd05f5639f/data": {
+"file": "2e140cad6c9de5c6.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_d28c51c7b35b/data": {
+"file": "950740922f52f35f.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_809850cbdd0b/data": {
+"file": "02f707c5fc176454.json",
+"type": "application/geo+json"
+},
+"GET /analysis-runs/run_128fcc78f37b": {
+"file": "b80385c2890abd76.json",
+"type": "application/json"
+},
+"GET /analysis-runs/run_128fcc78f37b/insights": {
+"file": "9fd1c28ff3696618.json",
+"type": "application/json"
+},
+"GET /layers/lyr_afde41609495/data": {
+"file": "5cbdf3e6c8c94b5f.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_12695a895975/data": {
+"file": "c56e323b023c0778.png",
+"type": "image/png"
+},
+"GET /layers/lyr_cd4f619a0930/data": {
+"file": "f2b7a8fac3ee34ea.png",
+"type": "image/png"
+},
+"GET /layers/lyr_4080b21f8f94/data": {
+"file": "396b00c9cd4d5b3b.png",
+"type": "image/png"
+},
+"GET /layers/lyr_01fd75efacf2/data": {
+"file": "c54e6ac81d3bc9d7.png",
+"type": "image/png"
+},
+"GET /layers/lyr_660e62bea260/data": {
+"file": "5640e52207b149e6.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_78a1be8bcb2c/data": {
+"file": "e5db093502da9f25.json",
+"type": "application/geo+json"
+},
+"GET /layers/lyr_e17dc25d7830/data": {
+"file": "a3aa6ea6cfd6add7.json",
+"type": "application/geo+json"
+},
+"GET /scenario-comparisons/cmp_df1e49f44e0b": {
+"file": "8ecef6f455d733f2.json",
+"type": "application/json"
+},
+"GET /reports/rpt_029cd65d51a7/download?format=html": {
+"file": "29583b50403b4db5.html",
+"type": "text/html"
+},
+"GET /reports/rpt_029cd65d51a7/download?format=pdf": {
+"file": "92aeb7a9015d9248.pdf",
+"type": "application/pdf"
+}
+}
+}

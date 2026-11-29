@@ -30,7 +30,7 @@ function EngineProject({ route }) {
     <EngineWorkspace projectId={route.projectId} projectName={project?.name} tab={route.tab.replace(/^engine-/, '')} hrefFor={tab => projectHref(route.projectId, `engine-${tab}`)} />
   </>;
 }
-function ProjectWorkspace({ route }) {
+export function ProjectWorkspace({ route }) {
   const [project,setProject] = useState(null), [remote,setRemote] = useState(null), [meta,setMeta] = useState(null);
   const [error,setError] = useState(''), [remoteError,setRemoteError] = useState(''), [notice,setNotice] = useState('');
   const [busy,setBusy] = useState(false), [version,setVersion] = useState(0), [selectedRun,setSelectedRun] = useState(route.runId || '');

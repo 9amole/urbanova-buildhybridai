@@ -5,9 +5,12 @@ import { parseRoute, useHash } from './router';
 import Landing from './Landing';
 import Dashboard from './dashboard/Dashboard';
 import DemoPage from './engine/DemoPage';
+import { enableDemo } from './demoWorkflow';
 
 export default function App() {
   const route = parseRoute(useHash());
+  // Demo mode is decided by the route on every render, so leaving #/demo always returns to the real backend.
+  enableDemo(route.name === 'demo');
   const session = useAuthSession();
   // The dashboard needs a signed-in user: otherwise show the landing page and ask to log in (the route is kept, so it opens after login).
   // The invitation page and detective handle their own sign-in prompt / public view.
@@ -18,9 +21,11 @@ export default function App() {
 
   return (
     <>
-      {route.name === 'demo' ? <DemoPage tab={route.tab} /> : route.name === 'accept-invite'
+      {route.name === 'demo' ? <DemoPage route={route} /> : route.name === 'accept-invite'
         ? <AcceptInvite token={route.token} />
-        : (route.name !== 'landing' ? <Dashboard route={route} /> : <Landing />)}
+        // Signed out on a dashboard/settings route: show the landing page under the sign-in dialog (the Dashboard
+        // needs the user's settings and crashed to a blank page without a session). The route is kept for after login.
+        : (route.name !== 'landing' && (session || route.name === 'detective') ? <Dashboard route={route} /> : <Landing />)}
       <AuthLayer />
     </>
   );

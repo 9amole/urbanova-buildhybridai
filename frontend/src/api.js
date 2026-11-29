@@ -6,6 +6,7 @@
  * token refresh. Every response shape here is taken from the backend controllers
  * (see backend/docs/api.md and backend/request.http) — nothing is invented.
  */
+import { isDemo, demoWorkflow, demoProject, DEMO_PROJECT_ID } from './demoWorkflow';
 import { API } from './config';
 import { errorText, normalizeApiProblem } from './apiErrors';
 
@@ -305,6 +306,7 @@ async function getProjects({ page = 1, pageSize = 50 } = {}) {
 }
 
 async function getProject(id) {
+  if (isDemo() && id === DEMO_PROJECT_ID) return demoProject();
   const { payload } = await send(`/api/projects/${id}`, { auth: true });
   return payload;
 }
@@ -500,6 +502,7 @@ async function postAiChat(runId, question) {
 
 export const api = {
   workflow: async (path, options = {}) => {
+    if (isDemo()) return demoWorkflow(path, options);
     if (!/^\/(?!\/)/.test(path) || /[\\#]/.test(path) || path.includes('..')) throw new Error('Invalid workflow path.');
     let body = options.body;
     if (options.form) {

@@ -6,7 +6,7 @@ URBANOVA helps architects and urban planners in Egypt check a design early: heat
 the permit conditions, with every number traced to its source. This edition adds **hybrid AI that keeps confidential
 documents on the planner's device.**
 
-- **Try it online (no account):** `https://urbanova-buildhybridai.web.app/#/demo/rules` (case study NC-01, demo data)
+- **Try it online (no account):** `https://urbanova-buildhybridai.web.app/#/demo` — the full 10-step workspace on case study NC-01 (recorded run, demo data)
 - **Run the whole stack:** [RUN_LOCALLY.md](RUN_LOCALLY.md)
 - **What existed before the contest and what we built during it:** [NOTICE.md](NOTICE.md)
 
@@ -87,7 +87,9 @@ reader on **Planning rules**, the hybrid explainer on **Results**.
   documents marked confidential, which are then refused with a clear message.
 - Gemini Nano has a small context: the permit reader reads the first 12 pages on the device; the engine reads longer and
   scanned documents (OCR) server-side.
-- The online demo has no backend: it uses the engine's saved NC-01 result. The full workflow runs locally.
+- The online demo has no backend: it shows the full workspace on a **recorded** run of NC-01 (recorded from the real
+  engine through the real backend with `scripts/record_demo.py`). Planning rules can be added and verified there, and the
+  hybrid AI runs live; steps that run the engine need the full stack locally.
 - **The backend bridge** to the engine's workflow API was quarantined upstream (the team's PR-1A) pending a security
   review. This edition turns it on **locally only**, with its own generated credential; each user gets a separate
   engine account. The production path is the contract 2.0 service.

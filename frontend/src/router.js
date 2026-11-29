@@ -15,7 +15,7 @@ export function parseRoute(hash) {
     return { name: 'accept-invite', token: new URLSearchParams(invite[1] || '').get('token') || '' };
   }
   const demo = /^#\/demo(?:\/([\w-]+))?/.exec(raw);
-  if (demo) return { name: 'demo', tab: demo[1] || 'rules' };
+  if (demo) return { name: 'demo', tab: demo[1] || 'summary', runId: new URLSearchParams(raw.split('?')[1] || '').get('run') || null };
   const det = /^#\/detective(?:\/([\w-]+))?/.exec(raw);
   if (det) {
     return { name: 'detective', sub: det[1] || 'workspace' };
