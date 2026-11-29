@@ -15,12 +15,12 @@ export default function Hero() {
       </div>
       <div className="stats">
         <div className="card stat stat--rating">
-          <div className="rate"><img src={asset('avatars.png')} alt="" width="136" height="40" /><div><b>★ 4.8</b><small>Average rating</small></div></div>
-          <p>Trusted by +2000 Arch Developer</p>
+          <div className="rate"><div><b>On device</b><small>Gemini Nano via Firebase AI Logic</small></div></div>
+          <p>Confidential permit letters are read in the browser and never uploaded</p>
         </div>
         <div className="stats__pair">
-          <div className="card stat"><b><Count end={3} />x</b><p>Faster Design Decisions</p></div>
-          <div className="card stat stat--dark"><b>&lt; 7 min</b><p>Analysis Speed</p></div>
+          <div className="card stat"><b><Count end={82} /></b><p>CAD shapes read in case study NC-01</p></div>
+          <div className="card stat stat--dark"><b>~3 min</b><p>Full analysis, live satellite and climate data (NC-01)</p></div>
         </div>
       </div>
     </section>

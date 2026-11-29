@@ -7,9 +7,9 @@ import ProblemSolution from './components/ProblemSolution';
 import Banner from './components/Banner';
 import Features from './components/Features';
 import Why from './components/Why';
-import Testimonials from './components/Testimonials';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
+import './styles/hybrid.css';
 
 export default function Landing() {
   const [filter, setFilter] = useState('all');
@@ -19,6 +19,7 @@ export default function Landing() {
   };
   return (
     <div id="top">
+      <a className="hy-ribbon" href="#/demo/rules">#BuildHybridAI demo: read a permit letter with on-device AI, no account needed →</a>
       <Header />
       <main>
         <Hero />
@@ -27,7 +28,7 @@ export default function Landing() {
         <Banner />
         <Features filter={filter} setFilter={setFilter} />
         <Why />
-        <Testimonials />
+        {/* Testimonials hidden in the competition edition: URBANOVA has no pilot users yet, so no quotes are shown. */}
         <Experience />
       </main>
       <Footer />
