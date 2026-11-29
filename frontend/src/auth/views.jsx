@@ -110,6 +110,7 @@ export function PersonalView({ data, set, go, next, onGoogleLogin }) {
       <div className="auth__sec"><h3>Personal Info</h3><p>Let's set up your profile so we can personalize your experience</p></div>
       <GoogleSignInButton mode="signup" disabled={gBusy} onCredential={handleGoogleCredential} onError={setGErr} />
       <FormError msg={gErr} />
+      {import.meta.env.VITE_HOSTED === 'true' && <p className="auth__note" role="note">On this hosted demo, please continue with Google: the server does not send email codes, so email sign-up cannot be verified.</p>}
       <div className="auth__grid">
         <TextField label="Full Name" autoComplete="name" placeholder="Ahmed Nabil" {...bind('fullName')} />
         <TextField label="Work Email" type="email" autoComplete="email" placeholder="ahmed.nabil@urbanova.io" {...bind('email')} />

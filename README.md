@@ -6,7 +6,10 @@ URBANOVA helps architects and urban planners in Egypt check a design early: heat
 the permit conditions, with every number traced to its source. This edition adds **hybrid AI that keeps confidential
 documents on the planner's device.**
 
-- **Try it online (no account):** `https://urbanova-buildhybridai.web.app/#/demo` — the full 10-step workspace on case study NC-01 (recorded run, demo data)
+- **Use it online:** https://urbanova-buildhybridai.web.app — sign in with Google, create a project, upload your own
+  site boundary, plan (GeoJSON or DXF) and permit PDF, run the analysis and download the report. The backend and the
+  engine run on AWS (`deploy/aws/`).
+- **Try it without an account:** https://urbanova-buildhybridai.web.app/#/demo — the full 10-step workspace on case study NC-01 (recorded run)
 - **Run the whole stack:** [RUN_LOCALLY.md](RUN_LOCALLY.md)
 - **What existed before the contest and what we built during it:** [NOTICE.md](NOTICE.md)
 
@@ -94,6 +97,13 @@ reader on **Planning rules**, the hybrid explainer on **Results**.
   review. This edition turns it on **locally only**, with its own generated credential; each user gets a separate
   engine account. The production path is the contract 2.0 service.
 - **Trend Detective** (long-term climate and satellite trends) is not part of engine `df668dd`, so it is hidden here.
+
+## Hosting
+
+- **Web app:** Firebase Hosting (with App Check reCAPTCHA Enterprise and Firebase AI Logic).
+- **Backend and engine:** one AWS EC2 server (Docker Compose: Caddy HTTPS → .NET API → SQL Server Express + the
+  engine's workflow API), see [deploy/aws/deploy.md](deploy/aws/deploy.md). All secrets are generated on the server.
+- **Sign-in online is with Google** (no mail server for email codes). At most two analyses run at once; others wait.
 
 ## License
 

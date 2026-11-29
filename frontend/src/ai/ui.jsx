@@ -89,7 +89,13 @@ export function ExplainerPanel({ response }) {
 
 function Answer({ a }) {
   return <div className="hy-answer"><SourceBadge source={a.source} ms={a.ms} />{a.retried && <small> · retried once to match the evidence</small>}
-    {a.refused ? <p className="wf-message">{a.note}</p> : <div className="wf-explanation">{a.text.split('\n').filter(Boolean).map((l, i) => <p key={i}>{l.replace(/^\s*[*-]\s*/, '• ')}</p>)}</div>}</div>;
+    {a.refused ? <p className="wf-message">{a.note}</p> : <div className="wf-explanation">{a.text.split('\n').filter(Boolean).map((l, i) => <p key={i}>{withBold(l.replace(/^\s*(?:[*-]|•)\s+/, '• '))}</p>)}</div>}</div>;
+}
+
+// Models answer in Markdown; show **bold** as bold and drop other stray asterisks (text only, no HTML injection).
+function withBold(line) {
+  return line.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <b key={i}>{part.slice(2, -2)}</b> : part.replace(/\*/g, ''));
 }
 
 /** A workflow API run bundle (one design) in the shape of an engine analyse response, for the evidence pack. */

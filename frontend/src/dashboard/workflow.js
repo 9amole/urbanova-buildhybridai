@@ -4,7 +4,9 @@ import { DEMO_PROJECT_ID } from '../demoWorkflow';
 export const STEPS = [['overview', '1 · Site'], ['inputs', '2 · Inputs'], ['rules', '3 · Planning rules'],
   ['readiness', '4 · Readiness'], ['scenarios', '5 · Scenarios'], ['analysis', '6 · Run analysis'],
   ['results', '7 · Results'], ['compare', '8 · Compare'],
-  ['report', '9 · Report'], ['summary', '10 · Dashboard'], ['engine-plan', 'Engine (contract 2.0)']];
+  ['report', '9 · Report'], ['summary', '10 · Dashboard'],
+  // The contract 2.0 engine workspace needs the engine service, which the hosted server does not run.
+  ...(import.meta.env.VITE_HOSTED === 'true' ? [] : [['engine-plan', 'Engine (contract 2.0)']])];
 export const projectHref = (id, step = 'setup', runId) => `#/${id === DEMO_PROJECT_ID ? 'demo' : `dashboard/${id}`}/${step}${runId?`?run=${encodeURIComponent(runId)}`:''}`;
 export async function science(path, body, method) {
   const form = body instanceof FormData ? [...body.entries()] : null;

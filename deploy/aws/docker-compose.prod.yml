@@ -1,0 +1,91 @@
+# Hosted competition stack on one EC2 server: Caddy (HTTPS) -> .NET API -> SQL Server + the engine's workflow API.
+# Secrets come from deploy/aws/.env, generated on the server by bootstrap.sh (never committed).
+#   docker compose -f deploy/aws/docker-compose.prod.yml --env-file deploy/aws/.env up -d --build
+name: urbanova
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-CU17-ubuntu-22.04
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"          # accepted by the project owner for this deployment
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${SQL_SA_PASSWORD:?}"
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    volumes: [sqldata:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 40s
+
+  engine-workflow:
+    build:
+      context: ../../ai-engine
+      dockerfile: ../deploy/aws/engine.Dockerfile
+    image: urbanova-engine-hosted
+    command: ["python", "-m", "urbanova.main"]
+    restart: unless-stopped
+    environment:
+      URBANOVA_HOST: "0.0.0.0"
+      URBANOVA_PORT: "8000"
+      URBANOVA_DATA_DIR: /var/lib/urbanova
+      URBANOVA_WORKERS: "2"
+      URBANOVA_LLM_GROQ_API_KEY: "${URBANOVA_LLM_GROQ_API_KEY:-}"
+    volumes: [enginedata:/var/lib/urbanova]
+
+  api:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    image: urbanova-api-hosted
+    restart: unless-stopped
+    depends_on:
+      sqlserver: { condition: service_healthy }
+      engine-workflow: { condition: service_started }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__UrbanovaDb: "Server=sqlserver,1433;Database=Urbanova;User Id=sa;Password=${SQL_SA_PASSWORD:?};TrustServerCertificate=True;Encrypt=True;"
+      Jwt__Key: "${JWT_KEY:?}"
+      EmailVerification__OtpHashKey: "${OTP_HASH_KEY:?}"
+      # No mail server: visitors sign in with Google. Email sign-up codes cannot be delivered on this host.
+      Email__Provider: Smtp
+      Email__Smtp__Host: "localhost"
+      Email__FromAddress: "no-reply@urbanova-buildhybridai.web.app"
+      EmailVerification__UrlTemplate: "https://urbanova-buildhybridai.web.app/verify-email?token={token}"
+      Invitations__UrlTemplate: "https://urbanova-buildhybridai.web.app/#/accept-invite?token={token}"
+      PasswordReset__UrlTemplate: "https://urbanova-buildhybridai.web.app/reset-password#token={token}"
+      GoogleAuth__ClientIds__0: "${GOOGLE_CLIENT_ID:?}"
+      Cors__AllowedOrigins__0: "https://urbanova-buildhybridai.web.app"
+      Cors__AllowedOrigins__1: "https://urbanova-buildhybridai.firebaseapp.com"
+      Cors__AllowedOrigins__2: "http://localhost:5173"
+      # The full project workflow: the backend bridge to the engine's workflow API (private network only).
+      Integration__Surfaces__LegacyWorkflowBridge: "true"
+      AiEngine__BaseUrl: "http://engine-workflow:8000"
+      AiEngine__BridgeKey: "${BRIDGE_KEY:?}"
+      # The contract 2.0 engine service needs HTTPS in Production; it is not run on this host.
+      AiEngineService__Enabled: "false"
+      ArtifactStorage__Provider: Local
+      ArtifactStorage__LocalRootPath: /app/AppData/artifacts
+    volumes: [apidata:/app/AppData]
+
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_HOST: "${SITE_HOST:?}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+
+volumes:
+  sqldata:
+  enginedata:
+  apidata:
+  caddydata:
+  caddyconfig:

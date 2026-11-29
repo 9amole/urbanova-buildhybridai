@@ -32,6 +32,8 @@ pre-existing because they were not built for this contest.
 
 **Running and checking it:** `scripts/run-local.ps1` (whole stack, keys generated locally and never printed), `scripts/e2e_workflow.py` (the full workflow on NC-01 through the bridge), `scripts/record_demo.py` (records that run for the online demo, `frontend/src/demoWorkflow.js`), `scripts/e2e_fullstack.py` (NC-01 through the contract 2.0 engine workspace).
 
+**Hosting:** `deploy/aws/` (Docker Compose, Caddy, engine image, database migration, bootstrap) for one AWS EC2 server; the web app on Firebase Hosting; Google sign-in for the hosted site.
+
 ## Third-party data and services
 
 Satellite and climate data used by the engine are credited in every result (`datasets[].attribution`), for example

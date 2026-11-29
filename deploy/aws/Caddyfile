@@ -1,0 +1,20 @@
+# Public entry point: HTTPS (automatic Let's Encrypt certificate) in front of the .NET API only.
+# The engines and SQL Server are reachable only on the private Docker network.
+{$SITE_HOST} {
+	encode gzip
+	request_body {
+		max_size 30MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy api:8080 {
+		transport http {
+			read_timeout 16m
+			write_timeout 16m
+		}
+	}
+}

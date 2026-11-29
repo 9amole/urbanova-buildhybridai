@@ -35,3 +35,5 @@ backend/tests/Urbanova.UnitTests/Fixtures/AiEngine/df668dd/** -text
 *.dxf -text
 *.joblib binary
 frontend/public/demo/** -text
+*.sh text eol=lf
+deploy/aws/Caddyfile text eol=lf
