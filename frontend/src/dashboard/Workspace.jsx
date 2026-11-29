@@ -14,16 +14,21 @@ import '../styles/workflow.css';
 import EngineWorkspace from '../engine/EngineWorkspace';
 
 export default function Workspace({ route }) {
-  if (route.name === 'detective') return <GlobalTrends route={route} />;
+  if (route.name === 'detective') return <ProjectCatalog />; // Trend Detective is not part of engine df668dd
   if (!route.projectId) return <ProjectCatalog />;
-  return <EngineProject key={route.projectId} route={route} />;
+  // Checked here, not inside ProjectWorkspace, so its hooks always run in the same order.
+  if (route.tab?.startsWith('engine-')) return <EngineProject key={`engine-${route.projectId}`} route={route} />;
+  return <ProjectWorkspace key={route.projectId} route={route} />;
 }
-// Competition edition: projects run on the S20 engine (contract 2.0) through the .NET API.
-// The legacy bridge workspace below (ProjectWorkspace) is kept for reference but no longer routed.
+// The same engine (df668dd) through its contract 2.0 service, opened from the "Engine (contract 2.0)" step.
+// The full project workflow (ProjectWorkspace, below) uses the engine's workflow API through the backend bridge.
 function EngineProject({ route }) {
   const [project, setProject] = useState(null);
   useEffect(() => { let alive = true; api.projects.get(route.projectId).then(p => alive && setProject(p)).catch(() => {}); return () => { alive = false; }; }, [route.projectId]);
-  return <EngineWorkspace projectId={route.projectId} projectName={project?.name} tab={route.tab} hrefFor={tab => projectHref(route.projectId, tab)} />;
+  return <>
+    <p className="wf-message"><a href={projectHref(route.projectId, 'setup')}>← Back to the project workflow</a> · The same engine through its contract 2.0 service (the backend's production integration).</p>
+    <EngineWorkspace projectId={route.projectId} projectName={project?.name} tab={route.tab.replace(/^engine-/, '')} hrefFor={tab => projectHref(route.projectId, `engine-${tab}`)} />
+  </>;
 }
 function ProjectWorkspace({ route }) {
   const [project,setProject] = useState(null), [remote,setRemote] = useState(null), [meta,setMeta] = useState(null);

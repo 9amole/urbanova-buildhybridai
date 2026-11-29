@@ -100,15 +100,7 @@ export default function Dashboard({ route }) {
             <Icon n="layers" size={22} /><span>Files</span>
           </a></>}
 
-          <div style={{ margin: '16px 0 6px 12px', fontSize: '11px', fontWeight: '700', color: 'var(--d-mute)', letterSpacing: '0.05em' }}>
-            ANALYSIS PHASE
-          </div>
-          <a href="#/detective" className={route.name === 'detective' && (!route.sub || route.sub === 'workspace') ? 'on' : ''} aria-current={route.name === 'detective' && (!route.sub || route.sub === 'workspace') ? 'page' : undefined}>
-            <Icon n="gauge" size={20} /><span>Trend Detective</span>
-          </a>
-          <a href="#/detective/hotspots" className={route.name === 'detective' && route.sub === 'hotspots' ? 'on' : ''} aria-current={route.name === 'detective' && route.sub === 'hotspots' ? 'page' : undefined}>
-            <Icon n="layers" size={20} /><span>Hotspots &amp; Significance</span>
-          </a>
+          {/* Trend Detective (ANALYSIS PHASE) is not part of engine df668dd, so it is hidden in this edition. */}
 
           <div style={{ margin: '16px 0 6px 0', borderTop: '1px solid var(--d-line)' }} />
           <a href="#/settings/profile" className={route.name === 'settings' ? 'on' : ''} aria-current={route.name === 'settings' ? 'page' : undefined}>

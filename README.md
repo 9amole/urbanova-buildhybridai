@@ -50,9 +50,18 @@ React (Vite) ── Firebase AI Logic ──► Gemini Nano (on device) / Gemini
    │                └─ App Check, Remote Config
    │  JWT
    ▼
-.NET 10 API (SQL Server) ── X-Service-Key, contract 2.0 ──► URBANOVA engine (Python, stateless)
-   project state, rules, runs, reports                      extract-plan · extract-rules · analyse · report
+.NET 10 API (SQL Server) ──┬─ bridge ──────────────────► URBANOVA engine, workflow API (:8000)
+   accounts, projects      │   the full project workflow   projects · uploads · rules · readiness · scenarios ·
+                           │                               analysis runs · results · insights/ask · compare · reports
+                           └─ X-Service-Key, contract 2.0 ► URBANOVA engine service (:8080, stateless)
+                               engine workspace             extract-plan · extract-rules · analyse · report
 ```
+
+Both engine processes run the **same engine code** (`ai-engine/`, commit `df668dd`). The web app's project workflow
+(Setup → Inputs → Planning rules → Readiness → Scenarios → Run analysis → Results → Compare → Report → Dashboard) uses
+the workflow API through the backend's bridge; the contract 2.0 service is the backend's production integration and is
+reachable from each project as **Engine (contract 2.0)**. The hybrid AI is inside the workflow: the on-device permit
+reader on **Planning rules**, the hybrid explainer on **Results**.
 
 - `frontend/`: React 19 + Vite. New in this edition: `src/firebase.js`, `src/ai/`, `src/engine/`.
 - `backend/`: ASP.NET Core 10, EF Core, SQL Server. New in this edition: the engine workspace (`EngineWorkspaceController`,
@@ -78,7 +87,11 @@ React (Vite) ── Firebase AI Logic ──► Gemini Nano (on device) / Gemini
   documents marked confidential, which are then refused with a clear message.
 - Gemini Nano has a small context: the permit reader reads the first 12 pages on the device; the engine reads longer and
   scanned documents (OCR) server-side.
-- The online demo has no backend: it uses the engine's saved NC-01 result. The full flow runs locally.
+- The online demo has no backend: it uses the engine's saved NC-01 result. The full workflow runs locally.
+- **The backend bridge** to the engine's workflow API was quarantined upstream (the team's PR-1A) pending a security
+  review. This edition turns it on **locally only**, with its own generated credential; each user gets a separate
+  engine account. The production path is the contract 2.0 service.
+- **Trend Detective** (long-term climate and satellite trends) is not part of engine `df668dd`, so it is hidden here.
 
 ## License
 

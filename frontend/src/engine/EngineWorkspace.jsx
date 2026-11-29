@@ -3,9 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { liveWorkspace, demoWorkspace } from './client';
 import { extractRules, RULE_TYPES } from '../ai/permitReader';
-import { explain } from '../ai/explainer';
-import { deviceModelState, onUsage, usage as initialUsage, sourceLabel } from '../ai/hybrid';
-import { appCheckState, firebaseConfigured } from '../firebase';
+import { HybridStatus, SourceBadge, DownloadProgress as Progress, ExplainerPanel as Explainer } from '../ai/ui';
 import '../styles/workflow.css';
 import '../styles/hybrid.css';
 
@@ -41,25 +39,6 @@ export default function EngineWorkspace({ projectId, projectName, demo = false, 
       : step === 'results' ? <ResultsStep {...shared} /> : <ReportStep {...shared} />}
   </div>;
 }
-
-// ---------- the hybrid AI status: where AI runs on this machine ----------
-function HybridStatus() {
-  const [device, setDevice] = useState('checking'), [counts, setCounts] = useState({ ...initialUsage });
-  useEffect(() => { deviceModelState().then(setDevice); return onUsage(setCounts); }, []);
-  const deviceText = { available: 'Gemini Nano ready', downloadable: 'Gemini Nano: downloads on first use', downloading: 'Gemini Nano downloading…',
-    unavailable: 'No on-device model on this device', unsupported: 'Browser has no on-device AI (Chrome 139+ desktop)', checking: 'Checking on-device AI…' }[device] || device;
-  return <aside className="hy-status" aria-label="AI status">
-    <b>Firebase AI Logic · hybrid</b>
-    <span className={device === 'available' ? 'ok' : device === 'unsupported' || device === 'unavailable' ? 'warn' : ''}>{deviceText}</span>
-    <span>{firebaseConfigured ? `App Check: ${appCheckState}` : 'Firebase not configured'}</span>
-    <span>Answers: {counts.on_device || 0} on device · {counts.in_cloud || 0} in cloud</span>
-  </aside>;
-}
-export function SourceBadge({ source, ms }) {
-  if (!source) return null;
-  return <span className={`hy-source ${source === 'on_device' ? 'device' : 'cloud'}`}>{sourceLabel(source)}{ms != null ? ` · ${(ms / 1000).toFixed(1)} s` : ''}</span>;
-}
-function Progress({ value }) { return value == null ? null : <progress max="1" value={value} aria-label="On-device model download" />; }
 
 // ---------- 1. Plan ----------
 function PlanStep({ ws, state, act, busy, demo }) {
@@ -202,34 +181,6 @@ function ResultsStep({ state }) {
       <p className="wf-muted">Indicative results. Thresholds marked provisional stay provisional until approved.</p></section>
   </>;
 }
-function Explainer({ response }) {
-  const [out, setOut] = useState(null), [error, setError] = useState(''), [working, setWorking] = useState(false), [progress, setProgress] = useState(null);
-  const [question, setQuestion] = useState(''), [confidential, setConfidential] = useState(false), [history, setHistory] = useState([]);
-  const go = async q => {
-    setError(''); setWorking(true);
-    try {
-      const r = await explain(response, { question: q || undefined, confidential, onProgress: p => setProgress(p < 1 ? p : null) });
-      if (q) setHistory(h => [...h, { q, ...r }]); else setOut(r);
-      if (q) setQuestion('');
-    } catch (e) { setError(msg(e)); } finally { setWorking(false); setProgress(null); }
-  };
-  return <section className="wf-panel hy-feature"><header><div><h2>Explain this result</h2>
-    <p>Firebase AI Logic hybrid inference: on this device when Gemini Nano is available, Gemini in the cloud otherwise. Every number in an answer is checked against the analysis; answers with numbers that are not in it are retried once, then refused.</p></div></header>
-    <label className="wf-check"><input type="checkbox" checked={confidential} onChange={e => setConfidential(e.target.checked)} /> Keep it on this device (no cloud fallback)</label>
-    <div className="wf-actions"><button className="wf-primary" disabled={working} onClick={() => go('')}>Summarise for the design team</button></div>
-    <Progress value={progress} />{working && <p className="wf-busy" role="status">Thinking…</p>}
-    {error && <p className="wf-message error" role="alert">{error}</p>}
-    {out && <Answer a={out} />}
-    {history.map((h, i) => <div key={i} className="wf-chat"><b>{h.q}</b><Answer a={h} /></div>)}
-    <form onSubmit={e => { e.preventDefault(); if (question.trim()) go(question.trim()); }}><label>Ask about the result<input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Which permit conditions does the baseline fail?" /></label>
-      <button disabled={working || !question.trim()}>Ask</button></form>
-  </section>;
-}
-function Answer({ a }) {
-  return <div className="hy-answer"><SourceBadge source={a.source} ms={a.ms} />{a.retried && <small> · retried once to match the evidence</small>}
-    {a.refused ? <p className="wf-message">{a.note}</p> : <div className="wf-explanation">{a.text.split('\n').filter(Boolean).map((l, i) => <p key={i}>{l.replace(/^\s*[*-]\s*/, '• ')}</p>)}</div>}</div>;
-}
-
 // ---------- 5. Report ----------
 function ReportStep({ ws, state, act, busy, demo }) {
   const open = async lang => { const blob = await ws.reportFile(lang); const url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 60000); };

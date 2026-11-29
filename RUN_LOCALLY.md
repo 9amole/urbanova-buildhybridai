@@ -1,7 +1,7 @@
 # Run URBANOVA locally (Windows)
 
-Three parts: the engine (Python, port 8080), the API (.NET, port 5202) and the web app (Vite, port 5173).
-`scripts/run-local.ps1` starts all three and creates the local keys (service key, JWT key, OTP key) once in
+Four processes: the engine's workflow API (Python, port 8000), the engine service (contract 2.0, port 8080), the API (.NET, port 5202) and the web app (Vite, port 5173). Both engine processes run the same code in `ai-engine/`.
+`scripts/run-local.ps1` starts all four and creates the local keys (service key, bridge key, JWT key, OTP key) once in
 `.local/secrets.json`, which git ignores. The keys are never printed.
 
 ## 1. Install once
@@ -48,25 +48,27 @@ Without Firebase the app still runs; the AI panels say that Firebase is not conf
 powershell -ExecutionPolicy Bypass -File scripts\run-local.ps1
 ```
 
-It starts the engine (live mode, local file store in `.local/engine-data`), migrates the database `Urbanova_Hybrid`
-on LocalDB, starts the API and the web app. Logs are in `.local/`. Parts can be started alone with
-`-Only engine|api|web`.
+It starts the engine service (live mode, local file store in `.local/engine-data`) and the workflow API (data in
+`.local/workflow-data`), migrates the database `Urbanova_Hybrid` on LocalDB, starts the API with the workflow bridge on
+(local only) and the web app. Logs are in `.local/`. Parts can be started alone with `-Only engine|workflow|api|web`.
 
 Then open `http://localhost:5173`:
 - **Online demo, no account:** `http://localhost:5173/#/demo/rules`.
-- **Full flow:** create an account (in development the verification email is written to
-  `backend/src/Urbanova.Api/AppData/mail/`), create a project at latitude 29.99681, longitude 31.4825, and use the files
-  in `ai-engine/case_studies/new_cairo_nc01/`: `nc01_baseline_plan.dxf` (EPSG 32636) or the GeoJSON designs,
-  `nc01_planning_conditions.pdf`, then Analyse, Results & AI, Report.
+- **Full workflow:** create an account (in development the verification email is written to
+  `backend/src/Urbanova.Api/AppData/mail/`), create a project at latitude 29.99681, longitude 31.4825 with the boundary
+  `nc01_site_boundary.geojson`, and follow `ai-engine/case_studies/new_cairo_nc01/CASE_STUDY.md` §3 step by step
+  (Setup, Inputs, Planning rules, Readiness, Scenarios, Run analysis, Results, Compare, Report, Dashboard).
+  On **Planning rules**, try the on-device permit reader; on **Results**, the hybrid explainer.
 
 ## 4. Check it
 
 ```powershell
+ai-engine\.venv\Scripts\python scripts\e2e_workflow.py
 ai-engine\.venv\Scripts\python scripts\e2e_fullstack.py
 ```
 
-Plays the web app against the API and the live engine on case study NC-01 and prints one line per check
-(23 checks; the analysis takes about 3 minutes).
+`e2e_workflow.py` plays the full project workflow through the backend bridge; `e2e_fullstack.py` plays the contract 2.0
+engine workspace (23 checks). Both use case study NC-01 with live data and print one line per check.
 
 ## Notes
 

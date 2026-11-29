@@ -507,7 +507,7 @@ export const api = {
       for (const [key, value] of options.form) body.append(key, value);
     }
     const isPublic = ['/meta', '/detective/catalog', '/detective/validation', '/detective/trend', '/detective/map', '/detective/suggest'].includes(path.split('?')[0]);
-    return send(`/api/${isPublic ? 'workflow-public' : 'workflow'}${path}`, { method: options.method, body, auth: !isPublic,
+    return send(`/api/${isPublic ? 'workflow-public' : 'workflow'}${path}`, { method: options.method, body, auth: !isPublic || session !== null,
       raw: options.raw, timeoutMs: 600000 });
   },
   baseUrl,

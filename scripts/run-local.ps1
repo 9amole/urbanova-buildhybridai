@@ -1,11 +1,14 @@
-# Runs the whole URBANOVA stack on this PC: the S20 engine, the .NET API and the React frontend.
+# Runs the whole URBANOVA stack on this PC from the same engine code (ai-engine/, df668dd):
+#   - the engine's workflow API (port 8000): the full project workflow the web app uses, through the backend's bridge;
+#   - the engine service, contract 2.0 (port 8080): the backend's engine workspace;
+#   - the .NET API (port 5202) and the React frontend (port 5173).
 # Keys are generated once into .local/secrets.json (git-ignored) and passed through environment variables.
 # They are never printed.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\run-local.ps1 [-Python <path to python.exe>] [-Only engine|api|web]
 param(
   [string]$Python = '',
-  [ValidateSet('all', 'engine', 'api', 'web')][string]$Only = 'all'
+  [ValidateSet('all', 'engine', 'workflow', 'api', 'web')][string]$Only = 'all'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -23,6 +26,10 @@ if (-not (Test-Path $secretsFile)) {
   Write-Host 'Generated local keys in .local/secrets.json (not shown, not committed).'
 }
 $s = Get-Content $secretsFile -Raw | ConvertFrom-Json
+if (-not $s.bridgeKey) {  # added later: the backend bridge's own credential for the workflow API
+  $s | Add-Member -NotePropertyName bridgeKey -NotePropertyValue (New-Key)
+  $s | ConvertTo-Json | Out-File -Encoding utf8 $secretsFile
+}
 $dataDir = Join-Path $local 'engine-data'
 $fileStore = Join-Path $dataDir 'filestore'
 
@@ -43,6 +50,15 @@ if ($Only -in 'all', 'engine') {
   Write-Host 'Engine starting on http://127.0.0.1:8080 (logs: .local/engine*.log)'
 }
 
+if ($Only -in 'all', 'workflow') {
+  $wfData = Join-Path $local 'workflow-data'
+  New-Item -ItemType Directory -Force $wfData | Out-Null
+  $env:URBANOVA_DATA_DIR = $wfData; $env:URBANOVA_HOST = '127.0.0.1'; $env:URBANOVA_PORT = '8000'; $env:PYTHONIOENCODING = 'utf-8'
+  Start-Process -FilePath $Python -ArgumentList '-m', 'urbanova.main' -WorkingDirectory (Join-Path $root 'ai-engine') `
+    -RedirectStandardOutput (Join-Path $local 'workflow.log') -RedirectStandardError (Join-Path $local 'workflow.err.log') -WindowStyle Hidden
+  Write-Host 'Engine workflow API starting on http://127.0.0.1:8000 (logs: .local/workflow*.log)'
+}
+
 if ($Only -in 'all', 'api') {
   $apiEnv = @{
     ASPNETCORE_ENVIRONMENT = 'Development'; ASPNETCORE_URLS = 'http://localhost:5202'
@@ -51,6 +67,8 @@ if ($Only -in 'all', 'api') {
     AiEngineService__Enabled = 'true'; AiEngineService__BaseUrl = 'http://127.0.0.1:8080'; AiEngineService__ServiceKey = $s.serviceKey
     AiEngineService__WorkRequestTimeoutSeconds = '900'; AiEngineService__QuickRequestTimeoutSeconds = '90'
     EngineWorkspace__TenantId = 'local-dev'; EngineWorkspace__FileStoreRoot = $fileStore
+    # The full project workflow: the backend's bridge to the engine's workflow API (quarantined upstream; local only here).
+    Integration__Surfaces__LegacyWorkflowBridge = 'true'; AiEngine__BaseUrl = 'http://127.0.0.1:8000'; AiEngine__BridgeKey = $s.bridgeKey
   }
   $apiEnv.GetEnumerator() | ForEach-Object { Set-Item "env:$($_.Key)" $_.Value }
   # Run dotnet from outside backend/ so backend/global.json (SDK 10.0.402) does not block an older 10.0 SDK.

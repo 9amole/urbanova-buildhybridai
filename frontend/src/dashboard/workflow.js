@@ -2,8 +2,8 @@ import { api } from '../api';
 
 export const STEPS = [['overview', '1 · Site'], ['inputs', '2 · Inputs'], ['rules', '3 · Planning rules'],
   ['readiness', '4 · Readiness'], ['scenarios', '5 · Scenarios'], ['analysis', '6 · Run analysis'],
-  ['results', '7 · Results'], ['trends', 'Trend Detective'], ['compare', '8 · Compare'],
-  ['report', '9 · Report'], ['summary', '10 · Dashboard']];
+  ['results', '7 · Results'], ['compare', '8 · Compare'],
+  ['report', '9 · Report'], ['summary', '10 · Dashboard'], ['engine-plan', 'Engine (contract 2.0)']];
 export const projectHref = (id, step = 'setup', runId) => `#/dashboard/${id}/${step}${runId?`?run=${encodeURIComponent(runId)}`:''}`;
 export async function science(path, body, method) {
   const form = body instanceof FormData ? [...body.entries()] : null;

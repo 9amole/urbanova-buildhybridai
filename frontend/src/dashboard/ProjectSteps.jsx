@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+import { PermitReaderPanel } from '../ai/ui';
+import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { errorText } from '../apiErrors';
 import SiteMap from './SiteMap';
@@ -63,7 +64,15 @@ function FeatureRow({ feature: f, types, busy, act, refresh }) {
 export function Rules({ pid, act, busy, version, refresh, remote }) {
   const [data,error] = useData(async () => {const [rules,p]=await Promise.all([science(`/projects/${pid}/rules`),science(`/projects/${pid}`)]);return {...rules,project:p.project};},[pid,version]);
   if (!data) return <DataError error={error} />;
-  return <><Panel title="Planning conditions" subtitle="Candidates from your planning document remain unverified until you review the quoted wording and source page.">
+  const existing=new Set(data.rules.map(r=>`${r.rule_type}|${r.value}`));
+  const saveAiRules=async(found,out)=>{
+    const fresh=found.filter(r=>!existing.has(`${r.rule_type}|${r.value}`));
+    const where=out.source==='on_device'?'found on this device by Gemini Nano':'found by Gemini in the cloud';
+    for(const r of fresh) await science(`/projects/${pid}/rules`,{rule_type:r.rule_type,value:r.value,page:r.page,exact_text:r.exact_text,source:`${out.document}, p. ${r.page} (${where})`});
+    await refresh();
+    return fresh.length?`${fresh.length} condition(s) added as candidates below. Verify each against its quoted wording.`:'Every condition found is already in the list.';
+  };
+  return <><PermitReaderPanel onRules={saveAiRules} disabled={busy}/><Panel title="Planning conditions" subtitle="Candidates from your planning document remain unverified until you review the quoted wording and source page.">
     {data.ambiguities?.map((a,i) => <p className="wf-message" key={i}>{a.message}</p>)}
     <Table heads={['Condition','Value','Source wording','Document / page','Confidence / notes','Status','Decision']}>{data.rules.map(r => <RuleCondition key={r.id} rule={r} spec={data.rule_types?.[r.rule_type]} act={act} busy={busy} refresh={refresh}/>)}</Table>
     {!data.rules.length && <Empty>No planning conditions yet. Upload a planning PDF on Inputs, or enter a sourced rule below.</Empty>}

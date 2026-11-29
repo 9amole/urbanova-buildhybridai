@@ -1,3 +1,4 @@
+import { ExplainerPanel, runAsResponse } from '../ai/ui';
 import { useEffect, useState } from 'react';
 import { science,projectHref,dateLabel,numberLabel,downloadScience } from './workflow';
 import { selectableRuns } from './scienceModels';
@@ -34,6 +35,7 @@ export default function WorkflowResults({ pid,project,remote,meta,act,busy,versi
     {bundle&&<>
       <Panel title="Your questions" subtitle="Which selected questions this run can answer, with remaining evidence gaps.">{bundle.objectives.map(o=><div className="wf-objective" key={o.objective}><div><h3>{o.question}</h3><p>{o.explanation || (o.supported_by || []).join(' · ') || 'No supporting module available.'}</p></div><Badge value={o.answerable&&!o.not_available?.length?'ready':'ready_with_limitations'}>{o.answerable?o.not_available?.length?'Partly answered · some evidence unavailable':'Answered':'Evidence missing'}</Badge>{o.not_available?.length>0&&<details><summary>Missing evidence</summary><ClaimList claims={o.not_available}/></details>}</div>)}</Panel>
       <Insights key={runId} runId={runId} pid={pid} act={act} busy={busy}/>
+      {finished&&<ExplainerPanel key={`hy-${runId}`} response={runAsResponse(bundle, bundle.run.scenario_id ? 'This design' : 'This site')}/>}
       <Panel title="Map" subtitle="Stored design geometry, observations and calculated hotspot layers with their legends."><ResultMap key={runId} bundle={bundle} project={remote.project} basemap={meta.basemap} features={features}/></Panel>
       <Panel title={`Design hotspots (${bundle.hotspots.length})`} subtitle="Located problems, causes, measured options and supplied-rate costs."><div className="wf-hotspot-grid">{bundle.hotspots.map(h=>{
         const measured=modules.interventions?.details?.per_hotspot?.find(p=>p.hotspot_number===h.number);
@@ -44,7 +46,6 @@ export default function WorkflowResults({ pid,project,remote,meta,act,busy,versi
       {bundle.recommendations.length>0&&<Panel title="Recommendations">{bundle.recommendations.map(r=><article className="wf-finding" key={r.id}><h3>{r.title}</h3><p>{r.problem}</p><p>{r.intervention}</p><details><summary>Evidence and trade-offs</summary><Record value={{evidence:r.evidence,tradeoffs:r.tradeoffs,required_inputs:r.required_inputs}}/></details></article>)}</Panel>}
       <Panel title="Analysis availability and limitations"><Table heads={['Module','Status','Reason']}>{Object.entries(modules).map(([k,v])=><tr key={k}><td>{meta.analyses[k] || k}</td><td><Badge value={v.status}/></td><td>{v.reason || '—'}{v.limitations?.length>0&&<ClaimList claims={v.limitations}/>}</td></tr>)}</Table></Panel>
       <Panel title="Ask about these results" subtitle="Answers are grounded in this run's stored evidence; the generator and limitations remain visible.">{chat.map((m,i)=><article className="wf-chat" key={i}><b>{m.role}</b>{m.answer?<><p>{typeof m.answer.answer==='string'?m.answer.answer:null}</p>{Array.isArray(m.answer.answer)&&<ClaimList claims={m.answer.answer}/>}<small className="wf-muted">{m.answer.generated_by || m.answer.generator || m.answer.label || ''}</small>{m.answer.reason&&<p>{m.answer.reason}</p>}</>:<p>{m.text}</p>}</article>)}<form onSubmit={e=>{e.preventDefault();const q=question.trim();if(!q)return;act(async()=>{const answer=await science(`/analysis-runs/${runId}/ask`,{question:q});setChat(v=>[...v,{role:'You',text:q},{role:'Analysis assistant',answer}]);setQuestion('');});}}><label>Question<input value={question} onChange={e=>setQuestion(e.target.value)} required placeholder="What are the main concerns on this site?"/></label><button className="wf-primary" disabled={busy}>Ask</button></form></Panel>
-      <Panel title="Trends" subtitle="Investigate changes in climate, surface temperature and greenness."><a className="wf-button" href={projectHref(project.id,'trends')}>Open project Trend Detective →</a></Panel>
     </>}
   </>;
 }
